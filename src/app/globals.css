@@ -1,5 +1,85 @@
 @import "tailwindcss";
 
+/* -------------------------------------
+   Vazirmatn Font
+------------------------------------- */
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/ttf/Vazirmatn-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* -------------------------------------
+   Theme
+------------------------------------- */
+
 :root {
   --background: #ffffff;
   --foreground: #17221f;
@@ -15,11 +95,17 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-dark: var(--color-dark);
-  --color-dark-2: var(--color-dark-2);
-  --color-sand: var(--color-sand);
-  --color-sand-light: var(--color-sand-light);
+  --color-dark: #17221f;
+  --color-dark-2: #1c2229;
+  --color-sand: #d9c9a6;
+  --color-sand-light: #efe6d3;
+
+  --font-vazir: "Vazirmatn", sans-serif;
 }
+
+/* -------------------------------------
+   Base Styles
+------------------------------------- */
 
 * {
   box-sizing: border-box;
@@ -33,8 +119,13 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Tahoma, Arial, sans-serif;
+  font-family: Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+[lang="fa"],
+[lang="fa"] * {
+  font-family: "Vazirmatn", sans-serif;
 }
 
 a {
@@ -48,7 +139,10 @@ textarea {
   font: inherit;
 }
 
-/* gradient-e hero (cover) */
+/* -------------------------------------
+   Hero Gradient
+------------------------------------- */
+
 .hero-gradient {
-  background: linear-gradient(to bottom, #1c2229 0%, #17221f 35%, #d9c9a6 100%);
+  background: linear-gradient(to bottom, #1c2229 0%, #17221f 35%, #f3ecde 100%);
 }
