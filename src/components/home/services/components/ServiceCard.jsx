@@ -4,8 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
-import { cardVariants, iconVariants } from "../animations";
-
 export default function ServiceCard({
   item,
   detailsLabel,
@@ -13,7 +11,6 @@ export default function ServiceCard({
 }) {
   return (
     <motion.article
-      variants={shouldReduceMotion ? {} : cardVariants}
       whileHover={
         shouldReduceMotion
           ? undefined
@@ -25,7 +22,10 @@ export default function ServiceCard({
               },
             }
       }
-      className="group mx-auto flex w-full max-w-[360px] flex-col gap-3"
+      className="
+        group mx-auto flex w-full max-w-[360px]
+        flex-col gap-3
+      "
     >
       {/* Main Card */}
       <div
@@ -46,16 +46,19 @@ export default function ServiceCard({
       >
         {/* Background Glow */}
         <div
+          aria-hidden="true"
           className="
             pointer-events-none absolute -right-24 -top-24 -z-10
             h-56 w-56 rounded-full
             bg-[#d9c9a6]/10 blur-[80px]
             transition-all duration-700
-            group-hover:scale-150 group-hover:bg-[#d9c9a6]/20
+            group-hover:scale-150
+            group-hover:bg-[#d9c9a6]/20
           "
         />
 
         <div
+          aria-hidden="true"
           className="
             pointer-events-none absolute -bottom-28 -left-24 -z-10
             h-56 w-56 rounded-full
@@ -67,18 +70,19 @@ export default function ServiceCard({
 
         {/* Top Decorative Line */}
         <div
+          aria-hidden="true"
           className="
             absolute left-1/2 top-0 h-px w-1/3
             -translate-x-1/2
-            bg-gradient-to-r from-transparent via-[#d9c9a6]/60 to-transparent
+            bg-gradient-to-r
+            from-transparent via-[#d9c9a6]/60 to-transparent
             transition-all duration-500
             group-hover:w-2/3
           "
         />
 
         {/* Icon */}
-        <motion.div
-          variants={shouldReduceMotion ? {} : iconVariants}
+        <div
           className="
             relative z-10 mb-5 flex h-[76px] w-[76px]
             items-center justify-center rounded-[22px]
@@ -100,10 +104,11 @@ export default function ServiceCard({
             className="
               h-[52px] w-[52px] brightness-0 invert
               transition-transform duration-500
-              group-hover:scale-110 group-hover:-rotate-6
+              group-hover:scale-110
+              group-hover:-rotate-6
             "
           />
-        </motion.div>
+        </div>
 
         {/* Title */}
         <h3
@@ -134,10 +139,12 @@ export default function ServiceCard({
 
         {/* Bottom Accent */}
         <div
+          aria-hidden="true"
           className="
             absolute bottom-0 left-1/2 h-[3px] w-0
             -translate-x-1/2
-            bg-gradient-to-r from-transparent via-[#d9c9a6] to-transparent
+            bg-gradient-to-r
+            from-transparent via-[#d9c9a6] to-transparent
             transition-all duration-700
             group-hover:w-3/4
           "
@@ -145,15 +152,15 @@ export default function ServiceCard({
 
         {/* Card Number */}
         <span
+          aria-hidden="true"
           className="
             pointer-events-none absolute bottom-4 right-5
             text-4xl font-black tracking-tighter
             text-white/[0.035] transition-all duration-500
             group-hover:text-[#d9c9a6]/10
           "
-          aria-hidden="true"
         >
-          0{item.id}
+          {String(item.id).padStart(2, "0")}
         </span>
       </div>
 
@@ -161,17 +168,16 @@ export default function ServiceCard({
       <Link
         href={item.href}
         className="
-          group/btn relative flex h-[48px] items-center justify-center
-          overflow-hidden rounded-full
+          group/btn relative flex h-[48px] items-center
+          justify-center overflow-hidden rounded-full
           border-2 border-[#17221f]
           bg-transparent
           text-sm font-bold text-[#17221f]
-          transition-all duration-400
+          transition-all duration-300
           hover:border-[#17221f] hover:!text-white
           sm:text-base
         "
       >
-        {/* Button Background */}
         <span
           className="
             absolute inset-0 origin-right scale-x-0

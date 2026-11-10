@@ -48,7 +48,9 @@ export default function Header() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-3 sm:px-4">
-        <div className="w-full max-w-[1100px] overflow-hidden rounded-b-[24px] border border-white/10 bg-[#262b30]/95 text-white shadow-xl backdrop-blur-xl sm:rounded-b-[32px]">
+        <div className="w-full max-w-[1100px]
+         overflow-hidden rounded-b-[24px]
+          border border-white/10 bg-[#262b30]/95 text-white shadow-xl backdrop-blur-xl sm:rounded-b-[32px]">
           <div
             dir={isFa ? "rtl" : "ltr"}
             className="flex h-[68px] items-center justify-between px-4 sm:h-[76px] sm:px-8"
@@ -137,7 +139,7 @@ export default function Header() {
           w-[min(88vw,390px)]
           overflow-hidden rounded-[28px]
           border border-white/10
-          bg-[#202a28]/95
+          bg-[#262b30]/95
           text-white shadow-2xl
           backdrop-blur-2xl
           transition-[transform,opacity,visibility]

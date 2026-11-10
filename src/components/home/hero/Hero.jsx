@@ -57,7 +57,7 @@ export default function Hero() {
           className="
             sticky top-0 h-[100svh]
             min-h-[600px] overflow-hidden
-            bg-foreground text-white
+            bg-[#111c20] text-white
             motion-reduce:static
             motion-reduce:h-auto
             motion-reduce:min-h-[650px]

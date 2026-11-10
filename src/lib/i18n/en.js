@@ -265,6 +265,27 @@ const en = {
       },
     ],
   },
+  cooperationCTA: {
+    title: "Let's Work Together",
+    description:
+      "For more information about our copper wire rod production line installation and commissioning services, and to discuss cooperation opportunities, please get in touch with our experts.",
+    contact: "Contact Us",
+    call: "Talk to Our Experts",
+    ariaLabel: "Cooperation Request",
+  },
+  footer: {
+    home: "Home",
+    about: "About Us",
+    services: "Our Services",
+    projects: "Our Projects",
+    news: "News",
+    contact: "Contact Us",
+    ariaLabel: "Footer Navigation",
+    instagram: "Instagram",
+    telegram: "Telegram",
+    whatsapp: "WhatsApp",
+    copyright: "All rights reserved by Poya Mes Gilan.",
+  },
 };
 
 export default en;

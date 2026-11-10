@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
 const locales = ["fa", "en"];
 
@@ -18,6 +19,7 @@ export default async function LocaleLayout({ children, params }) {
     <div lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
       <Header />
       {children}
+      <Footer />
     </div>
   );
 }

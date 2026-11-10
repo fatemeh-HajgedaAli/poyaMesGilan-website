@@ -3,131 +3,60 @@
 import { useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/index";
-
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { useAboutAnimation } from "./useAboutAnimation";
 
 export default function About() {
   const { locale } = useParams();
-  const dict = getDictionary(locale);
-
-  const isFa = locale === "fa";
   const shouldReduceMotion = useReducedMotion();
+  const dict = getDictionary(locale);
+  const isFa = locale === "fa";
 
   const [aboutOpen, setAboutOpen] = useState(false);
   const [companyOpen, setCompanyOpen] = useState(false);
 
   const sectionRef = useRef(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  // حرکات ظریف‌تر برای حفظ موقعیت مرکزی کارت‌ها
-  const imageScale = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [0.94, 1, 1.03],
-  );
-
-  const aboutY = useTransform(scrollYProgress, [0, 0.5, 1], [20, 0, -10]);
-
-  const companyY = useTransform(scrollYProgress, [0, 0.5, 1], [25, 0, -12]);
-
-  const statsY = useTransform(scrollYProgress, [0, 0.5, 1], [20, 0, -10]);
-
-  const scrollStyle = (value) => ({
-    y: shouldReduceMotion ? 0 : value,
-  });
-
-  const viewportSettings = {
-    once: true,
-    amount: 0.2,
-  };
-
-  const statsContainer = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const statVariants = {
-    hidden: {
-      opacity: 0,
-      scale: 0.92,
-    },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
-  const contentVariants = {
-    hidden: {
-      opacity: 0,
-      height: 0,
-      y: -8,
-    },
-    visible: {
-      opacity: 1,
-      height: "auto",
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0 : 0.35,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-    exit: {
-      opacity: 0,
-      height: 0,
-      y: -8,
-      transition: {
-        duration: shouldReduceMotion ? 0 : 0.25,
-      },
-    },
-  };
+  // GSAP Animation
+  useAboutAnimation(sectionRef);
 
   return (
     <section
       ref={sectionRef}
       id="about"
       dir={isFa ? "rtl" : "ltr"}
+      lang={locale}
       className="
+        relative
         flex min-h-[100svh] items-center
-        overflow-hidden
         bg-[#d9c9a6]
         px-4 py-10
         sm:px-8
         lg:py-12
       "
     >
-      <div className="mx-auto flex w-full max-w-5xl items-center">
+      <div className="mx-auto flex flex-col w-full max-w-5xl items-center">
+        {/* Section Heading */}
+        <div className="mb-6">
+          <motion.h2
+            className="
+  relative mb-4 mt-4
+  text-center text-[28px] font-extrabold text-[#111]
+  after:absolute after:-bottom-4 after:left-1/2
+  after:h-[3px] after:w-32 after:-translate-x-1/2
+  after:rounded-full after:bg-[#17221f]
+  sm:text-3xl
+  lg:text-[40px]
+"
+          >
+            {isFa ? "درباره ما" : "About Us"}
+          </motion.h2>
+        </div>
         <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-5">
           {/* About Card */}
-          <motion.article
-            style={scrollStyle(aboutY)}
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportSettings}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.7,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <article
             className="
+              about-card
               flex flex-col
               overflow-hidden
               rounded-2xl
@@ -139,6 +68,7 @@ export default function About() {
               lg:p-7
             "
           >
+            {/* About Header */}
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-xl font-bold sm:text-2xl">
                 {dict.about.title}
@@ -148,13 +78,13 @@ export default function About() {
                 type="button"
                 onClick={() => setAboutOpen((prev) => !prev)}
                 aria-expanded={aboutOpen}
+                aria-label={aboutOpen ? "Close description" : "Read more"}
                 className="
                   flex h-9 w-9 shrink-0 items-center justify-center
                   rounded-full border border-[#17221f]/15
                   text-xl transition-transform
                   lg:pointer-events-none
                 "
-                aria-label={aboutOpen ? "Close description" : "Read more"}
               >
                 <span
                   className={`transition-transform duration-300 ${
@@ -166,30 +96,28 @@ export default function About() {
               </button>
             </div>
 
-            <AnimatePresence initial={false}>
-              {(aboutOpen || undefined) && (
-                <motion.div
-                  variants={contentVariants}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                  className="overflow-hidden lg:hidden"
-                >
-                  <p className="pt-3 text-sm leading-7 text-[#17221f]/75">
-                    {dict.about.description}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Mobile Description */}
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-300 lg:hidden ${
+                aboutOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="pt-3 text-sm leading-7 text-[#17221f]/75">
+                  {dict.about.description}
+                </p>
+              </div>
+            </div>
 
+            {/* Desktop Description */}
             <p className="hidden pt-3 text-sm leading-7 text-[#17221f]/75 lg:block">
               {dict.about.description}
             </p>
 
-            <motion.div
-              style={{
-                scale: shouldReduceMotion ? 1 : imageScale,
-              }}
+            {/* About Image */}
+            <div
               className="
                 mt-4 flex flex-1
                 items-center justify-center
@@ -200,6 +128,7 @@ export default function About() {
                 src="/images/about/aboutImage.webp"
                 alt={dict.about.imageAlt}
                 className="
+                  about-image
                   h-auto
                   max-h-[300px]
                   w-full
@@ -207,27 +136,19 @@ export default function About() {
                   sm:max-h-[340px]
                 "
               />
-            </motion.div>
-          </motion.article>
+            </div>
+          </article>
 
           {/* Company Card */}
-          <motion.div
-            style={scrollStyle(companyY)}
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportSettings}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.7,
-              delay: 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <div
             className="
+              company-card
               flex flex-col
               items-center justify-center
               gap-4
               rounded-2xl
               border border-[var(--color-sand)]
-              bg-[#17221f]
+              bg-[#262b30]/95
               p-6
               text-center
               text-white
@@ -274,34 +195,29 @@ export default function About() {
                 </span>
               </button>
 
-              <AnimatePresence initial={false}>
-                {(companyOpen || undefined) && (
-                  <motion.div
-                    variants={contentVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    className="overflow-hidden lg:hidden"
-                  >
-                    <p className="pt-3 text-sm leading-7 text-white/70">
-                      {dict.about.companyDescription}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Mobile Description */}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 lg:hidden ${
+                  companyOpen
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <p className="pt-3 text-sm leading-7 text-white/70">
+                    {dict.about.companyDescription}
+                  </p>
+                </div>
+              </div>
 
+              {/* Desktop Description */}
               <p className="hidden pt-3 text-sm leading-7 text-white/70 lg:block">
                 {dict.about.companyDescription}
               </p>
             </div>
 
             {/* Statistics */}
-            <motion.div
-              style={scrollStyle(statsY)}
-              variants={statsContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={viewportSettings}
+            <div
               className="
                 grid w-full
                 grid-cols-2
@@ -312,10 +228,10 @@ export default function About() {
               "
             >
               {dict.about.stats.map((item, index) => (
-                <motion.div
+                <div
                   key={index}
-                  variants={statVariants}
                   className="
+                    about-stat
                     flex min-h-[105px]
                     flex-col
                     items-center
@@ -334,10 +250,10 @@ export default function About() {
                   <span className="text-center text-xs leading-5 sm:text-sm">
                     {item.label}
                   </span>
-                </motion.div>
+                </div>
               ))}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

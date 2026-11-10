@@ -1,13 +1,13 @@
 export const viewportSettings = {
-  once: true,
+  once: false,
   amount: 0.2,
 };
 
 export const headingVariants = {
   hidden: {
-    opacity: 0,
+    opacity: 1,
     y: 35,
-    filter: "blur(8px)",
+    filter: "blur(4px)",
   },
   visible: {
     opacity: 1,
@@ -24,18 +24,18 @@ export const gridVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.18,
-      delayChildren: 0.15,
+      staggerChildren: 0.14,
+      delayChildren: 0.05,
     },
   },
 };
 
 export const cardVariants = {
   hidden: {
-    opacity: 0,
-    y: 65,
-    scale: 0.94,
-    filter: "blur(8px)",
+    opacity: 1,
+    y: 45,
+    scale: 0.96,
+    filter: "blur(4px)",
   },
   visible: {
     opacity: 1,
@@ -51,9 +51,9 @@ export const cardVariants = {
 
 export const iconVariants = {
   hidden: {
-    opacity: 0,
-    scale: 0.5,
-    rotate: -15,
+    opacity: 1,
+    scale: 0.75,
+    rotate: -10,
   },
   visible: {
     opacity: 1,
@@ -61,7 +61,6 @@ export const iconVariants = {
     rotate: 0,
     transition: {
       duration: 0.7,
-      delay: 0.2,
       ease: [0.22, 1, 0.36, 1],
     },
   },

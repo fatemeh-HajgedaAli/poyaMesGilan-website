@@ -4,6 +4,7 @@ import Services from "@/components/home/services/Services";
 import Projects from "@/components/home/projects/Projects";
 import ExecutionSteps from "@/components/home/executionSteps/ExecutionSteps";
 import NewsSection from "@/components/home/news/NewsSection";
+import CooperationCTA from "@/components/home/cooperationCTA/CooperationCTA";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,9 @@ export default function HomePage() {
       </section>
       <section id="news" className="scroll-mt-20">
         <NewsSection />
+      </section>
+      <section id="contact" className="scroll-mt-20">
+        <CooperationCTA />
       </section>
     </main>
   );
