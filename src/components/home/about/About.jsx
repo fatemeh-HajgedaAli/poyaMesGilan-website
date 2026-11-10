@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useParams } from "next/navigation";
-
 import { getDictionary } from "@/lib/i18n/index";
+
 import {
   motion,
+  AnimatePresence,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -13,14 +14,13 @@ import {
 
 export default function About() {
   const { locale } = useParams();
-
   const dict = getDictionary(locale);
+
   const isFa = locale === "fa";
   const shouldReduceMotion = useReducedMotion();
 
-  // -------------------------------------
-  // Scroll Animation
-  // -------------------------------------
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [companyOpen, setCompanyOpen] = useState(false);
 
   const sectionRef = useRef(null);
 
@@ -29,21 +29,27 @@ export default function About() {
     offset: ["start end", "end start"],
   });
 
+  // حرکات ظریف‌تر برای حفظ موقعیت مرکزی کارت‌ها
   const imageScale = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    [0.88, 1, 1.06],
+    [0.94, 1, 1.03],
   );
 
-  const aboutY = useTransform(scrollYProgress, [0, 0.5, 1], [55, 0, -25]);
+  const aboutY = useTransform(scrollYProgress, [0, 0.5, 1], [20, 0, -10]);
 
-  const companyY = useTransform(scrollYProgress, [0, 0.5, 1], [75, 0, -35]);
+  const companyY = useTransform(scrollYProgress, [0, 0.5, 1], [25, 0, -12]);
 
-  const statsY = useTransform(scrollYProgress, [0, 0.5, 1], [90, 0, -25]);
+  const statsY = useTransform(scrollYProgress, [0, 0.5, 1], [20, 0, -10]);
 
-  // -------------------------------------
-  // Stats Animation
-  // -------------------------------------
+  const scrollStyle = (value) => ({
+    y: shouldReduceMotion ? 0 : value,
+  });
+
+  const viewportSettings = {
+    once: true,
+    amount: 0.2,
+  };
 
   const statsContainer = {
     hidden: {},
@@ -70,134 +76,267 @@ export default function About() {
     },
   };
 
-  const viewportSettings = {
-    once: true,
-    amount: 0.2,
+  const contentVariants = {
+    hidden: {
+      opacity: 0,
+      height: 0,
+      y: -8,
+    },
+    visible: {
+      opacity: 1,
+      height: "auto",
+      y: 0,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.35,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
+    exit: {
+      opacity: 0,
+      height: 0,
+      y: -8,
+      transition: {
+        duration: shouldReduceMotion ? 0 : 0.25,
+      },
+    },
   };
-
-  // -------------------------------------
-  // Reduced Motion
-  // -------------------------------------
-
-  const scrollStyle = (value) => ({
-    y: shouldReduceMotion ? 0 : value,
-  });
-
-  // -------------------------------------
-  // Render
-  // -------------------------------------
 
   return (
     <section
       ref={sectionRef}
       id="about"
       dir={isFa ? "rtl" : "ltr"}
-      className="overflow-hidden bg-[#d9c9a6] px-4 py-16 sm:px-8 md:py-24"
+      className="
+        flex min-h-[100svh] items-center
+        overflow-hidden
+        bg-[#d9c9a6]
+        px-4 py-10
+        sm:px-8
+        lg:py-12
+      "
     >
-      <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
-        {/* About Card */}
-
-        <motion.article
-          style={scrollStyle(aboutY)}
-          className="flex flex-col overflow-hidden rounded-2xl bg-white p-6 text-[#17221f] sm:p-8"
-        >
-          <motion.h2
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportSettings}
-            transition={{ duration: 0.7 }}
-            className="mb-4 font-serif text-3xl italic text-[#17221f]/80"
-          >
-            {dict.about.title}
-          </motion.h2>
-
-          <motion.p
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={viewportSettings}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="text-sm leading-8 text-[#17221f]/80 sm:text-base"
-          >
-            {dict.about.description}
-          </motion.p>
-
-          {/* Image */}
-
-          <motion.div
-            style={{
-              scale: shouldReduceMotion ? 1 : imageScale,
-            }}
-            className="mt-6 flex flex-1 items-end justify-center"
-          >
-            <img
-              src="/images/aboutImage.webp"
-              alt={dict.about.imageAlt}
-              className="h-auto max-h-[360px] w-full object-contain"
-            />
-          </motion.div>
-        </motion.article>
-
-        {/* Company Intro + Stats */}
-
-        <div className="flex flex-col gap-4">
-          {/* Company Card */}
-
+      <div className="mx-auto flex w-full max-w-5xl items-center">
+        <div className="grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-2 lg:gap-5">
+          {/* About Card */}
           <motion.article
-            style={scrollStyle(companyY)}
-            initial={shouldReduceMotion ? false : { opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            style={scrollStyle(aboutY)}
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSettings}
-            transition={{ duration: 0.8 }}
-            className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-[var(--color-sand)] bg-[#17221f] p-8 text-center text-white"
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="
+              flex flex-col
+              overflow-hidden
+              rounded-2xl
+              bg-white
+              p-5
+              text-[#17221f]
+              shadow-sm
+              sm:p-6
+              lg:p-7
+            "
           >
-            <motion.img
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={viewportSettings}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              src="/images/logo.webp"
-              alt={dict.company.name}
-              className="h-14 w-auto"
-            />
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-xl font-bold sm:text-2xl">
+                {dict.about.title}
+              </h2>
 
-            <p className="max-w-xs text-sm leading-8 text-white/90 sm:text-base">
-              {dict.about.companyDescription}
+              <button
+                type="button"
+                onClick={() => setAboutOpen((prev) => !prev)}
+                aria-expanded={aboutOpen}
+                className="
+                  flex h-9 w-9 shrink-0 items-center justify-center
+                  rounded-full border border-[#17221f]/15
+                  text-xl transition-transform
+                  lg:pointer-events-none
+                "
+                aria-label={aboutOpen ? "Close description" : "Read more"}
+              >
+                <span
+                  className={`transition-transform duration-300 ${
+                    aboutOpen ? "rotate-45" : ""
+                  }`}
+                >
+                  +
+                </span>
+              </button>
+            </div>
+
+            <AnimatePresence initial={false}>
+              {(aboutOpen || undefined) && (
+                <motion.div
+                  variants={contentVariants}
+                  initial="hidden"
+                  animate="visible"
+                  exit="exit"
+                  className="overflow-hidden lg:hidden"
+                >
+                  <p className="pt-3 text-sm leading-7 text-[#17221f]/75">
+                    {dict.about.description}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <p className="hidden pt-3 text-sm leading-7 text-[#17221f]/75 lg:block">
+              {dict.about.description}
             </p>
+
+            <motion.div
+              style={{
+                scale: shouldReduceMotion ? 1 : imageScale,
+              }}
+              className="
+                mt-4 flex flex-1
+                items-center justify-center
+                lg:mt-5
+              "
+            >
+              <img
+                src="/images/about/aboutImage.webp"
+                alt={dict.about.imageAlt}
+                className="
+                  h-auto
+                  max-h-[300px]
+                  w-full
+                  object-contain
+                  sm:max-h-[340px]
+                "
+              />
+            </motion.div>
           </motion.article>
 
-          {/* Statistics */}
-
+          {/* Company Card */}
           <motion.div
-            style={scrollStyle(statsY)}
-            variants={statsContainer}
-            initial={shouldReduceMotion ? false : "hidden"}
-            whileInView="visible"
+            style={scrollStyle(companyY)}
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={viewportSettings}
-            className="grid flex-1 grid-cols-2 gap-3 rounded-2xl bg-[#4b4e52] p-3"
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.7,
+              delay: 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="
+              flex flex-col
+              items-center justify-center
+              gap-4
+              rounded-2xl
+              border border-[var(--color-sand)]
+              bg-[#17221f]
+              p-6
+              text-center
+              text-white
+              shadow-sm
+              sm:p-7
+              lg:p-6
+            "
           >
-            {dict.about.stats.map((item) => (
-              <motion.div
-                key={item.label}
-                variants={shouldReduceMotion ? {} : statVariants}
-                whileHover={
-                  shouldReduceMotion
-                    ? undefined
-                    : {
-                        y: -5,
-                        transition: { duration: 0.2 },
-                      }
-                }
-                className="flex min-h-[110px] flex-col items-center justify-center gap-1 rounded-xl border border-[var(--color-sand)] text-[var(--color-sand)]"
-              >
-                <span className="text-2xl font-bold" dir="ltr">
-                  {item.value}
-                </span>
+            {/* Company Logo */}
+            <div className="flex w-full items-center justify-center">
+              <img
+                src="/images/logo/logo.webp"
+                alt={dict.company.name}
+                className="
+                  h-auto
+                  max-h-[100px]
+                  max-w-[180px]
+                  object-contain
+                  sm:max-h-[115px]
+                "
+              />
+            </div>
 
-                <span className="text-center text-sm text-[var(--color-sand)]">
-                  {item.label}
+            {/* Company Description */}
+            <div className="w-full">
+              <button
+                type="button"
+                onClick={() => setCompanyOpen((prev) => !prev)}
+                aria-expanded={companyOpen}
+                className="
+                  flex w-full items-center justify-center gap-2
+                  text-base font-semibold
+                  lg:pointer-events-none
+                "
+              >
+                <span>{dict.company.name}</span>
+
+                <span
+                  className={`text-xl transition-transform duration-300 lg:hidden ${
+                    companyOpen ? "rotate-45" : ""
+                  }`}
+                >
+                  +
                 </span>
-              </motion.div>
-            ))}
+              </button>
+
+              <AnimatePresence initial={false}>
+                {(companyOpen || undefined) && (
+                  <motion.div
+                    variants={contentVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="exit"
+                    className="overflow-hidden lg:hidden"
+                  >
+                    <p className="pt-3 text-sm leading-7 text-white/70">
+                      {dict.about.companyDescription}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <p className="hidden pt-3 text-sm leading-7 text-white/70 lg:block">
+                {dict.about.companyDescription}
+              </p>
+            </div>
+
+            {/* Statistics */}
+            <motion.div
+              style={scrollStyle(statsY)}
+              variants={statsContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportSettings}
+              className="
+                grid w-full
+                grid-cols-2
+                gap-3
+                rounded-2xl
+                bg-[#4b4e52]
+                p-3
+              "
+            >
+              {dict.about.stats.map((item, index) => (
+                <motion.div
+                  key={index}
+                  variants={statVariants}
+                  className="
+                    flex min-h-[105px]
+                    flex-col
+                    items-center
+                    justify-center
+                    gap-2
+                    rounded-xl
+                    border border-[var(--color-sand)]
+                    px-2 py-4
+                    text-[var(--color-sand)]
+                  "
+                >
+                  <span className="text-2xl font-bold sm:text-3xl">
+                    {item.value}
+                  </span>
+
+                  <span className="text-center text-xs leading-5 sm:text-sm">
+                    {item.label}
+                  </span>
+                </motion.div>
+              ))}
+            </motion.div>
           </motion.div>
         </div>
       </div>
