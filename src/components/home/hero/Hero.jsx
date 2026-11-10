@@ -1,204 +1,172 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { motion, MotionConfig, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { ArrowLeft, ArrowRight, ArrowDown } from "lucide-react";
 import { useParams } from "next/navigation";
 
 import { getDictionary } from "@/lib/i18n/index";
-// -------------------------------------
-// Animation Variants
-// -------------------------------------
+import useHeroAnimation from "./useHeroAnimation";
 
-const titleVariants = {
-  hidden: {
-    opacity: 0,
-    y: 70,
-    scale: 0.88,
-    filter: "blur(16px)",
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    filter: "blur(0px)",
-    transition: {
-      duration: 1.4,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
-const descriptionVariants = {
-  hidden: {
-    opacity: 0,
-    y: 30,
-    filter: "blur(8px)",
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.9,
-      ease: "easeOut",
-      delay: 0.25,
-    },
-  },
-};
-
-const buttonsVariants = {
-  hidden: {
-    opacity: 0,
-    y: 25,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: "easeOut",
-      delay: 0.5,
-    },
-  },
-};
-
-const arrowVariants = {
-  rest: { x: 0 },
-  hover: { x: -5 },
-};
-
-// -------------------------------------
-// Hero
-// -------------------------------------
+const HERO_IMAGE = "/images/hero/hero.jpg";
 
 export default function Hero() {
-  const shouldReduceMotion = useReducedMotion();
-
   const { locale } = useParams();
   const dict = getDictionary(locale);
 
   const isFa = locale === "fa";
 
   const titleImage = isFa
-    ? "/images/heroTitle-fa.webp"
-    : "/images/heroTitle-en.svg";
+    ? "/images/hero/heroTitle-fa.webp"
+    : "/images/hero/heroTitle-en.svg";
 
-  const motionVariants = shouldReduceMotion
-    ? {
-        hidden: { opacity: 1 },
-        visible: { opacity: 1 },
-      }
-    : undefined;
+  // Animation refs
+  const heroRef = useRef(null);
+  const sectionRef = useRef(null);
+
+  const mediaRef = useRef(null);
+  const imageRef = useRef(null);
+
+  const titleRef = useRef(null);
+  const copyRef = useRef(null);
+  const buttonsRef = useRef(null);
+  const scrollHintRef = useRef(null);
+
+  useHeroAnimation({
+    heroRef,
+    sectionRef,
+    mediaRef,
+    imageRef,
+    titleRef,
+    copyRef,
+    buttonsRef,
+    scrollHintRef,
+    isFa,
+  });
 
   return (
-    <MotionConfig reducedMotion="user">
-      {/*
-        Mobile: height is based on content (no fixed 100svh),
-        so there is no big empty space under the buttons.
-        sm and up: same as before (full screen hero).
-      */}
+    <div ref={heroRef}>
       <section
+        ref={sectionRef}
         dir={isFa ? "rtl" : "ltr"}
         className="
-          hero-gradient relative flex
-          items-center justify-center
-          overflow-hidden px-5 text-center text-white
-          min-h-[520px] pt-28 pb-14
-          sm:min-h-[650px] sm:h-[100svh] sm:max-h-[850px] sm:pt-20 sm:pb-0
-        "
+    relative h-[200svh] lg:h-[220svh]
+    motion-reduce:h-auto
+  "
       >
-        {/* Background Image */}
-
         <div
           className="
-            absolute inset-0 z-0
-            bg-cover bg-no-repeat
-            bg-[position:62%_center]
-            sm:bg-center
-          "
-          style={{
-            backgroundImage: `
-              linear-gradient(
-                to bottom,
-                rgba(28, 34, 41, 0.82) 0%,
-                rgba(23, 34, 31, 0.68) 30%,
-                rgba(58, 61, 58, 0.55) 55%,
-                rgba(168, 156, 130, 0.48) 78%,
-                rgba(217, 201, 166, 0.65) 100%
-              ),
-              url('/images/heroImage.webp')
-            `,
-          }}
-        />
-
-        {/* Hero Content */}
-
-        <div
-          className="
-            relative z-10 mx-auto flex w-full max-w-4xl mb-14
-            translate-y-0 sm:-translate-y-12 lg:-translate-y-14
-            flex-col items-center gap-4 sm:gap-5
+            sticky top-0 h-[100svh]
+            min-h-[600px] overflow-hidden
+            bg-foreground text-white
+            motion-reduce:static
+            motion-reduce:h-auto
+            motion-reduce:min-h-[650px]
           "
         >
-          {/* Title Image */}
+          {/* Background image reveal */}
 
-          <motion.img
-            key={locale}
-            src={titleImage}
-            alt={dict.company.name}
-            initial="hidden"
-            animate="visible"
-            variants={motionVariants || titleVariants}
-            className="w-full max-w-[300px] object-contain sm:max-w-[650px]"
-          />
-
-          {/* Description */}
-
-          <motion.p
-            initial="hidden"
-            animate="visible"
-            variants={motionVariants || descriptionVariants}
-            className="-mt-2 text-lg font-bold leading-relaxed text-white sm:-mt-12 sm:text-2xl md:-mt-16 md:text-3xl"
+          <div
+            ref={mediaRef}
+            className="
+              absolute inset-0 z-0
+              overflow-hidden
+              will-change-[clip-path]
+            "
           >
-            {dict.hero.description}
-          </motion.p>
+            <div
+              ref={imageRef}
+              className="
+                absolute inset-0
+                bg-cover bg-no-repeat
+                bg-[position:62%_center]
+                sm:bg-center
+                will-change-transform
+              "
+              style={{
+                backgroundImage: `
+                  linear-gradient(
+                    to bottom,
+                    rgba(28, 34, 41, 0.78) 0%,
+                    rgba(23, 34, 31, 0.60) 35%,
+                    rgba(58, 61, 58, 0.48) 65%,
+                    rgba(23, 34, 31, 0.72) 100%
+                  ),
+                  url('${HERO_IMAGE}')
+                `,
+              }}
+            />
+          </div>
+          {/* Main content */}
 
-          {/* Buttons */}
+          <div className="relative z-10 flex h-full flex-col items-center justify-center px-5 text-center sm:px-8">
+            {/* Original title */}
 
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={motionVariants || buttonsVariants}
-            className="mt-2 flex flex-wrap justify-center gap-3 sm:mt-4"
-          >
-            <motion.a
-              href="#contact"
-              whileHover={shouldReduceMotion ? {} : { y: -4, scale: 1.03 }}
-              whileTap={shouldReduceMotion ? {} : { scale: 0.96 }}
-              className="rounded-full bg-[#17221f] px-7 py-3 text-white transition-colors hover:bg-[#253d38]"
+            <div
+              ref={titleRef}
+              className="flex w-full flex-col items-center will-change-transform"
             >
-              {dict.hero.consultation}
-            </motion.a>
+              <img
+                key={locale}
+                src={titleImage}
+                alt={dict.company.name}
+                className="w-full max-w-[300px] object-contain sm:max-w-[550px] md:max-w-[650px] lg:max-w-[720px]"
+              />
+            </div>
 
-            <motion.a
-              href="#services"
-              initial="rest"
-              whileHover="hover"
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-              className="flex items-center gap-2 rounded-full bg-white px-7 py-3 !text-[#17221f] transition-colors hover:bg-[#efe6d3]"
+            {/* Description */}
+
+            <p
+              ref={copyRef}
+              className="mt-6 max-w-2xl text-base font-bold leading-relaxed text-white sm:mt-9 sm:text-xl md:text-2xl"
             >
-              {dict.hero.cooperation}
+              {dict.hero.description}
+            </p>
 
-              <motion.span
-                variants={arrowVariants}
-                transition={{ duration: 0.2 }}
+            {/* CTA */}
+
+            <div
+              ref={buttonsRef}
+              className="mt-7 flex flex-wrap items-center justify-center gap-3"
+            >
+              <a
+                href="#contact"
+                className="rounded-full bg-[#17221f] px-7 py-3 text-sm text-white transition-colors duration-300 hover:bg-[#253d38] sm:text-base"
               >
-                {isFa ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
-              </motion.span>
-            </motion.a>
-          </motion.div>
+                {dict.hero.consultation}
+              </a>
+
+              <a
+                href="#services"
+                className="group flex items-center gap-2 rounded-full bg-white px-7 py-3 text-sm !text-[#17221f] transition-colors duration-300 hover:bg-[#efe6d3] sm:text-base"
+              >
+                {dict.hero.cooperation}
+
+                <span className="transition-transform duration-300 group-hover:-translate-x-1">
+                  {isFa ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
+                </span>
+              </a>
+            </div>
+          </div>
+
+          {/* Scroll indicator */}
+
+          <div
+            ref={scrollHintRef}
+            className="
+              absolute bottom-6 left-1/2 z-20
+              flex -translate-x-1/2
+              items-center gap-2
+              whitespace-nowrap
+              text-[10px] tracking-[0.18em]
+              text-white/80
+              sm:text-xs
+            "
+          >
+            <ArrowDown size={15} />
+            <span>SCROLL TO EXPLORE</span>
+          </div>
         </div>
       </section>
-    </MotionConfig>
+    </div>
   );
 }
