@@ -18,37 +18,38 @@ export default function ServiceCard({
         shouldReduceMotion
           ? undefined
           : {
-              y: -12,
+              y: -6,
               transition: {
                 duration: 0.4,
                 ease: [0.22, 1, 0.36, 1],
               },
             }
       }
-      className="group relative flex flex-col gap-4"
+      className="group mx-auto flex w-full max-w-[360px] flex-col gap-3"
     >
       {/* Main Card */}
       <div
         className="
-          relative isolate flex min-h-[440px] flex-col items-center
-          overflow-hidden rounded-[24px]
+          relative isolate flex min-h-[340px] flex-col
+          items-center justify-center
+          overflow-hidden rounded-[22px]
           border border-white/[0.08]
           bg-gradient-to-br from-[#1b292e] via-[#101a1f] to-[#0b1216]
-          px-7 py-10 text-center text-white
-          shadow-[0_15px_45px_rgba(0,0,0,0.08)]
+          px-5 py-7 text-center text-white
+          shadow-[0_15px_40px_rgba(0,0,0,0.08)]
           transition-all duration-500
           group-hover:border-[#d9c9a6]/30
-          group-hover:shadow-[0_25px_60px_rgba(16,26,31,0.22)]
-          sm:min-h-[470px]
-          lg:min-h-[490px]
+          group-hover:shadow-[0_20px_45px_rgba(16,26,31,0.2)]
+          sm:min-h-[360px]
+          lg:min-h-[370px]
         "
       >
         {/* Background Glow */}
         <div
           className="
             pointer-events-none absolute -right-24 -top-24 -z-10
-            h-64 w-64 rounded-full
-            bg-[#d9c9a6]/10 blur-[90px]
+            h-56 w-56 rounded-full
+            bg-[#d9c9a6]/10 blur-[80px]
             transition-all duration-700
             group-hover:scale-150 group-hover:bg-[#d9c9a6]/20
           "
@@ -56,9 +57,9 @@ export default function ServiceCard({
 
         <div
           className="
-            pointer-events-none absolute -bottom-32 -left-24 -z-10
-            h-64 w-64 rounded-full
-            bg-[#55a9a0]/10 blur-[90px]
+            pointer-events-none absolute -bottom-28 -left-24 -z-10
+            h-56 w-56 rounded-full
+            bg-[#55a9a0]/10 blur-[80px]
             transition-all duration-700
             group-hover:scale-125
           "
@@ -79,8 +80,8 @@ export default function ServiceCard({
         <motion.div
           variants={shouldReduceMotion ? {} : iconVariants}
           className="
-            relative z-10 mb-8 flex h-24 w-24
-            items-center justify-center rounded-[28px]
+            relative z-10 mb-5 flex h-[76px] w-[76px]
+            items-center justify-center rounded-[22px]
             border border-white/10
             bg-white/[0.04]
             shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]
@@ -88,16 +89,16 @@ export default function ServiceCard({
             transition-all duration-500
             group-hover:border-[#d9c9a6]/30
             group-hover:bg-[#d9c9a6]/10
-            group-hover:shadow-[0_0_35px_rgba(217,201,166,0.12)]
+            group-hover:shadow-[0_0_30px_rgba(217,201,166,0.12)]
           "
         >
           <Image
             src={item.icon}
             alt=""
-            width={64}
-            height={64}
+            width={52}
+            height={52}
             className="
-              h-16 w-16 brightness-0 invert
+              h-[52px] w-[52px] brightness-0 invert
               transition-transform duration-500
               group-hover:scale-110 group-hover:-rotate-6
             "
@@ -107,12 +108,12 @@ export default function ServiceCard({
         {/* Title */}
         <h3
           className="
-            relative z-10 mb-5
-            text-[25px] font-extrabold leading-[1.6]
+            relative z-10 mb-3
+            text-xl font-extrabold leading-[1.6]
             text-white transition-colors duration-300
             group-hover:text-[#e8d8b7]
-            sm:text-[29px]
-            lg:text-[32px]
+            sm:text-[23px]
+            lg:text-[25px]
           "
         >
           {item.title}
@@ -121,11 +122,11 @@ export default function ServiceCard({
         {/* Description */}
         <p
           className="
-            relative z-10 max-w-[340px]
-            text-[15px] font-normal leading-[2]
+            relative z-10 max-w-[300px]
+            text-sm font-normal leading-[1.9]
             text-white/65 transition-colors duration-300
             group-hover:text-white/85
-            sm:text-base lg:text-lg
+            sm:text-[15px]
           "
         >
           {item.desc}
@@ -142,11 +143,11 @@ export default function ServiceCard({
           "
         />
 
-        {/* Card Number / Decoration */}
+        {/* Card Number */}
         <span
           className="
-            pointer-events-none absolute bottom-5 right-7
-            text-5xl font-black tracking-tighter
+            pointer-events-none absolute bottom-4 right-5
+            text-4xl font-black tracking-tighter
             text-white/[0.035] transition-all duration-500
             group-hover:text-[#d9c9a6]/10
           "
@@ -160,14 +161,14 @@ export default function ServiceCard({
       <Link
         href={item.href}
         className="
-          group/btn relative flex h-[58px] items-center justify-center
+          group/btn relative flex h-[48px] items-center justify-center
           overflow-hidden rounded-full
           border-2 border-[#17221f]
           bg-transparent
-          text-base font-bold text-[#17221f]
+          text-sm font-bold text-[#17221f]
           transition-all duration-400
           hover:border-[#17221f] hover:!text-white
-          sm:text-lg lg:text-xl
+          sm:text-base
         "
       >
         {/* Button Background */}
@@ -181,19 +182,21 @@ export default function ServiceCard({
         />
 
         <span
-          className="relative z-10 transition-transform 
-        duration-300 group-hover/btn:-translate-x-2"
+          className="
+            relative z-10 transition-transform duration-300
+            group-hover/btn:-translate-x-2
+          "
         >
           {detailsLabel}
         </span>
 
         <svg
           className={`
-    absolute z-10 h-6 w-6
-    transition-transform duration-300
-    group-hover/btn:translate-x-2
-    ${item.href.startsWith("/fa/") ? "left-6" : "right-6 rotate-180"}
-  `}
+            absolute z-10 h-5 w-5
+            transition-transform duration-300
+            group-hover/btn:translate-x-2
+            ${item.href.startsWith("/fa/") ? "left-5" : "right-5 rotate-180"}
+          `}
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

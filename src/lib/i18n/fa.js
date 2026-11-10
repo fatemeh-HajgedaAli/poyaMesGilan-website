@@ -49,7 +49,7 @@ const fa = {
         title: "نصب و راه‌اندازی خطوط مفتول",
         desc: "نصب و راه‌اندازی خط مفتول مس شامل آماده‌سازی، مونتاژ، تست و تولید آزمایشی است.",
         icon: "/icons/factory.svg",
-         image: "/images/services/installation.jpg",
+        image: "/images/services/installation.jpg",
         href: "/fa/services/installation",
 
         detail: {
@@ -88,7 +88,7 @@ const fa = {
         title: "ساخت کوره و پاتیل ریخته‌گری",
         desc: "ساخت کوره و پاتیل ریخته‌گری شامل طراحی و ساخت کوره ذوب، پاتیل حمل مذاب و سیستم کنترل دما است.",
         icon: "/icons/flame.svg",
-          image: "/images/services/manufacturing.jpg",
+        image: "/images/services/manufacturing.jpg",
         href: "/fa/services/furnace",
 
         detail: {
@@ -125,7 +125,7 @@ const fa = {
         title: "خدمات مهندسی و مشاوره",
         desc: "خدمات مهندسی و مشاوره شامل طراحی فنی، انتخاب تجهیزات، نظارت بر نصب و بهینه‌سازی تولید است.",
         icon: "/icons/engineering.svg",
-          image: "/images/services/consultingServices.jpg",
+        image: "/images/services/consultingServices.jpg",
         href: "/fa/services/engineering",
 
         detail: {
@@ -155,6 +155,106 @@ const fa = {
             },
           ],
         },
+      },
+    ],
+  },
+  projects: {
+    title: "پروژه‌های اجرا شده",
+    previous: "پروژه قبلی",
+    next: "پروژه بعدی",
+    showProject: "نمایش پروژه",
+
+    items: [
+      {
+        id: 1,
+        title: "پروژه سرچشمه",
+        description: "راه‌اندازی موفق خط تولید مفتول مسی در مجتمع مس سرچشمه",
+        image: "/images/projects/project.webp",
+      },
+      {
+        id: 2,
+        title: "پروژه دوم",
+        description: "توضیح کوتاه پروژه دوم",
+        image: "/images/projects/02.jpg",
+      },
+      {
+        id: 3,
+        title: "پروژه سوم",
+        description: "توضیح کوتاه پروژه سوم",
+        image: "/images/projects/03.jpg",
+      },
+      {
+        id: 4,
+        title: "پروژه چهارم",
+        description: "توضیح کوتاه پروژه چهارم",
+        image: "/images/projects/04.jpg",
+      },
+    ],
+  },
+  executionSteps: {
+    title: "مراحل اجرا",
+    eyebrow: "فرایند اجرای پروژه",
+    description:
+      "از مشاوره تا راه‌اندازی، هر پروژه با فرایندی مهندسی‌شده و نظارت فنی دقیق اجرا می‌شود.",
+
+    steps: [
+      {
+        id: 1,
+        title: "مشاوره و نیازسنجی",
+        description:
+          "بررسی نیاز کارفرما، تحلیل فنی اولیه و تعیین محدوده پروژه.",
+      },
+      {
+        id: 2,
+        title: "بازدید و ارزیابی",
+        description:
+          "بازدید میدانی از محل پروژه، بررسی شرایط موجود و شناسایی محدودیت‌های فنی.",
+      },
+      {
+        id: 3,
+        title: "طراحی و مهندسی",
+        description:
+          "طراحی فنی تجهیزات و خط تولید، انتخاب مواد و تجهیزات، و تهیه نقشه‌های اجرایی.",
+      },
+      {
+        id: 4,
+        title: "ساخت و تأمین تجهیزات",
+        description:
+          "ساخت قطعات، تأمین تجهیزات موردنیاز و آماده‌سازی برای نصب و اجرا.",
+      },
+      {
+        id: 5,
+        title: "نصب و راه‌اندازی",
+        description: "حمل تجهیزات به سایت، نصب، مونتاژ و راه‌اندازی خط تولید.",
+      },
+    ],
+  },
+  news: {
+    title: "اخبار و تازه‌های پویا مس گیلان",
+    sectionLabel: "اخبار پویا مس گیلان",
+    readMore: "ادامه خبر",
+
+    items: [
+      {
+        id: 1,
+        title: "حضور پویا مس گیلان در نمایشگاه تخصصی صنعت مس و فلزات تهران",
+        excerpt:
+          "شرکت پویا مس گیلان با معرفی توانمندی‌ها و دستاوردهای خود در زمینه طراحی و ساخت کوره‌ها و پاتیل‌های ریخته‌گری، در نمایشگاه تخصصی صنعت مس و فلزات تهران حضور یافت.",
+        date: "۱ مرداد ۱۴۰۵",
+        dateTime: "2026-07-23",
+        image: "/images/news/news-1.jpg",
+        href: "news/1",
+      },
+      {
+        id: 2,
+        title:
+          "نصب و راه‌اندازی خط تولید مفتول مسی در یکی از واحدهای صنعتی گیلان",
+        excerpt:
+          "فرآیند نصب و راه‌اندازی خط تولید مفتول مسی در یکی از مجموعه‌های صنعتی استان گیلان با موفقیت به پایان رسید. این پروژه با هدف توسعه ظرفیت تولید و ارتقای توانمندی‌های صنعتی اجرا شد.",
+        date: "۱۲ شهریور ۱۴۰۵",
+        dateTime: "2026-09-03",
+        image: "/images/news/news-2.jpg",
+        href: "news/2",
       },
     ],
   },

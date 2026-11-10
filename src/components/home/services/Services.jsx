@@ -11,6 +11,7 @@ import ServiceCard from "./components/ServiceCard";
 
 export default function Services() {
   const { locale } = useParams();
+
   const dict = getDictionary(locale);
   const shouldReduceMotion = useReducedMotion();
 
@@ -21,9 +22,16 @@ export default function Services() {
       id="services"
       dir={locale === "fa" ? "rtl" : "ltr"}
       lang={locale}
-      className="overflow-hidden bg-[#f4f4f4] px-5 py-24 sm:px-8 lg:py-32"
+      className="
+        flex min-h-[100svh] items-center
+        overflow-hidden
+        bg-[#f4f4f4]
+        px-4 py-10
+        sm:px-8 sm:py-12
+        lg:px-12 lg:py-12
+      "
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto w-full max-w-5xl">
         <ServicesHeading
           title={dict.services.title}
           subtitle={dict.services.subtitle}
@@ -35,7 +43,13 @@ export default function Services() {
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
           viewport={viewportSettings}
-          className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+          className="
+            mx-auto grid w-full
+            grid-cols-1
+            gap-4
+            sm:grid-cols-2 sm:gap-5
+            lg:grid-cols-3 lg:gap-5
+          "
         >
           {services.map((item) => (
             <ServiceCard
