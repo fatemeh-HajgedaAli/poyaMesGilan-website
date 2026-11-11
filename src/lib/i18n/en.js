@@ -23,7 +23,7 @@ const en = {
   },
 
   about: {
-    title: "About Us",
+    title: "Poya Mes Gilan",
     description:
       "Poya Mes Gilan, established in 2024, focuses on the copper and copper wire industry, providing specialized installation and commissioning services for copper wire production lines.",
     companyDescription:

@@ -146,3 +146,30 @@ textarea {
 .hero-gradient {
   background: linear-gradient(to bottom, #1c2229 0%, #17221f 35%, #f3ecde 100%);
 }
+
+@keyframes projects-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-projects-progress {
+  animation: projects-progress 5000ms linear forwards;
+}
+@keyframes projects-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-projects-progress {
+  animation: projects-progress 5000ms linear forwards;
+}

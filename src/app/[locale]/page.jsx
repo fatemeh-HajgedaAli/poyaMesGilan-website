@@ -5,10 +5,12 @@ import Projects from "@/components/home/projects/Projects";
 import ExecutionSteps from "@/components/home/executionSteps/ExecutionSteps";
 import NewsSection from "@/components/home/news/NewsSection";
 import CooperationCTA from "@/components/home/cooperationCTA/CooperationCTA";
+import HashScroll from "@/components/common/HashScroll";
 
 export default function HomePage() {
   return (
     <main>
+      <HashScroll />
       <Hero />
       <section id="about" className="scroll-mt-20">
         <About />
