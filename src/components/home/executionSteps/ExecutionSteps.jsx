@@ -4,11 +4,9 @@ import { useRef, useState } from "react";
 import { useParams } from "next/navigation";
 
 import { getDictionary } from "@/lib/i18n/index";
-
 import { useExecutionStepsAnimation } from "./useExecutionStepsAnimation";
 
 import ExecutionStepsHeading from "./components/ExecutionStepsHeading";
-import ExecutionStepsGuide from "./components/ExecutionStepsGuide";
 import ExecutionStepsList from "./components/ExecutionStepsList";
 import ExecutionStepDescription from "./components/ExecutionStepDescription";
 
@@ -19,16 +17,16 @@ export default function ExecutionSteps() {
   const isRTL = locale === "fa";
 
   const t = getDictionary(locale);
-  const steps = t.executionSteps.steps;
+  const steps = t?.executionSteps?.steps ?? [];
 
   const [activeStep, setActiveStep] = useState(null);
 
   const sectionRef = useRef(null);
   const stepsRef = useRef(null);
 
-  useExecutionStepsAnimation(sectionRef, stepsRef, steps?.length ?? 0);
+  useExecutionStepsAnimation(sectionRef, stepsRef, steps.length);
 
-  if (!steps?.length) return null;
+  if (!steps.length) return null;
 
   const selectedStep = steps.find((step) => step.id === activeStep);
 
@@ -49,8 +47,7 @@ export default function ExecutionSteps() {
       aria-label={t.executionSteps.title}
       className="
         relative flex min-h-[100svh] items-center
-        bg-white
-        px-4 py-10
+        bg-white px-4 py-10
         sm:px-8 sm:py-12
         md:px-10
         lg:px-12 lg:py-12
@@ -62,8 +59,6 @@ export default function ExecutionSteps() {
           title={t.executionSteps.title}
           description={t.executionSteps.description}
         />
-
-        <ExecutionStepsGuide isRTL={isRTL} />
 
         <ExecutionStepsList
           steps={steps}

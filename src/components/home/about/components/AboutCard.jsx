@@ -6,13 +6,7 @@ const script = Great_Vibes({
   weight: "400",
 });
 
-export default function AboutCard({
-  title,
-  description,
-  imageAlt,
-  isOpen,
-  onToggle,
-}) {
+export default function AboutCard({ title, description, imageAlt }) {
   return (
     <article
       className="
@@ -33,50 +27,24 @@ export default function AboutCard({
           <span aria-hidden="true">About</span>
           <span className="sr-only">{title}</span>
         </h2>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Close description" : "Read more"}
-          className="
-            absolute end-0 top-1/2 flex h-8 w-8
-            -translate-y-1/2 items-center justify-center
-            rounded-full border border-[#17221f]/15
-            text-xl lg:hidden
-          "
-        >
-          <span
-            className={`transition-transform duration-300 ${
-              isOpen ? "rotate-45" : ""
-            }`}
-          >
-            +
-          </span>
-        </button>
       </div>
 
-      {/* Mobile Description */}
-      <div
-        className={`grid transition-[grid-template-rows,opacity] duration-300 lg:hidden ${
-          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-        }`}
+      {/* Description - All Screens */}
+      <p
+        className="
+          mx-auto w-full shrink-0
+          pt-2 text-sm leading-7
+          text-center text-[#17221f]/85
+          sm:text-base
+          lg:text-sm
+          xl:text-base
+        "
       >
-        <div className="overflow-hidden">
-          <p className="pt-2 text-sm leading-7 text-[#17221f]/85">
-            {description}
-          </p>
-        </div>
-      </div>
-
-      {/* Desktop Description */}
-      <p className="hidden shrink-0 pt-2 text-sm leading-7 text-[#17221f]/85 lg:block xl:text-base">
         {description}
       </p>
 
       {/* About Image */}
-      <div className="mt-2 flex min-h-0 flex-1 items-center justify-center">
+      <div className="mt-3 flex min-h-0 flex-1 items-center justify-center">
         <Image
           src="/images/about/aboutImage.webp"
           alt={imageAlt}

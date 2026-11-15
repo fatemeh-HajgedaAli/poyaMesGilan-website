@@ -21,15 +21,20 @@ export default function CooperationCTA() {
       lang={currentLocale}
       aria-label={text.ariaLabel}
       className="
-  relative isolate mx-12 my-4 flex
-  min-h-[550px] w-auto
-  flex-col items-center justify-center
-  overflow-hidden rounded-[38px]
-  px-4 py-16
-  sm:mx-4 sm:min-h-[550px] sm:px-4
-  lg:mx-12 lg:my-4 lg:min-h-[650px]
-  xl:mx-16
-"
+    relative isolate mx-2 my-3 flex
+    min-h-[500px] w-auto
+    flex-col items-center justify-center
+    overflow-hidden rounded-[28px]
+    px-3 py-12
+
+    sm:mx-4 sm:min-h-[550px] sm:px-4
+    sm:rounded-[32px]
+
+    lg:mx-12 lg:my-4 lg:min-h-[650px]
+    lg:rounded-[38px]
+
+    xl:mx-16
+  "
       style={{
         backgroundImage: "url('/images/cooperation/cooperation.webp')",
         backgroundSize: "cover",

@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ["10.54.7.167"],
+  allowedDevOrigins: ["172.20.10.4"],
 
   turbopack: {
     rules: {

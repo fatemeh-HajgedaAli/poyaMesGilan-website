@@ -8,7 +8,7 @@ export default function FooterNavigation({ locale, ariaLabel, links }) {
       <ul
         className="
     flex flex-wrap items-center justify-center
-    gap-x-3 gap-y-3
+    gap-x-12 gap-y-4
     md:justify-center md:gap-x-8
     lg:gap-x-42
   "

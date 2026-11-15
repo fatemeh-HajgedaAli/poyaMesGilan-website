@@ -9,23 +9,28 @@ const CARD_HEIGHTS = [
 ];
 
 export default function ExecutionStepsList({
-  steps,
+  steps = [],
   locale,
   isRTL,
   activeStep,
   stepsRef,
   onStepClick,
 }) {
+  if (!steps.length) return null;
+
   return (
     <ol
       ref={stepsRef}
       dir="ltr"
       className="
-        flex w-full flex-row-reverse
-        items-end gap-1.5 mt-[-12%]
-        sm:gap-2
+        flex w-full flex-row-reverse items-end
+        gap-2 overflow-x-auto overflow-y-hidden
+        mt-[-5%] px-3 pb-4
+        snap-x snap-mandatory
+        scrollbar-none
+        sm:gap-2 sm:mt-[-12%] sm:px-0
         md:gap-3
-        lg:gap-4
+        lg:gap-4 lg:overflow-visible lg:pb-0
       "
     >
       {steps.map((step, i) => {
@@ -44,45 +49,47 @@ export default function ExecutionStepsList({
             data-step-number={step.id}
             dir={isRTL ? "rtl" : "ltr"}
             className={`
-              relative min-w-0 flex-1
-              overflow-hidden
-              rounded-t-xl
-              shadow-md
-              sm:rounded-t-2xl
-              lg:rounded-t-3xl
+              group relative flex-none snap-center
+              w-[115px]
+              overflow-hidden rounded-t-2xl
+              shadow-md transition-all duration-500
+              sm:w-auto sm:flex-1
               ${CARD_HEIGHTS[i] || ""}
-              transition-shadow duration-300
-              hover:shadow-lg
               ${
                 isLast
                   ? "bg-[#d9cbb0] text-[#111c20]"
                   : "bg-[#111c20] text-white"
               }
-              ${isActive ? "ring-2 ring-[#a66a3f] ring-offset-2" : ""}
+              ${
+                isActive
+                  ? "ring-2 ring-[#a66a3f] ring-offset-2 shadow-xl"
+                  : "opacity-90 hover:opacity-100"
+              }
             `}
           >
             <button
               type="button"
-              onClick={() => onStepClick(step.id)}
+              onClick={() => onStepClick?.(step.id)}
               aria-expanded={isActive}
               aria-controls="execution-step-description"
               className="
-                flex h-full w-full
-                flex-col items-stretch justify-start
-                gap-3
-                p-1.5 text-start
-                sm:gap-4 sm:p-2
+                relative flex h-full w-full
+                flex-col items-center justify-center
+                gap-3 p-2 text-center
+                sm:items-stretch sm:justify-start
+                sm:gap-3 sm:p-2 sm:text-start
                 md:gap-5 md:p-3
-                lg:gap-5 lg:p-4
+                lg:p-4
               "
             >
               {/* Number */}
               <span
                 dir="ltr"
                 className="
-                  self-start
-                  text-base font-black tracking-tight
-                  sm:text-xl md:text-3xl lg:text-4xl
+                  relative z-10
+                  text-xl font-black tracking-tight
+                  sm:self-start sm:text-xl
+                  md:text-3xl lg:text-4xl
                 "
               >
                 {stepNumber}
@@ -92,8 +99,9 @@ export default function ExecutionStepsList({
               <div className="relative z-10 min-w-0">
                 <span
                   className={`
-                    mb-1 block h-[2px] w-4
-                    sm:mb-2 sm:w-6 lg:mb-3 lg:w-8
+                    mx-auto mb-2 block h-[2px] w-6
+                    sm:mx-0 sm:mb-2 sm:w-6
+                    lg:mb-3 lg:w-8
                     ${isLast ? "bg-[#a66a3f]" : "bg-[#c49a6c]"}
                   `}
                 />
@@ -126,24 +134,34 @@ export default function ExecutionStepsList({
               </div>
 
               {/* Decorative Number */}
-              {/* Decorative Number */}
               <span
                 dir="ltr"
                 aria-hidden="true"
                 className={`
-    pointer-events-none absolute
-    -bottom-1 -left-1
-    text-3xl font-black leading-none
-    tracking-tighter
-    opacity-100
-    sm:-bottom-2 sm:text-5xl
-    md:text-7xl
-    lg:-bottom-7 lg:-left-2 lg:text-[100px]
-    ${isLast ? "text-[#111c20]/[0.07]" : "text-white/[0.07]"}
-  `}
+                  pointer-events-none absolute
+                  -bottom-1 -left-1
+                  text-5xl font-black leading-none
+                  tracking-tighter opacity-[0.07]
+                  sm:-bottom-2 sm:text-5xl
+                  md:text-7xl
+                  lg:-bottom-7 lg:-left-2 lg:text-[100px]
+                  ${isLast ? "text-[#111c20]" : "text-white"}
+                `}
               >
                 {stepNumber}
               </span>
+
+              {/* Active Indicator */}
+              {isActive && (
+                <span
+                  className="
+                    absolute bottom-0 left-1/2
+                    h-1 w-10 -translate-x-1/2
+                    rounded-full bg-[#c49a6c]
+                    sm:hidden
+                  "
+                />
+              )}
             </button>
           </li>
         );

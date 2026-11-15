@@ -1,3 +1,4 @@
+import Image from "next/image";
 const SOCIALS = [
   {
     key: "instagram",
@@ -17,8 +18,47 @@ const SOCIALS = [
     label: "WhatsApp",
     Icon: WhatsappIcon,
   },
+  {
+    key: "eitaa",
+    href: "https://eitaa.com/",
+    label: "Eitaa",
+    Icon: EitaaIcon,
+  },
+  {
+    key: "bale",
+    href: "https://ble.ir/",
+    label: "Bale",
+    Icon: BaleIcon,
+  },
 ];
 
+function EitaaIcon() {
+  return (
+    <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white">
+      <Image
+        src="/icons/eitaa.png"
+        alt=""
+        width={32}
+        height={32}
+        className="h-full w-full object-contain"
+      />
+    </span>
+  );
+}
+
+function BaleIcon() {
+  return (
+    <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-white">
+      <Image
+        src="/icons/bale.png"
+        alt=""
+        width={32}
+        height={32}
+        className="h-full w-full object-contain"
+      />
+    </span>
+  );
+}
 function InstagramIcon() {
   return (
     <svg

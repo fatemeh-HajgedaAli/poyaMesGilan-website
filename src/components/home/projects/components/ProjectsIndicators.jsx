@@ -1,4 +1,5 @@
 import { formatNumber } from "@/lib/utils/formatNumber";
+import { ArrowLeft } from "lucide-react";
 
 export default function ProjectsIndicators({
   projects,
@@ -10,12 +11,9 @@ export default function ProjectsIndicators({
   onSelect,
 }) {
   return (
-    <>
+    <div className="mt-5 flex flex-col items-center gap-5">
       {/* Slide Indicators */}
-      <div
-        className="mx-auto mt-5 flex items-center justify-center gap-3"
-        dir="ltr"
-      >
+      <div className="flex items-center justify-center gap-3" dir="ltr">
         {projects.map((project, index) => (
           <button
             key={project.id}
@@ -42,31 +40,32 @@ export default function ProjectsIndicators({
         ))}
       </div>
 
-      {/* Progress Bar */}
-      {total > 1 && (
-        <div
-          className="mx-auto mt-4 h-1 max-w-[160px] overflow-hidden rounded-full bg-gray-300"
-          aria-hidden="true"
-        >
-          <div
-            key={current}
-            className={`
-              h-full w-full origin-left rounded-full
-              bg-[#1a1226]
-              ${paused ? "" : "animate-projects-progress"}
-            `}
-          />
-        </div>
-      )}
-
-      {/* Slide Counter */}
-      <p
-        dir="ltr"
-        className="mt-3 text-center text-xs font-medium tracking-widest text-gray-500"
+      {/* Show All Projects */}
+      <a
+        href="/projects"
+        className="
+          group inline-flex items-center justify-center gap-2
+          rounded-full border border-[#17221f]/15
+          bg-white/60 px-5 py-2.5
+          text-xs font-medium text-[#17221f]
+          shadow-sm backdrop-blur-sm
+          transition-all duration-300
+          hover:border-[#17221f]
+          hover:bg-[#17221f]
+          hover:!text-white
+          sm:px-6 sm:py-3 sm:text-sm
+        "
       >
-        {formatNumber(current + 1, locale)} {labels.counterSeparator} /{" "}
-        {formatNumber(total, locale)}
-      </p>
-    </>
+        <span>مشاهده همه پروژه‌ها</span>
+
+        <ArrowLeft
+          className="
+            size-4 transition-transform duration-300
+            group-hover:-translate-x-1 
+          "
+          aria-hidden="true"
+        />
+      </a>
+    </div>
   );
 }

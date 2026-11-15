@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { useParams } from "next/navigation";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { getDictionary } from "@/lib/i18n/index";
 
@@ -16,6 +18,16 @@ export default function NewsSection() {
   const dict = getDictionary(locale);
   const news = dict.news.items;
 
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const nextSlide = () => {
+    setActiveIndex((prev) => (prev + 1) % news.length);
+  };
+
+  const prevSlide = () => {
+    setActiveIndex((prev) => (prev - 1 + news.length) % news.length);
+  };
+
   return (
     <section
       id="news"
@@ -25,7 +37,7 @@ export default function NewsSection() {
       className="
         flex min-h-[100svh] items-center
         overflow-hidden
-        bg-[#f5f5f5]
+        bg-sand-light
         px-4 py-10
         sm:px-8
         md:px-10
@@ -35,7 +47,89 @@ export default function NewsSection() {
       <div className="mx-auto w-full max-w-5xl">
         <NewsHeading title={dict.news.title} />
 
-        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 md:gap-5 lg:gap-6">
+        {/* Mobile Slider */}
+        <div className="md:hidden">
+          <div className="overflow-hidden">
+            <div
+              className="flex transition-transform duration-500 ease-in-out"
+              style={{
+                transform: `translateX(${activeIndex * (isRTL ? 100 : -100)}%)`,
+              }}
+            >
+              {news.map((item) => (
+                <div key={item.id} className="w-full shrink-0 px-1">
+                  <NewsCard
+                    item={item}
+                    locale={locale}
+                    readMoreLabel={dict.news.readMore}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Slider Controls */}
+          <div className="mt-5 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label={isRTL ? "اسلاید قبلی" : "Previous slide"}
+              className="
+                flex h-11 w-11 items-center justify-center
+                rounded-full border border-[#111c20]/20
+                text-[#111c20]
+                transition-all duration-300
+                hover:bg-[#111c20] hover:text-white
+                active:scale-95
+              "
+            >
+              {isRTL ? <ChevronRight size={22} /> : <ChevronLeft size={22} />}
+            </button>
+
+            <div className="flex items-center gap-2" aria-live="polite">
+              {news.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={
+                    isRTL
+                      ? `رفتن به اسلاید ${index + 1}`
+                      : `Go to slide ${index + 1}`
+                  }
+                  aria-current={activeIndex === index ? "true" : undefined}
+                  className={`
+                    h-2 rounded-full transition-all duration-300
+                    ${
+                      activeIndex === index
+                        ? "w-7 bg-[#111c20]"
+                        : "w-2 bg-[#111c20]/25"
+                    }
+                  `}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label={isRTL ? "اسلاید بعدی" : "Next slide"}
+              className="
+                flex h-11 w-11 items-center justify-center
+                rounded-full border border-[#111c20]/20
+                text-[#111c20]
+                transition-all duration-300
+                hover:bg-[#111c20] hover:text-white
+                active:scale-95
+              "
+            >
+              {isRTL ? <ChevronLeft size={22} /> : <ChevronRight size={22} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop Grid */}
+        <div className="hidden grid-cols-2 gap-5 md:grid lg:gap-6">
           {news.map((item) => (
             <NewsCard
               key={item.id}

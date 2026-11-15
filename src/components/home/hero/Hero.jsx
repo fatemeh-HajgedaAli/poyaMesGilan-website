@@ -20,7 +20,7 @@ export default function Hero() {
       dir={isFa ? "rtl" : "ltr"}
       lang={currentLocale}
       aria-label={t.company.name}
-      className="relative flex min-h-[100vh] w-full
+      className="relative flex min-h-[100vh] w-full 
        items-center justify-center overflow-hidden"
     >
       <HeroBackground />
