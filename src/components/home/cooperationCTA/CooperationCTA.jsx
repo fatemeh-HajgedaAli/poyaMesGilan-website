@@ -1,10 +1,11 @@
+
 "use client";
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/index";
 
-export default function CooperationCTA() {
+export default function CooperationCTA({ phoneNumber = "" }) {
   const { locale } = useParams();
 
   const currentLocale = locale === "en" ? "en" : "fa";
@@ -13,7 +14,8 @@ export default function CooperationCTA() {
   const dict = getDictionary(currentLocale);
   const text = dict.cooperationCTA;
 
-  const phoneNumber = "+989XXXXXXXXX";
+  const normalizedPhone = phoneNumber.trim();
+  const hasPhoneNumber = normalizedPhone.length > 0;
 
   return (
     <section
@@ -21,20 +23,17 @@ export default function CooperationCTA() {
       lang={currentLocale}
       aria-label={text.ariaLabel}
       className="
-    relative isolate mx-2 my-3 flex
-    min-h-[500px] w-auto
-    flex-col items-center justify-center
-    overflow-hidden rounded-[28px]
-    px-3 py-12
-
-    sm:mx-4 sm:min-h-[550px] sm:px-4
-    sm:rounded-[32px]
-
-    lg:mx-12 lg:my-4 lg:min-h-[650px]
-    lg:rounded-[38px]
-
-    xl:mx-16
-  "
+        relative isolate mx-2 my-3 flex
+        min-h-[500px] w-auto
+        flex-col items-center justify-center
+        overflow-hidden rounded-[28px]
+        px-3 py-12
+        sm:mx-4 sm:min-h-[550px] sm:px-4
+        sm:rounded-[32px]
+        lg:mx-12 lg:my-4 lg:min-h-[650px]
+        lg:rounded-[38px]
+        xl:mx-16
+      "
       style={{
         backgroundImage: "url('/images/cooperation/cooperation.webp')",
         backgroundSize: "cover",
@@ -98,27 +97,29 @@ export default function CooperationCTA() {
             sm:mt-10 sm:gap-6
           "
         >
-          {/* Direct Call (translucent) - first child = right side in RTL */}
-          <a
-            href={`tel:${phoneNumber}`}
-            className="
-              inline-flex min-w-0 flex-1
-              items-center justify-center
-              whitespace-nowrap rounded-full
-              bg-white/10 px-4 py-3
-              text-sm font-bold !text-white
-              backdrop-blur-sm
-              transition-all duration-300
-              hover:-translate-y-1 hover:bg-white/20
-              sm:min-w-[170px] sm:flex-none
-              sm:px-10 sm:py-3.5 sm:text-lg
-              md:min-w-[210px] md:text-xl
-            "
-          >
-            {text.call}
-          </a>
+          {/* Direct Call */}
+          {hasPhoneNumber ? (
+            <a
+              href={`tel:${normalizedPhone}`}
+              className="
+                inline-flex min-w-0 flex-1
+                items-center justify-center
+                whitespace-nowrap rounded-full
+                bg-white/10 px-4 py-3
+                text-sm font-bold !text-white
+                backdrop-blur-sm
+                transition-all duration-300
+                hover:-translate-y-1 hover:bg-white/20
+                sm:min-w-[170px] sm:flex-none
+                sm:px-10 sm:py-3.5 sm:text-lg
+                md:min-w-[210px] md:text-xl
+              "
+            >
+              {text.call}
+            </a>
+          ) : null}
 
-          {/* Contact Page (white) */}
+          {/* Contact Page */}
           <Link
             href={`/${currentLocale}/contact`}
             className="

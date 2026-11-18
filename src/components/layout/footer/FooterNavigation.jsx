@@ -7,10 +7,13 @@ export default function FooterNavigation({ locale, ariaLabel, links }) {
     <nav aria-label={ariaLabel} className="mt-10 md:mt-14">
       <ul
         className="
-    flex flex-wrap items-center justify-center
-    gap-x-12 gap-y-4
-    md:justify-center md:gap-x-8
-    lg:gap-x-42
+    grid grid-cols-3
+    justify-items-center
+    gap-x-4 gap-y-4
+    mt-0
+    md:flex md:flex-wrap md:items-center md:justify-center
+    md:gap-x-8 md:gap-y-4
+    lg:gap-x-32
   "
       >
         {links.map(({ key, href, label }) => (

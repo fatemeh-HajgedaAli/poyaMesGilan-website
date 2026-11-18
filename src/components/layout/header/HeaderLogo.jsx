@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function HeaderLogo({ locale, companyName, onClick }) {
@@ -8,9 +9,12 @@ export default function HeaderLogo({ locale, companyName, onClick }) {
       onClick={onClick}
       className="flex shrink-0 items-center"
     >
-      <img
+      <Image
         src="/images/logo/logo.webp"
         alt={companyName}
+        width={180}
+        height={60}
+        priority
         className="h-9 w-auto sm:h-11"
       />
     </Link>

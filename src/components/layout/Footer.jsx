@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -11,7 +12,7 @@ import FooterSocials from "./footer/FooterSocials";
 
 const LOGO = "/images/logo/logo.webp";
 
-export default function Footer() {
+export default function Footer({ contactData }) {
   const params = useParams();
 
   const locale = params?.locale === "en" ? "en" : "fa";
@@ -24,9 +25,9 @@ export default function Footer() {
     { key: "home", href: "#home", label: common.home },
     { key: "about", href: "#about", label: common.about },
     { key: "services", href: "#services", label: common.services },
+    { key: "contact", href: "#contact", label: common.contact },
     { key: "projects", href: "#projects", label: common.projects },
     { key: "news", href: "#news", label: common.news },
-    { key: "contact", href: "#contact", label: common.contact },
   ];
 
   return (
@@ -42,7 +43,6 @@ export default function Footer() {
       "
     >
       <div className="mx-auto max-w-[1200px]">
-        {/* Logo */}
         <div className="flex justify-center">
           <Link href={`/${locale}`} aria-label={text.home}>
             <Image
@@ -55,17 +55,14 @@ export default function Footer() {
           </Link>
         </div>
 
-        {/* Navigation */}
         <FooterNavigation
           locale={locale}
           ariaLabel={text.ariaLabel}
           links={navigationLinks}
         />
 
-        {/* Divider */}
         <div className="mt-4 h-[2px] w-full bg-white md:mt-4" />
 
-        {/* Bottom Row */}
         <div
           className="
             mt-8 flex flex-col-reverse
@@ -73,7 +70,6 @@ export default function Footer() {
             md:mt-10 md:flex-row
           "
         >
-          {/* Copyright */}
           <p
             className="
               text-center text-xs
@@ -86,8 +82,10 @@ export default function Footer() {
             {text.copyright}
           </p>
 
-          {/* Social Links */}
-          <FooterSocials labels={text} />
+          <FooterSocials
+            labels={text}
+            socials={contactData?.socials}
+          />
         </div>
       </div>
     </footer>

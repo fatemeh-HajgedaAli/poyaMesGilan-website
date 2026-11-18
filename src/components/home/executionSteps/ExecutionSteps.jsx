@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 
 import { getDictionary } from "@/lib/i18n/index";
 import { useExecutionStepsAnimation } from "./useExecutionStepsAnimation";
-
+import MobileExecutionStepsSlider from "./components/MobileExecutionStepsSlider";
 import ExecutionStepsHeading from "./components/ExecutionStepsHeading";
 import ExecutionStepsList from "./components/ExecutionStepsList";
 import ExecutionStepDescription from "./components/ExecutionStepDescription";
@@ -59,7 +59,13 @@ export default function ExecutionSteps() {
           title={t.executionSteps.title}
           description={t.executionSteps.description}
         />
+        <MobileExecutionStepsSlider
+          steps={steps}
+          locale={locale}
+          isRTL={isRTL}
+        />
 
+     
         <ExecutionStepsList
           steps={steps}
           locale={locale}

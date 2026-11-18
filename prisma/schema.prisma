@@ -1,0 +1,297 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Locale {
+  FA
+  EN
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+// ==============================
+// Authentication
+// ==============================
+
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  name         String
+  passwordHash String
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model LoginRateLimit {
+  id              String    @id @default(cuid())
+  bucketKey       String    @unique @db.Char(64)
+  attempts        Int       @default(0)
+  windowStartedAt DateTime  @default(now())
+  blockedUntil    DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  @@index([blockedUntil])
+  @@map("login_rate_limits")
+}
+
+// ==============================
+// News
+// ==============================
+
+model News {
+  id           String            @id @default(cuid())
+  coverImage   String?           @db.VarChar(500)
+  viewCount    Int               @default(0)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  translations NewsTranslation[]
+
+  @@map("news")
+}
+
+model NewsTranslation {
+  id             String        @id @default(cuid())
+  newsId         String
+  locale         Locale
+  title          String        @db.VarChar(200)
+  excerpt        String?       @db.Text
+  content        String        @db.LongText
+  slug           String        @db.VarChar(191)
+  seoTitle       String?       @db.VarChar(160)
+  seoDescription String?       @db.VarChar(320)
+  status         ContentStatus @default(DRAFT)
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  news News @relation(fields: [newsId], references: [id], onDelete: Cascade)
+
+  @@unique([newsId, locale])
+  @@unique([locale, slug])
+  @@index([status, publishedAt])
+  @@map("news_translations")
+}
+
+// ==============================
+// Services
+// ==============================
+
+model Service {
+  id          String              @id @default(cuid())
+  icon        String?             @db.VarChar(500)
+  image       String?             @db.VarChar(500)
+  sortOrder   Int                 @default(0)
+  isActive    Boolean             @default(true)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+
+  translations ServiceTranslation[]
+  features     ServiceFeature[]
+
+  @@index([sortOrder])
+  @@map("services")
+}
+
+model ServiceTranslation {
+  id                String        @id @default(cuid())
+  serviceId         String
+  locale            Locale
+  title             String        @db.VarChar(200)
+  slug              String        @db.VarChar(191)
+  description       String        @db.Text
+  detailSubtitle    String?       @db.VarChar(255)
+  detailDescription String?       @db.LongText
+  status            ContentStatus @default(DRAFT)
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([serviceId, locale])
+  @@unique([locale, slug])
+  @@index([status])
+  @@map("service_translations")
+}
+
+model ServiceFeature {
+  id        String                   @id @default(cuid())
+  serviceId String
+  sortOrder Int                      @default(0)
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+
+  service      Service                      @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  translations ServiceFeatureTranslation[]
+
+  @@index([serviceId, sortOrder])
+  @@map("service_features")
+}
+
+model ServiceFeatureTranslation {
+  id          String   @id @default(cuid())
+  featureId   String
+  locale      Locale
+  title       String   @db.VarChar(200)
+  description String   @db.Text
+
+  feature ServiceFeature @relation(fields: [featureId], references: [id], onDelete: Cascade)
+
+  @@unique([featureId, locale])
+  @@map("service_feature_translations")
+}
+
+// ==============================
+// About Us
+// ==============================
+
+model AboutPage {
+  id          Int      @id @default(1)
+  image       String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  translations AboutTranslation[]
+  stats        AboutStat[]
+
+  @@map("about_page")
+}
+
+model AboutTranslation {
+  id                String   @id @default(cuid())
+  aboutPageId       Int
+  locale            Locale
+  title             String   @db.VarChar(200)
+  description       String   @db.LongText
+  companyDescription String? @db.Text
+  imageAlt          String?  @db.VarChar(255)
+  updatedAt         DateTime @updatedAt
+
+  aboutPage AboutPage @relation(fields: [aboutPageId], references: [id], onDelete: Cascade)
+
+  @@unique([aboutPageId, locale])
+  @@map("about_translations")
+}
+
+model AboutStat {
+  id          String                 @id @default(cuid())
+  aboutPageId Int
+  sortOrder   Int                    @default(0)
+
+  aboutPage   AboutPage              @relation(fields: [aboutPageId], references: [id], onDelete: Cascade)
+  translations AboutStatTranslation[]
+
+  @@index([aboutPageId, sortOrder])
+  @@map("about_stats")
+}
+
+model AboutStatTranslation {
+  id       String @id @default(cuid())
+  statId   String
+  locale   Locale
+  value    String @db.VarChar(50)
+  label    String @db.VarChar(100)
+
+  stat AboutStat @relation(fields: [statId], references: [id], onDelete: Cascade)
+
+  @@unique([statId, locale])
+  @@map("about_stat_translations")
+}
+
+// ==============================
+// Projects
+// ==============================
+
+model Project {
+  id          String               @id @default(cuid())
+  image       String?              @db.VarChar(500)
+  sortOrder   Int                  @default(0)
+  isActive    Boolean              @default(true)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  translations ProjectTranslation[]
+
+  @@index([sortOrder])
+  @@map("projects")
+}
+
+model ProjectTranslation {
+  id          String        @id @default(cuid())
+  projectId   String
+  locale      Locale
+  title       String        @db.VarChar(200)
+  slug        String        @db.VarChar(191)
+  description String        @db.Text
+  status      ContentStatus @default(DRAFT)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, locale])
+  @@unique([locale, slug])
+  @@index([status])
+  @@map("project_translations")
+}
+
+// ==============================
+// Execution Steps
+// ==============================
+
+model ExecutionStep {
+  id          String                        @id @default(cuid())
+  sortOrder   Int                           @default(0)
+  isActive    Boolean                       @default(true)
+  createdAt   DateTime                      @default(now())
+  updatedAt   DateTime                      @updatedAt
+
+  translations ExecutionStepTranslation[]
+
+  @@index([sortOrder])
+  @@map("execution_steps")
+}
+
+model ExecutionStepTranslation {
+  id          String         @id @default(cuid())
+  stepId      String
+  locale      Locale
+  title       String         @db.VarChar(200)
+  description String         @db.Text
+  status      ContentStatus  @default(DRAFT)
+
+  step ExecutionStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+
+  @@unique([stepId, locale])
+  @@index([status])
+  @@map("execution_step_translations")
+}

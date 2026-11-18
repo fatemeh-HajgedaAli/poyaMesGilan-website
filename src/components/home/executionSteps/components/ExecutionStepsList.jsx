@@ -23,15 +23,15 @@ export default function ExecutionStepsList({
       ref={stepsRef}
       dir="ltr"
       className="
-        flex w-full flex-row-reverse items-end
-        gap-2 overflow-x-auto overflow-y-hidden
-        mt-[-5%] px-3 pb-4
-        snap-x snap-mandatory
-        scrollbar-none
-        sm:gap-2 sm:mt-[-12%] sm:px-0
-        md:gap-3
-        lg:gap-4 lg:overflow-visible lg:pb-0
-      "
+  hidden w-full flex-row-reverse items-end
+  gap-2 overflow-x-auto overflow-y-hidden
+  mt-[-5%] px-3 pb-4
+  snap-x snap-mandatory
+  scrollbar-none
+  sm:flex sm:gap-2 sm:mt-[-12%] sm:px-0
+  md:gap-3
+  lg:gap-4 lg:overflow-visible lg:pb-0
+"
     >
       {steps.map((step, i) => {
         const isLast = i === steps.length - 1;

@@ -1,17 +1,37 @@
+
 import Image from "next/image";
-import { getDictionary } from "@/lib/i18n/index";
+import { getAboutPage } from "@/features/about-page/about-page.service.js";
 import { formatNumber } from "@/lib/utils/formatNumber";
-import Link from "next/link";
+
 export default async function AboutPage({ params }) {
   const { locale } = await params;
 
   const currentLocale = locale === "en" ? "en" : "fa";
   const isFa = currentLocale === "fa";
 
-  const dict = getDictionary(currentLocale);
-  const text = dict.about;
+  const aboutPage = getAboutPage();
 
-  const featuredStat = text.stats?.[0];
+  const companyName = aboutPage.company.name[currentLocale];
+  const tagline = aboutPage.company.tagline[currentLocale];
+
+  const text = {
+    ...aboutPage.content,
+    title: aboutPage.content.title[currentLocale],
+    description: aboutPage.content.description[currentLocale],
+    companyDescription:
+      aboutPage.content.companyDescription[currentLocale],
+    imageAlt: aboutPage.content.imageAlt[currentLocale],
+    imageCaption: aboutPage.content.imageCaption[currentLocale],
+    stats: aboutPage.stats.items
+      .slice()
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((stat) => ({
+        ...stat,
+        label: stat.label[currentLocale],
+      })),
+  };
+
+  const statsTitle = aboutPage.stats.title[currentLocale];
 
   return (
     <main
@@ -64,6 +84,7 @@ export default async function AboutPage({ params }) {
                 </span>
               </nav>
             </div>
+
             <h1 className="mt-7 max-w-2xl text-4xl font-black leading-[1.5] tracking-tight text-[#111c20] sm:text-5xl md:text-6xl lg:text-7xl">
               {text.title}
             </h1>
@@ -86,12 +107,11 @@ export default async function AboutPage({ params }) {
             <div className="mt-12 inline-flex items-center gap-4 rounded-full border border-[#b49b70]/40 bg-white/70 py-2 pe-7 ps-2 shadow-[0_10px_30px_rgba(7,21,26,0.06)] backdrop-blur">
               <div>
                 <p className="text-sm font-bold text-[#111c20]">
-                  {dict.company.name}
+                  {companyName}
                 </p>
+
                 <p className="mt-0.5 text-xs font-light text-[#849092]">
-                  {isFa
-                    ? "مهندسی، تولید و توسعه صنعت مس"
-                    : "Engineering, Production & Copper Industry"}
+                  {tagline}
                 </p>
               </div>
             </div>
@@ -104,10 +124,12 @@ export default async function AboutPage({ params }) {
               aria-hidden="true"
               className="absolute inset-0 rounded-t-[999px] rounded-b-[36px] border border-[#b87333]/70"
             />
+
             <div
               aria-hidden="true"
               className="absolute -inset-4 rounded-t-[999px] rounded-b-[48px] border border-[#b87333]/60"
             />
+
             <div
               aria-hidden="true"
               className="absolute -inset-8 rounded-t-[999px] rounded-b-[60px] border border-[#b87333]/15"
@@ -115,7 +137,7 @@ export default async function AboutPage({ params }) {
 
             <div className="group relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-[#07151a] shadow-[0_40px_90px_rgba(7,21,26,0.28)]">
               <Image
-                src="/images/project.webp"
+                src={text.image}
                 alt={text.imageAlt || (isFa ? "تصویر شرکت" : "Company")}
                 fill
                 priority
@@ -132,10 +154,9 @@ export default async function AboutPage({ params }) {
                 <span className="text-[10px] font-medium tracking-[0.35em] text-[#f3d9a8]/80">
                   POYA MES GILAN
                 </span>
+
                 <p className="mt-2 text-lg font-bold text-white">
-                  {isFa
-                    ? "نگاهی به توانمندی‌های ما"
-                    : "A Look at Our Capabilities"}
+                  {text.imageCaption}
                 </p>
               </div>
             </div>
@@ -145,7 +166,7 @@ export default async function AboutPage({ params }) {
 
       {/* ───────────── Stats: the copper line ───────────── */}
       <section className="relative isolate mx-5 mb-20 overflow-hidden rounded-[32px] bg-[#07151a] px-5 py-16 sm:mx-8 sm:rounded-[40px] sm:px-10 md:mx-12 md:mb-28 md:py-20 lg:mx-16">
-        {/* Dot grid (same language as the CTA) */}
+        {/* Dot grid */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 opacity-40"
@@ -175,23 +196,30 @@ export default async function AboutPage({ params }) {
           <span className="text-xs font-semibold tracking-[0.3em] text-[#c98a4b]">
             POYA MES GILAN
           </span>
+
           <h2 className="mt-4 text-2xl font-black text-white sm:text-4xl">
-            {isFa ? "توانمندی‌های ما در یک نگاه" : "Our Company at a Glance"}
+            {statsTitle}
           </h2>
+
           <span className="mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-transparent via-[#f3d9a8] to-transparent" />
         </div>
+
         {/* Stats on a copper wire */}
         <div className="relative">
           <div className="relative grid grid-cols-2 lg:grid-cols-4">
             {text.stats.map((stat, index) => (
               <div
-                key={`${stat.label}-${index}`}
+                key={stat.id}
                 className={`group relative flex flex-col items-center px-3 text-center
-          ${index % 2 === 0 ? "border-e border-[#c98a4b]/25" : ""}
-          ${index < 2 ? "border-b border-[#c98a4b]/25 pb-10" : "pt-10"}
-          lg:border-b-0 lg:py-0
-          ${index !== text.stats.length - 1 ? "lg:border-e lg:border-[#c98a4b]/25" : "lg:border-e-0"}
-        `}
+                  ${index % 2 === 0 ? "border-e border-[#c98a4b]/25" : ""}
+                  ${index < 2 ? "border-b border-[#c98a4b]/25 pb-10" : "pt-10"}
+                  lg:border-b-0 lg:py-0
+                  ${
+                    index !== text.stats.length - 1
+                      ? "lg:border-e lg:border-[#c98a4b]/25"
+                      : "lg:border-e-0"
+                  }
+                `}
               >
                 <span className="mt-5 block bg-gradient-to-b from-[#f3d9a8] to-[#c98a4b] bg-clip-text text-4xl font-black tracking-tight text-transparent sm:text-5xl md:text-6xl transition-transform duration-500 group-hover:scale-110">
                   {formatNumber(stat.value, currentLocale)}

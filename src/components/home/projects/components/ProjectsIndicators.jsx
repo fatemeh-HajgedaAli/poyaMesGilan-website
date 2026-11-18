@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { formatNumber } from "@/lib/utils/formatNumber";
 import { ArrowLeft } from "lucide-react";
 
@@ -41,7 +42,7 @@ export default function ProjectsIndicators({
       </div>
 
       {/* Show All Projects */}
-      <a
+      <Link
         href="/projects"
         className="
           group inline-flex items-center justify-center gap-2
@@ -61,11 +62,11 @@ export default function ProjectsIndicators({
         <ArrowLeft
           className="
             size-4 transition-transform duration-300
-            group-hover:-translate-x-1 
+            group-hover:-translate-x-1
           "
           aria-hidden="true"
         />
-      </a>
+      </Link>
     </div>
   );
 }

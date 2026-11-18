@@ -11,14 +11,14 @@ export default function ExecutionStepDescription({
       id="execution-step-description"
       aria-live="polite"
       className={`
-        grid transition-all duration-500 ease-in-out
-        md:hidden
-        ${
-          selectedStep
-            ? "mt-4 grid-rows-[1fr] opacity-100"
-            : "mt-0 grid-rows-[0fr] opacity-0"
-        }
-      `}
+  hidden transition-all duration-500 ease-in-out
+  sm:grid md:hidden
+  ${
+    selectedStep
+      ? "mt-4 grid-rows-[1fr] opacity-100"
+      : "mt-0 grid-rows-[0fr] opacity-0"
+  }
+`}
     >
       <div className="overflow-hidden">
         {selectedStep && (

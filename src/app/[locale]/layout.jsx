@@ -1,6 +1,10 @@
+
 import { notFound } from "next/navigation";
+
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+
+import { getContactPage } from "@/features/contact-page/contact-page.service.js";
 
 const locales = ["fa", "en"];
 
@@ -15,11 +19,13 @@ export default async function LocaleLayout({ children, params }) {
     notFound();
   }
 
+  const contactData = getContactPage();
+
   return (
     <div lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
       <Header />
       {children}
-      <Footer />
+      <Footer contactData={contactData} />
     </div>
   );
 }
