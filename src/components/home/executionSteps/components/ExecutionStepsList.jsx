@@ -144,7 +144,7 @@ export default function ExecutionStepsList({
                   tracking-tighter opacity-[0.07]
                   sm:-bottom-2 sm:text-5xl
                   md:text-7xl
-                  lg:-bottom-7 lg:-left-2 lg:text-[100px]
+                  lg:-bottom-1 lg:left-2 lg:text-[50px]
                   ${isLast ? "text-[#111c20]" : "text-white"}
                 `}
               >

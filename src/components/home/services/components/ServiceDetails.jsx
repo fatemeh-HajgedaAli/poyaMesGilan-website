@@ -63,8 +63,10 @@ export default function ServiceDetails({ service, locale }) {
       className="min-h-screen overflow-hidden bg-[#f8f8f6] text-[#111c20]"
     >
       {/* ================= HERO ================= */}
-      <section className="relative isolate overflow-hidden bg-[#07151a]
-       px-5 pb-24 pt-32 text-white sm:px-10 sm:pb-32 sm:pt-40 lg:px-16">
+      <section
+        className="relative isolate overflow-hidden bg-[#07151a]
+       px-5 pb-24 pt-32 text-white sm:px-10 sm:pb-32 sm:pt-40 lg:px-16"
+      >
         {/* Ambient lighting */}
         <div
           aria-hidden="true"
@@ -88,18 +90,6 @@ export default function ServiceDetails({ service, locale }) {
               "linear-gradient(to bottom, transparent, black 45%, transparent)",
           }}
         />
-
-        {/* Watermark */}
-        <span
-          aria-hidden="true"
-          dir="ltr"
-          className="pointer-events-none absolute inset-x-0 top-24
-           -z-10 select-none text-center text-[15vw]
-            font-black leading-none text-transparent opacity-[0.19]"
-          style={{ WebkitTextStroke: "1px #d49a5c" }}
-        >
-          POYA MES GILAN
-        </span>
 
         <div className="relative mx-auto max-w-6xl">
           {/* Breadcrumb */}

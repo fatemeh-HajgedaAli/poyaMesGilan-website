@@ -160,7 +160,7 @@ export default function HeroContent({
                   xl:h-[50px] xl:w-[260px]
                 `
                 : `
-                  h-10 px-4 text-[11px]
+                  h-10 px-4 text-[11px] pt-1
                   sm:h-10 sm:w-[190px]
                   md:h-11 md:w-[220px] md:text-sm
                   lg:h-12 lg:w-[255px] lg:text-base

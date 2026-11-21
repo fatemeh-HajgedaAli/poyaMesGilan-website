@@ -240,13 +240,13 @@ export default function MobileExecutionStepsSlider({
                     dir="ltr"
                     aria-hidden="true"
                     className={`
-                      pointer-events-none absolute
-                      -bottom-2 -left-1
-                      text-[100px] font-black
-                      leading-none tracking-tighter
-                      opacity-[0.07]
-                      ${isLast ? "text-[#111c20]" : "text-white"}
-                    `}
+    pointer-events-none absolute
+    bottom-2 left-4
+    text-[50px] font-black
+    leading-none tracking-tighter
+    opacity-[0.07]
+    ${isLast ? "text-[#111c20]" : "text-white"}
+  `}
                   >
                     {stepNumber}
                   </span>
@@ -308,21 +308,6 @@ export default function MobileExecutionStepsSlider({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => goTo(currentIndex - 1)}
-            disabled={currentIndex === 0}
-            aria-label={isRTL ? "مرحله قبلی" : "Previous step"}
-            className="
-              flex h-9 w-9 items-center justify-center
-              rounded-full border border-[#c49a6c]/40
-              text-[#111c20]
-              disabled:cursor-not-allowed disabled:opacity-30
-            "
-          >
-            <span aria-hidden="true">{isRTL ? "→" : "←"}</span>
-          </button>
-
-          <button
-            type="button"
             onClick={() => goTo(currentIndex + 1)}
             disabled={currentIndex === total - 1}
             aria-label={isRTL ? "مرحله بعدی" : "Next step"}
@@ -334,6 +319,20 @@ export default function MobileExecutionStepsSlider({
             "
           >
             <span aria-hidden="true">{isRTL ? "←" : "→"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(currentIndex - 1)}
+            disabled={currentIndex === 0}
+            aria-label={isRTL ? "مرحله قبلی" : "Previous step"}
+            className="
+              flex h-9 w-9 items-center justify-center
+              rounded-full border border-[#c49a6c]/40
+              text-[#111c20]
+              disabled:cursor-not-allowed disabled:opacity-30
+            "
+          >
+            <span aria-hidden="true">{isRTL ? "→" : "←"}</span>
           </button>
         </div>
       </div>

@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import { getAboutPage } from "@/features/about-page/about-page.service.js";
 import { formatNumber } from "@/lib/utils/formatNumber";
@@ -18,8 +17,7 @@ export default async function AboutPage({ params }) {
     ...aboutPage.content,
     title: aboutPage.content.title[currentLocale],
     description: aboutPage.content.description[currentLocale],
-    companyDescription:
-      aboutPage.content.companyDescription[currentLocale],
+    companyDescription: aboutPage.content.companyDescription[currentLocale],
     imageAlt: aboutPage.content.imageAlt[currentLocale],
     imageCaption: aboutPage.content.imageCaption[currentLocale],
     stats: aboutPage.stats.items

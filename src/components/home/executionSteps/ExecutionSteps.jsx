@@ -47,8 +47,8 @@ export default function ExecutionSteps() {
       aria-label={t.executionSteps.title}
       className="
         relative flex min-h-[100svh] items-center
-        bg-white px-4 py-10
-        sm:px-8 sm:py-12
+        bg-white px-4 py-2
+        sm:px-8 sm:py-4
         md:px-10
         lg:px-12 lg:py-12
         scroll-mt-20
