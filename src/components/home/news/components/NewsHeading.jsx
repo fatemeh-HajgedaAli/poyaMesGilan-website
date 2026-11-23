@@ -1,11 +1,17 @@
 export default function NewsHeading({ title }) {
   return (
-    <div className="mb-7 text-center sm:mb-9 lg:mb-8">
-      <h2 className="inline-block text-2xl font-bold text-[#111c20] sm:text-3xl md:text-4xl">
+    <div className="mb-10 lg:mb-12">
+      <div className="mb-4 flex items-center gap-3">
+        <span className="h-px w-10 bg-[#c49a6c]" />
+
+        <span className="text-xs font-semibold tracking-[0.2em] text-[#a88a5e]">
+          NEWS & INSIGHTS
+        </span>
+      </div>
+
+      <h2 className="text-2xl font-bold leading-relaxed text-[#17221f] sm:text-3xl lg:text-4xl">
         {title}
       </h2>
-
-      <span className="mx-auto mt-3 block h-[3px] w-20 rounded-full bg-[#a66a3f] sm:w-24 md:w-32" />
     </div>
   );
 }

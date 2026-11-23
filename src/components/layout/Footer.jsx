@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -19,7 +18,14 @@ export default function Footer({ contactData }) {
   const isFa = locale === "fa";
 
   const dict = getDictionary(locale);
-  const { footer: text, common } = dict;
+  const common = dict.common;
+
+  const footerText = {
+    home: common.home,
+    ariaLabel: common.footerNavigation,
+    copyright: dict.company.name,
+    ...dict.footer,
+  };
 
   const navigationLinks = [
     { key: "home", href: "#home", label: common.home },
@@ -44,7 +50,7 @@ export default function Footer({ contactData }) {
     >
       <div className="mx-auto max-w-[1200px]">
         <div className="flex justify-center">
-          <Link href={`/${locale}`} aria-label={text.home}>
+          <Link href={`/${locale}`} aria-label={footerText.home}>
             <Image
               src={LOGO}
               alt={dict.company.name}
@@ -57,7 +63,7 @@ export default function Footer({ contactData }) {
 
         <FooterNavigation
           locale={locale}
-          ariaLabel={text.ariaLabel}
+          ariaLabel={footerText.ariaLabel}
           links={navigationLinks}
         />
 
@@ -79,13 +85,10 @@ export default function Footer({ contactData }) {
               md:text-base
             "
           >
-            {text.copyright}
+            {footerText.copyright}
           </p>
 
-          <FooterSocials
-            labels={text}
-            socials={contactData?.socials}
-          />
+          <FooterSocials labels={footerText} socials={contactData?.socials} />
         </div>
       </div>
     </footer>

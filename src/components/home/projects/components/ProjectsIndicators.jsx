@@ -11,6 +11,8 @@ export default function ProjectsIndicators({
   labels,
   onSelect,
 }) {
+  const isRTL = locale === "fa";
+
   return (
     <div className="mt-5 flex flex-col items-center gap-5">
       {/* Slide Indicators */}
@@ -43,7 +45,7 @@ export default function ProjectsIndicators({
 
       {/* Show All Projects */}
       <Link
-        href="/projects"
+        href={`/${locale}/projects`}
         className="
           group inline-flex items-center justify-center gap-2
           rounded-full border border-[#17221f]/15
@@ -57,13 +59,14 @@ export default function ProjectsIndicators({
           sm:px-6 sm:py-3 sm:text-sm
         "
       >
-        <span>مشاهده همه پروژه‌ها</span>
+        <span>{labels.allProjects}</span>
 
         <ArrowLeft
-          className="
+          className={`
             size-4 transition-transform duration-300
             group-hover:-translate-x-1
-          "
+            ${isRTL ? "" : "rotate-180"}
+          `}
           aria-hidden="true"
         />
       </Link>

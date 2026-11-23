@@ -28,6 +28,8 @@ export default function NewsSection() {
     setActiveIndex((prev) => (prev - 1 + news.length) % news.length);
   };
 
+  if (!news.length) return null;
+
   return (
     <section
       id="news"
@@ -51,7 +53,12 @@ export default function NewsSection() {
         <div className="md:hidden">
           <div className="overflow-hidden">
             <div
-              className="flex transition-transform duration-500 ease-in-out"
+              className="
+                flex
+                transition-transform
+                duration-500
+                ease-in-out
+              "
               style={{
                 transform: `translateX(${activeIndex * (isRTL ? 100 : -100)}%)`,
               }}
@@ -76,16 +83,17 @@ export default function NewsSection() {
               aria-label={isRTL ? "اسلاید قبلی" : "Previous slide"}
               className="
                 flex h-11 w-11 items-center justify-center
-                rounded-full border border-[#111c20]/20
-                text-[#111c20]
+                rounded-full border border-[#17221f]/20
+                text-[#17221f]
                 transition-all duration-300
-                hover:bg-[#111c20] hover:text-white
+                hover:bg-[#17221f] hover:text-white
                 active:scale-95
               "
             >
               {isRTL ? <ChevronRight size={22} /> : <ChevronLeft size={22} />}
             </button>
 
+            {/* Pagination */}
             <div className="flex items-center gap-2" aria-live="polite">
               {news.map((item, index) => (
                 <button
@@ -99,11 +107,12 @@ export default function NewsSection() {
                   }
                   aria-current={activeIndex === index ? "true" : undefined}
                   className={`
-                    h-2 rounded-full transition-all duration-300
+                    h-2 rounded-full
+                    transition-all duration-300
                     ${
                       activeIndex === index
-                        ? "w-7 bg-[#111c20]"
-                        : "w-2 bg-[#111c20]/25"
+                        ? "w-7 bg-[#17221f]"
+                        : "w-2 bg-[#17221f]/25"
                     }
                   `}
                 />
@@ -116,10 +125,10 @@ export default function NewsSection() {
               aria-label={isRTL ? "اسلاید بعدی" : "Next slide"}
               className="
                 flex h-11 w-11 items-center justify-center
-                rounded-full border border-[#111c20]/20
-                text-[#111c20]
+                rounded-full border border-[#17221f]/20
+                text-[#17221f]
                 transition-all duration-300
-                hover:bg-[#111c20] hover:text-white
+                hover:bg-[#17221f] hover:text-white
                 active:scale-95
               "
             >

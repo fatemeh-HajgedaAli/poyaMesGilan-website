@@ -17,7 +17,8 @@ export default function Projects() {
   const isRTL = locale === "fa";
 
   const dict = getDictionary(locale);
-  const projects = dict.projects.items;
+  const projectsContent = dict.projects;
+  const projects = projectsContent.items || [];
 
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -62,15 +63,14 @@ export default function Projects() {
     [isRTL, next, prev],
   );
 
-  // Empty State
-  if (!projects.length) return null;
+  if (!total) return null;
 
   return (
     <section
       id="projects"
       dir={isRTL ? "rtl" : "ltr"}
       lang={locale}
-      aria-label={dict.projects.title}
+      aria-label={projectsContent.title}
       className="
         relative isolate
         flex min-h-[100svh] items-center
@@ -103,48 +103,37 @@ export default function Projects() {
       }}
     >
       <div className="relative mx-auto w-full max-w-5xl">
-        {/* Section Title */}
+        {/* Section Heading */}
         <div className="mb-6 text-center sm:mb-8 lg:mb-7">
           <h2 className="text-2xl font-black text-[#1a1226] sm:text-3xl md:text-4xl">
-            {dict.projects.title}
+            {projectsContent.title}
           </h2>
 
           <span className="mx-auto mt-3 block h-[3px] w-20 rounded-full bg-[#a66a3f] md:w-28" />
         </div>
 
-        {/* Slider */}
+        {/* Projects Slider */}
         <ProjectsSlider
           projects={projects}
           current={current}
+          locale={locale}
           isRTL={isRTL}
-          labels={{
-            previous: dict.projects.previous,
-            next: dict.projects.next,
-          }}
+          labels={projectsContent}
           onPrevious={prev}
           onNext={next}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
-              setPaused(false);
-            }
-          }}
+          onBlur={() => setPaused(false)}
           onKeyDown={handleKeyDown}
         />
 
-        {/* Indicators */}
+        {/* Projects Indicators */}
         <ProjectsIndicators
           projects={projects}
           current={current}
-          total={total}
           locale={locale}
-          paused={paused}
-          labels={{
-            showProject: dict.projects.showProject,
-            counterSeparator: dict.projects.counterSeparator,
-          }}
+          labels={projectsContent}
           onSelect={goToSlide}
         />
       </div>

@@ -9,7 +9,7 @@ export default function NewsCard({ item, locale, readMoreLabel }) {
       className="
         flex flex-col overflow-hidden
         rounded-2xl
-        bg-[#111c20]
+        bg-[#17221f]
         text-white
         shadow-xl
         transition-transform duration-300
@@ -18,7 +18,11 @@ export default function NewsCard({ item, locale, readMoreLabel }) {
       "
     >
       {/* Image */}
-      <div className="relative h-44 w-full overflow-hidden sm:h-52 md:h-48 lg:h-[210px] xl:h-[230px]">
+      <Link
+        href={`/${locale}/${item.href}`}
+        aria-label={`${readMoreLabel}: ${item.title}`}
+        className="relative block h-44 w-full overflow-hidden sm:h-52 md:h-48 lg:h-[210px] xl:h-[230px]"
+      >
         <Image
           src={item.image}
           alt={item.title}
@@ -31,8 +35,8 @@ export default function NewsCard({ item, locale, readMoreLabel }) {
           "
         />
 
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#111c20] to-transparent" />
-      </div>
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#17221f] to-transparent" />
+      </Link>
 
       {/* Content */}
       <div className="flex flex-1 flex-col px-4 pb-4 pt-3 sm:px-5 sm:pb-5 lg:px-5 lg:pb-5">
@@ -63,8 +67,8 @@ export default function NewsCard({ item, locale, readMoreLabel }) {
               flex h-11 w-11 shrink-0
               items-center justify-center
               rounded-xl
-              bg-[#d9cbb0]
-              text-[#111c20]
+              bg-[#d9c9a6]
+              text-[#17221f]
               transition duration-300
               hover:scale-105
               hover:bg-[#c49a6c]
