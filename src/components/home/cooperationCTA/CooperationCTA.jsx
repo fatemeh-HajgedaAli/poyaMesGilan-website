@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -24,15 +23,15 @@ export default function CooperationCTA({ phoneNumber = "" }) {
       aria-label={text.ariaLabel}
       className="
         relative isolate mx-2 my-3 flex
-        min-h-[500px] w-auto
+        min-h-[420px] w-auto
         flex-col items-center justify-center
         overflow-hidden rounded-[28px]
-        px-3 py-12
-        sm:mx-4 sm:min-h-[550px] sm:px-4
+        px-3 py-10
+        sm:mx-4 sm:min-h-[480px] sm:px-4
         sm:rounded-[32px]
-        lg:mx-12 lg:my-4 lg:min-h-[650px]
-        lg:rounded-[38px]
-        xl:mx-16
+        lg:mx-10 lg:my-3 lg:min-h-[460px]
+        lg:rounded-[32px] lg:px-8 lg:py-8
+        xl:mx-16 xl:min-h-[500px]
       "
       style={{
         backgroundImage: "url('/images/cooperation/cooperation.webp')",
@@ -46,9 +45,9 @@ export default function CooperationCTA({ phoneNumber = "" }) {
           relative z-20 mx-auto
           flex w-full max-w-4xl
           flex-col items-center justify-center
-          py-12 text-center
-          sm:py-16
-          lg:py-4
+          py-8 text-center
+          sm:py-12
+          lg:max-w-3xl lg:py-2
         "
       >
         {/* Heading */}
@@ -58,7 +57,8 @@ export default function CooperationCTA({ phoneNumber = "" }) {
             tracking-tight text-white
             sm:text-5xl
             md:text-6xl
-            lg:text-7xl
+            lg:text-5xl
+            xl:text-6xl
           "
         >
           {text.title}
@@ -68,21 +68,23 @@ export default function CooperationCTA({ phoneNumber = "" }) {
         <div
           aria-hidden="true"
           className="
-            mt-5 h-1 w-16 rounded-full
+            mt-4 h-1 w-16 rounded-full
             bg-gradient-to-r
             from-transparent via-[#f3d9a8] to-transparent
             sm:mt-4 sm:w-20
+            lg:mt-3 lg:w-16
           "
         />
 
         {/* Description */}
         <p
           className="
-            mt-5 max-w-2xl
+            mt-4 max-w-2xl
             text-sm leading-8
             text-white/80
-            sm:mt-7 sm:text-base sm:leading-9
+            sm:mt-6 sm:text-base sm:leading-9
             md:text-lg
+            lg:mt-4 lg:text-base lg:leading-8
           "
         >
           {text.description}
@@ -91,10 +93,11 @@ export default function CooperationCTA({ phoneNumber = "" }) {
         {/* Actions */}
         <div
           className="
-            mt-8 flex w-full max-w-[640px]
+            mt-7 flex w-full max-w-[640px]
             flex-row items-center justify-center
             gap-3
-            sm:mt-10 sm:gap-6
+            sm:mt-9 sm:gap-6
+            lg:mt-6 lg:max-w-[560px] lg:gap-4
           "
         >
           {/* Direct Call */}
@@ -113,6 +116,7 @@ export default function CooperationCTA({ phoneNumber = "" }) {
                 sm:min-w-[170px] sm:flex-none
                 sm:px-10 sm:py-3.5 sm:text-lg
                 md:min-w-[210px] md:text-xl
+                lg:min-w-[170px] lg:px-7 lg:py-3 lg:text-base
               "
             >
               {text.call}
@@ -133,6 +137,7 @@ export default function CooperationCTA({ phoneNumber = "" }) {
               sm:min-w-[240px] sm:flex-none
               sm:px-10 sm:py-3.5 sm:text-lg
               md:min-w-[330px] md:text-xl
+              lg:min-w-[240px] lg:px-8 lg:py-3 lg:text-base
             "
           >
             {text.contact}

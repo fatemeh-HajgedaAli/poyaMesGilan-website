@@ -32,13 +32,14 @@ export default function About() {
       dir={isFa ? "rtl" : "ltr"}
       lang={locale}
       className="
-        relative
-        flex min-h-[100svh] items-center
-        bg-sand-light
-        px-4 py-12
-        sm:px-8
-        lg:py-8
-      "
+  relative
+  flex min-h-[100svh] items-center
+  overflow-x-clip
+  bg-sand-light
+  px-4 py-12
+  sm:px-8
+  lg:py-8
+"
     >
       <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
         <AboutHeading isFa={isFa} />

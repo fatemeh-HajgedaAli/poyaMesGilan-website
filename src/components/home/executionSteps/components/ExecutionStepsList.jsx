@@ -49,23 +49,15 @@ export default function ExecutionStepsList({
             data-step-number={step.id}
             dir={isRTL ? "rtl" : "ltr"}
             className={`
-              group relative flex-none snap-center
-              w-[115px]
-              overflow-hidden rounded-t-2xl
-              shadow-md transition-all duration-500
-              sm:w-auto sm:flex-1
-              ${CARD_HEIGHTS[i] || ""}
-              ${
-                isLast
-                  ? "bg-[#d9cbb0] text-[#111c20]"
-                  : "bg-[#111c20] text-white"
-              }
-              ${
-                isActive
-                  ? "ring-2 ring-[#a66a3f] ring-offset-2 shadow-xl"
-                  : "opacity-90 hover:opacity-100"
-              }
-            `}
+    group relative flex-none snap-center
+    w-[115px]
+    overflow-hidden rounded-t-2xl
+    border-0
+    shadow-md transition-all duration-500
+    sm:w-auto sm:flex-1
+    ${CARD_HEIGHTS[i] || ""}
+    ${isLast ? "bg-[#d9cbb0] text-[#111c20]" : "bg-[#111c20] text-white"}
+  `}
           >
             <button
               type="button"

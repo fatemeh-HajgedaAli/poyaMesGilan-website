@@ -1,11 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 export default function AboutHeading({ isFa }) {
   return (
     <div className="mb-6">
-      <motion.h2
+      <h2
         className="
           relative mb-4 mt-4
           text-center text-[28px] font-extrabold text-[#111]
@@ -17,7 +13,7 @@ export default function AboutHeading({ isFa }) {
         "
       >
         {isFa ? "درباره ما" : "About Us"}
-      </motion.h2>
+      </h2>
     </div>
   );
 }

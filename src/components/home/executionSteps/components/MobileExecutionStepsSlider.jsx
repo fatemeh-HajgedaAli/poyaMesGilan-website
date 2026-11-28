@@ -303,38 +303,6 @@ export default function MobileExecutionStepsSlider({
             />
           ))}
         </div>
-
-        {/* Previous / Next */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => goTo(currentIndex + 1)}
-            disabled={currentIndex === total - 1}
-            aria-label={isRTL ? "مرحله بعدی" : "Next step"}
-            className="
-              flex h-9 w-9 items-center justify-center
-              rounded-full border border-[#c49a6c]/40
-              text-[#111c20]
-              disabled:cursor-not-allowed disabled:opacity-30
-            "
-          >
-            <span aria-hidden="true">{isRTL ? "←" : "→"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo(currentIndex - 1)}
-            disabled={currentIndex === 0}
-            aria-label={isRTL ? "مرحله قبلی" : "Previous step"}
-            className="
-              flex h-9 w-9 items-center justify-center
-              rounded-full border border-[#c49a6c]/40
-              text-[#111c20]
-              disabled:cursor-not-allowed disabled:opacity-30
-            "
-          >
-            <span aria-hidden="true">{isRTL ? "→" : "←"}</span>
-          </button>
-        </div>
       </div>
     </div>
   );
