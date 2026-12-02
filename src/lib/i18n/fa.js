@@ -330,7 +330,7 @@ const fa = {
         category: "other",
         title: "پروژه چهارم",
         description: "شرح مختصری از پروژه چهارم.",
-        image: "/images/projects/04.jpg",
+        image: "/images/projects/06.jpg",
         location: "",
         year: "",
 
@@ -360,7 +360,7 @@ const fa = {
           ],
         },
 
-        gallery: ["/images/projects/04.jpg"],
+        gallery: ["/images/projects/06.jpg"],
       },
     ],
   },

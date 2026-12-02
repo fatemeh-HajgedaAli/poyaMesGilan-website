@@ -1,3 +1,15 @@
+function toPersianDigits(value) {
+  return String(value).replace(/\d/g, (digit) =>
+    String.fromCharCode(digit.charCodeAt(0) + 1728),
+  );
+}
+
+function getLocalizedValue(value, label) {
+  const isPersian = /[\u0600-\u06FF]/.test(label);
+
+  return isPersian ? toPersianDigits(value) : value;
+}
+
 export default function AboutStats({ stats }) {
   return (
     <div
@@ -21,7 +33,7 @@ export default function AboutStats({ stats }) {
           "
         >
           <span className="text-2xl font-medium leading-tight sm:text-3xl lg:text-2xl xl:text-3xl">
-            {item.value}
+            {getLocalizedValue(item.value, item.label)}
           </span>
 
           <span className="text-center text-xs leading-5 sm:text-sm lg:text-xs xl:text-sm">

@@ -14,35 +14,7 @@ export default function ProjectsIndicators({
   const isRTL = locale === "fa";
 
   return (
-    <div className="mt-5 flex flex-col items-center gap-5">
-      {/* Slide Indicators */}
-      <div className="flex items-center justify-center gap-3" dir="ltr">
-        {projects.map((project, index) => (
-          <button
-            key={project.id}
-            type="button"
-            onClick={() => onSelect(index)}
-            aria-label={`${labels.showProject} ${formatNumber(
-              index + 1,
-              locale,
-            )}`}
-            aria-current={index === current ? "true" : undefined}
-            className={`
-              h-2 rounded-full
-              transition-all duration-500
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-[#1a1226]
-              ${
-                index === current
-                  ? "w-10 bg-[#1a1226]"
-                  : "w-2 bg-gray-400 hover:bg-gray-600"
-              }
-            `}
-          />
-        ))}
-      </div>
-
+    <div className="-mt-8 flex flex-col items-center gap-5 lg:mt-8">
       {/* Show All Projects */}
       <Link
         href={`/${locale}/projects`}
@@ -70,6 +42,33 @@ export default function ProjectsIndicators({
           aria-hidden="true"
         />
       </Link>
+      {/* Slide Indicators */}
+      <div className="flex items-center justify-center gap-3" dir="ltr">
+        {projects.map((project, index) => (
+          <button
+            key={project.id}
+            type="button"
+            onClick={() => onSelect(index)}
+            aria-label={`${labels.showProject} ${formatNumber(
+              index + 1,
+              locale,
+            )}`}
+            aria-current={index === current ? "true" : undefined}
+            className={`
+              h-2 rounded-full
+              transition-all duration-500
+              focus-visible:outline-2
+              focus-visible:outline-offset-4
+              focus-visible:outline-[#1a1226]
+              ${
+                index === current
+                  ? "w-10 bg-[#1a1226]"
+                  : "w-2 bg-gray-400 hover:bg-gray-600"
+              }
+            `}
+          />
+        ))}
+      </div>
     </div>
   );
 }

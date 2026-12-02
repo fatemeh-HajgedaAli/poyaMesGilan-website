@@ -96,10 +96,10 @@ export default async function ProjectDetailsPage({ params }) {
 
         <div className="pointer-events-none absolute bottom-32 end-[15%] hidden h-40 w-40 rounded-full border border-[var(--color-sand)]/10 lg:block" />
 
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-36 md:px-10 md:pb-24">
+        <div className="relative mx-auto flex min-h-[680px] w-full max-w-7xl flex-col justify-center px-5 pb-16 pt-28 md:min-h-[850px] md:px-10 md:pb-24 md:pt-32">
+          {" "}
           {/* Breadcrumb */}
-
-          <div className="mb-8 -mt-16 flex flex-wrap items-center gap-3 text-xs text-[var(--color-white)]/50 md:text-sm">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--color-white)]/50 md:text-sm">
             <Link
               href={`/${currentLocale}`}
               className="transition-colors hover:text-[var(--color-sand)]"
@@ -122,10 +122,8 @@ export default async function ProjectDetailsPage({ params }) {
               {project.title}
             </span>
           </div>
-
           {/* Hero Content */}
-
-          <div className="relative max-w-5xl">
+          <div className="relative max-w-5xl mt-20">
             <div className="mb-7 flex items-center gap-4">
               <span className="h-px w-12 bg-[var(--color-sand)]" />
 
@@ -410,10 +408,6 @@ export default async function ProjectDetailsPage({ params }) {
                   <span className="absolute bottom-6 start-6 text-sm font-semibold text-[var(--color-white)]">
                     {number(index + 1)}
                   </span>
-
-                  <div className="absolute bottom-5 end-5 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-white)]/40 bg-[var(--color-dark)]/20 text-[var(--color-white)] opacity-0 backdrop-blur-sm transition-all duration-500 group-hover:opacity-100">
-                    <MoveUpRight size={17} />
-                  </div>
                 </div>
               ))}
             </div>

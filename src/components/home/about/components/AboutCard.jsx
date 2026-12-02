@@ -24,7 +24,7 @@ export default function AboutCard({ title, description, imageAlt }) {
           className={`${script.className} text-4xl leading-tight lg:text-5xl`}
           dir="ltr"
         >
-          <span aria-hidden="true">About</span>
+          <span aria-hidden="true">{title}</span>
           <span className="sr-only">{title}</span>
         </h2>
       </div>

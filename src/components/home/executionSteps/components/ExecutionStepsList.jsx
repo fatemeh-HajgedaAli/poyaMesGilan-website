@@ -22,16 +22,17 @@ export default function ExecutionStepsList({
     <ol
       ref={stepsRef}
       dir="ltr"
-      className="
-  hidden w-full flex-row-reverse items-end
-  gap-2 overflow-x-auto overflow-y-hidden
-  mt-[-5%] px-3 pb-4
-  snap-x snap-mandatory
-  scrollbar-none
-  sm:flex sm:gap-2 sm:mt-[-12%] sm:px-0
-  md:gap-3
-  lg:gap-4 lg:overflow-visible lg:pb-0
-"
+      className={`
+        hidden w-full items-end
+        gap-2 overflow-x-auto overflow-y-hidden
+        mt-[-5%] px-3 pb-4
+        snap-x snap-mandatory
+        scrollbar-none
+        sm:flex sm:gap-2 sm:mt-[-12%] sm:px-0
+        md:gap-3
+        lg:gap-4 lg:overflow-visible lg:pb-0
+        ${isRTL ? "flex-row-reverse" : "flex-row"}
+      `}
     >
       {steps.map((step, i) => {
         const isLast = i === steps.length - 1;
@@ -49,15 +50,19 @@ export default function ExecutionStepsList({
             data-step-number={step.id}
             dir={isRTL ? "rtl" : "ltr"}
             className={`
-    group relative flex-none snap-center
-    w-[115px]
-    overflow-hidden rounded-t-2xl
-    border-0
-    shadow-md transition-all duration-500
-    sm:w-auto sm:flex-1
-    ${CARD_HEIGHTS[i] || ""}
-    ${isLast ? "bg-[#d9cbb0] text-[#111c20]" : "bg-[#111c20] text-white"}
-  `}
+              group relative flex-none snap-center
+              w-[115px]
+              overflow-hidden rounded-t-2xl
+              border-0
+              shadow-md transition-all duration-500
+              sm:w-auto sm:flex-1
+              ${CARD_HEIGHTS[i] || ""}
+              ${
+                isLast
+                  ? "bg-[#d9cbb0] text-[#111c20]"
+                  : "bg-[#111c20] text-white"
+              }
+            `}
           >
             <button
               type="button"

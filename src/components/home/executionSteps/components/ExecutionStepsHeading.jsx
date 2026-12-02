@@ -1,6 +1,7 @@
 export default function ExecutionStepsHeading({ title, description }) {
   return (
-    <div className="relative mb-10 mt-12 max-w-2xl sm:mb-12 lg:mb-10">
+    <div className="relative mb-10 mt-12 max-w-2xl
+     sm:mb-12 lg:mb-10 ">
       {/* Accent */}
       <div className="mb-5 flex items-center gap-3">
         <span className="h-[3px] w-10 rounded-full bg-[#a66a3f]" />

@@ -333,7 +333,7 @@ const en = {
         category: "other",
         title: "Project Four",
         description: "A brief description of the fourth project.",
-        image: "/images/projects/04.jpg",
+        image: "/images/projects/06.jpg",
         location: "",
         year: "",
 
@@ -363,7 +363,7 @@ const en = {
           ],
         },
 
-        gallery: ["/images/projects/04.jpg"],
+        gallery: ["/images/projects/06.jpg"],
       },
     ],
   },

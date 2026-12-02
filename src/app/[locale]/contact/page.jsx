@@ -49,7 +49,28 @@ function getSocialConfig(value, index) {
     sortOrder: value?.sortOrder ?? index + 1,
   };
 }
+/* =====================================================
+   BREADCRUMB
+===================================================== */
 
+function ContactBreadcrumb({ locale, content }) {
+  const isRTL = locale === "fa";
+
+  return (
+    <nav aria-label={isRTL ? "مسیر صفحه" : "Breadcrumb"} className="mb-8">
+      <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+        <li>
+          <Link
+            href={`/${locale}`}
+            className="font-medium text-white/50 transition-colors hover:text-[#d9c9a6]"
+          >
+            {content.home}
+          </Link>
+        </li>
+      </ol>
+    </nav>
+  );
+}
 /* =====================================================
    CONTACT ITEM
 ===================================================== */
@@ -380,6 +401,7 @@ export default async function ContactPage({ params }) {
         <div className="pointer-events-none absolute -bottom-48 -start-32 h-[420px] w-[420px] rounded-full bg-[#c49a6c]/[0.07] blur-3xl" />
 
         <div className="relative mx-auto max-w-6xl">
+          <ContactBreadcrumb locale={locale} content={content} />
           <div className="mb-8 flex items-center gap-4">
             <span className="h-px w-10 bg-[#c49a6c]" />
 
