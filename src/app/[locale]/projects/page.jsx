@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, useState } from "react";
@@ -22,16 +21,9 @@ import { getDictionary } from "@/lib/i18n/index";
 // PROJECT CARD
 // ======================================================
 
-function ProjectCard({
-  project,
-  locale,
-  isRTL,
-  categories,
-  showProjectLabel,
-}) {
+function ProjectCard({ project, locale, isRTL, categories, showProjectLabel }) {
   const hasImage =
-    typeof project.image === "string" &&
-    project.image.trim().length > 0;
+    typeof project.image === "string" && project.image.trim().length > 0;
 
   return (
     <Link
@@ -197,23 +189,15 @@ function ProjectCard({
         >
           {project.location && (
             <span className="inline-flex min-w-0 items-center gap-2">
-              <MapPin
-                size={15}
-                className="shrink-0 text-[#a88d5d]"
-              />
+              <MapPin size={15} className="shrink-0 text-[#a88d5d]" />
 
-              <span className="line-clamp-1">
-                {project.location}
-              </span>
+              <span className="line-clamp-1">{project.location}</span>
             </span>
           )}
 
           {project.year && (
             <span className="inline-flex items-center gap-2">
-              <CalendarDays
-                size={15}
-                className="shrink-0 text-[#a88d5d]"
-              />
+              <CalendarDays size={15} className="shrink-0 text-[#a88d5d]" />
 
               {project.year}
             </span>
@@ -253,15 +237,26 @@ function ProjectCard({
               group-hover:shadow-lg
             "
           >
-            <ArrowUpLeft
-              size={18}
-              className={`
-                transition-transform duration-300
-                group-hover:-translate-x-0.5
-                group-hover:-translate-y-0.5
-                ${isRTL ? "" : "rotate-[-90deg]"}
-              `}
-            />
+            {isRTL ? (
+              <ArrowUpLeft
+                size={18}
+                className="
+                  transition-transform duration-300
+                  group-hover:-translate-x-0.5
+                  group-hover:-translate-y-0.5
+                "
+              />
+            ) : (
+              <ArrowUpLeft
+                size={18}
+                className="
+                  rotate-90
+                  transition-transform duration-300
+                  group-hover:translate-x-0.5
+                  group-hover:-translate-y-0.5
+                "
+              />
+            )}
           </span>
         </div>
       </div>
@@ -352,10 +347,12 @@ function EmptyState({ content, onReset, isRTL }) {
 
         <ResetIcon
           size={15}
-          className="
+          className={`
             transition-transform duration-300
-            group-hover:-translate-x-1
-          "
+            ${
+              isRTL ? "group-hover:translate-x-1" : "group-hover:-translate-x-1"
+            }
+          `}
         />
       </button>
     </div>
@@ -390,9 +387,7 @@ export default function ProjectsPage() {
   // ====================================================
 
   const filteredProjects = useMemo(() => {
-    const normalizedSearch = search
-      .trim()
-      .toLocaleLowerCase(locale);
+    const normalizedSearch = search.trim().toLocaleLowerCase(locale);
 
     return projects.filter((project) => {
       const searchableFields = [
@@ -407,12 +402,11 @@ export default function ProjectsPage() {
         searchableFields.some((field) =>
           String(field || "")
             .toLocaleLowerCase(locale)
-            .includes(normalizedSearch)
+            .includes(normalizedSearch),
         );
 
       const matchesCategory =
-        activeCategory === "all" ||
-        project.category === activeCategory;
+        activeCategory === "all" || project.category === activeCategory;
 
       return matchesSearch && matchesCategory;
     });
@@ -476,7 +470,6 @@ export default function ProjectsPage() {
 
         <div className="relative mx-auto max-w-7xl">
           <div className="flex flex-col items-center text-center">
-
             {/* Eyebrow */}
             <div className="mb-5 flex items-center gap-3">
               <span className="h-px w-10 bg-[var(--color-sand)]" />
@@ -530,7 +523,6 @@ export default function ProjectsPage() {
             >
               {content.description}
             </p>
-
           </div>
         </div>
       </section>
@@ -547,7 +539,6 @@ export default function ProjectsPage() {
         "
       >
         <div className="mx-auto max-w-7xl">
-
           {/* Results Header */}
           <div
             className="
@@ -576,7 +567,7 @@ export default function ProjectsPage() {
               "
             >
               {new Intl.NumberFormat(
-                locale === "fa" ? "fa-IR" : "en-US"
+                locale === "fa" ? "fa-IR" : "en-US",
               ).format(filteredProjects.length)}
             </span>
           </div>
@@ -635,16 +626,19 @@ export default function ProjectsPage() {
             >
               <BackIcon
                 size={16}
-                className="
+                className={`
                   transition-transform duration-300
-                  group-hover:-translate-x-1
-                "
+                  ${
+                    isRTL
+                      ? "group-hover:translate-x-1"
+                      : "group-hover:-translate-x-1"
+                  }
+                `}
               />
 
               <span>{content.backToHome}</span>
             </Link>
           </div>
-
         </div>
       </section>
     </main>

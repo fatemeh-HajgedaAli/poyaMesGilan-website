@@ -8,8 +8,10 @@ export default function FeatureCarousel({ features, isFa }) {
   const scroll = (direction) => {
     if (!sliderRef.current) return;
 
+    const rtlDirection = isFa ? -1 : 1;
+
     sliderRef.current.scrollBy({
-      left: direction * 320,
+      left: direction * 320 * rtlDirection,
       behavior: "smooth",
     });
   };
@@ -17,30 +19,29 @@ export default function FeatureCarousel({ features, isFa }) {
   return (
     <div className="relative">
       {/* Navigation */}
-      <div className="mb-7 flex items-center justify-between">
-        <span className="text-xs tracking-widest text-[#17221f]/45">
-          {String(features.length).padStart(2, "0")}{" "}
-          {isFa ? "ویژگی" : "FEATURES"}
-        </span>
+      <div
+        dir="rtl"
+        className="mb-7 flex flex-row items-center justify-end gap-2"
+      >
+        {/* Next */}
+        <button
+          type="button"
+          onClick={() => scroll(1)}
+          aria-label={isFa ? "ویژگی بعدی" : "Next feature"}
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#17221f] text-[#d9c9a6] transition-all duration-300 hover:bg-[#2b4039] active:scale-90"
+        >
+          →
+        </button>
 
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => scroll(1)}
-            aria-label="Next feature"
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#17221f] text-[#d9c9a6] transition-all duration-300 hover:bg-[#2b4039] active:scale-90"
-          >
-            →
-          </button>
-          <button
-            type="button"
-            onClick={() => scroll(-1)}
-            aria-label="Previous feature"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#17221f]/15 text-[#17221f] transition-all duration-300 hover:border-[#17221f] hover:bg-[#17221f] hover:text-[#d9c9a6] active:scale-90"
-          >
-            ←
-          </button>
-        </div>
+        {/* Previous */}
+        <button
+          type="button"
+          onClick={() => scroll(-1)}
+          aria-label={isFa ? "ویژگی قبلی" : "Previous feature"}
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-[#17221f]/15 text-[#17221f] transition-all duration-300 hover:border-[#17221f] hover:bg-[#17221f] hover:text-[#d9c9a6] active:scale-90"
+        >
+          ←
+        </button>
       </div>
 
       {/* Carousel */}
@@ -83,6 +84,7 @@ export default function FeatureCarousel({ features, isFa }) {
         ))}
       </div>
 
+      {/* Helper Text */}
       <p className="text-xs text-[#17221f]/40">
         {isFa
           ? "برای مشاهده ویژگی‌های بیشتر از دکمه‌ها استفاده کنید."

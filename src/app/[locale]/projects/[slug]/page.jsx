@@ -8,7 +8,6 @@ import {
   MapPin,
   CalendarDays,
   Layers3,
-  MoveUpRight,
   CircleDot,
   Check,
 } from "lucide-react";
@@ -28,10 +27,6 @@ export default async function ProjectDetailsPage({ params }) {
   const project = content.items?.find((item) => item.slug === slug);
 
   if (!project) notFound();
-
-  const gallery = (
-    project.gallery?.length ? project.gallery : [project.image]
-  ).filter(Boolean);
 
   const category = content.categories?.[project.category];
   const sections = project.detail?.sections || [];
@@ -62,6 +57,9 @@ export default async function ProjectDetailsPage({ params }) {
       value: category,
     },
   ].filter((item) => item.value);
+
+  // Empty gallery placeholders
+  const galleryPlaceholders = Array.from({ length: 6 });
 
   return (
     <main
@@ -97,8 +95,8 @@ export default async function ProjectDetailsPage({ params }) {
         <div className="pointer-events-none absolute bottom-32 end-[15%] hidden h-40 w-40 rounded-full border border-[var(--color-sand)]/10 lg:block" />
 
         <div className="relative mx-auto flex min-h-[680px] w-full max-w-7xl flex-col justify-center px-5 pb-16 pt-28 md:min-h-[850px] md:px-10 md:pb-24 md:pt-32">
-          {" "}
           {/* Breadcrumb */}
+
           <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--color-white)]/50 md:text-sm">
             <Link
               href={`/${currentLocale}`}
@@ -122,8 +120,10 @@ export default async function ProjectDetailsPage({ params }) {
               {project.title}
             </span>
           </div>
+
           {/* Hero Content */}
-          <div className="relative max-w-5xl mt-20">
+
+          <div className="relative mt-20 max-w-5xl">
             <div className="mb-7 flex items-center gap-4">
               <span className="h-px w-12 bg-[var(--color-sand)]" />
 
@@ -352,68 +352,94 @@ export default async function ProjectDetailsPage({ params }) {
 
       {/* ================= PROJECT GALLERY ================= */}
 
-      {gallery.length > 0 && (
-        <section className="px-5 py-16 md:px-10 md:py-24">
-          <div className="mx-auto max-w-7xl">
-            {/* Gallery Heading */}
+      <section className="px-5 py-16 md:px-10 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          {/* Gallery Heading */}
 
-            <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <div className="mb-6 flex items-center gap-4">
-                  <span className="h-px w-12 bg-[var(--color-sand)]" />
+          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <div className="mb-6 flex items-center gap-4">
+                <span className="h-px w-12 bg-[var(--color-sand)]" />
 
-                  <span className="text-xs font-semibold tracking-[0.2em] text-[var(--color-dark)]/55">
-                    {number(3)} / {content.eyebrow}
-                  </span>
-                </div>
-
-                <h2 className="text-3xl font-bold text-[var(--color-dark)] md:text-5xl">
-                  {content.projectGallery}
-                </h2>
+                <span className="text-xs font-semibold tracking-[0.2em] text-[var(--color-dark)]/55">
+                  {number(3)} / {content.eyebrow}
+                </span>
               </div>
 
-              <span className="text-sm text-[var(--color-dark)]/45">
-                {number(gallery.length)}
-                {" / "}
+              <h2 className="text-3xl font-bold text-[var(--color-dark)] md:text-5xl">
                 {content.projectGallery}
-              </span>
+              </h2>
             </div>
 
-            {/* Gallery Grid */}
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {gallery.map((image, index) => (
-                <div
-                  key={`${project.slug}-gallery-${index}`}
-                  className={`group relative overflow-hidden rounded-2xl bg-[var(--color-sand-light)] ${
-                    index === 0
-                      ? "aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[480px]"
-                      : "aspect-[4/3]"
-                  }`}
-                >
-                  <Image
-                    src={image}
-                    alt={`${project.title} - ${index + 1}`}
-                    fill
-                    sizes={
-                      index === 0
-                        ? "(max-width: 768px) 100vw, 66vw"
-                        : "(max-width: 768px) 100vw, 33vw"
-                    }
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-dark)]/70 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
-
-                  <span className="absolute bottom-6 start-6 text-sm font-semibold text-[var(--color-white)]">
-                    {number(index + 1)}
-                  </span>
-                </div>
-              ))}
-            </div>
+            <span className="text-sm text-[var(--color-dark)]/45">
+              {number(galleryPlaceholders.length)}
+              {" / "}
+              {content.projectGallery}
+            </span>
           </div>
-        </section>
-      )}
+
+          {/* Gallery Placeholders */}
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {galleryPlaceholders.map((_, index) => (
+              <div
+                key={`${project.slug}-gallery-placeholder-${index}`}
+                className={`group relative flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--color-dark)]/10 bg-[var(--color-sand-light)] ${
+                  index === 0
+                    ? "aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[480px]"
+                    : "aspect-[4/3]"
+                }`}
+              >
+                {/* Decorative Circles */}
+
+                <div className="pointer-events-none absolute -end-16 -top-16 h-48 w-48 rounded-full border border-[var(--color-dark)]/[0.06] transition-transform duration-700 group-hover:scale-125" />
+
+                <div className="pointer-events-none absolute -start-12 -bottom-20 h-44 w-44 rounded-full border border-[var(--color-dark)]/[0.06] transition-transform duration-700 group-hover:scale-125" />
+
+                {/* Center Placeholder */}
+
+                <div className="relative flex flex-col items-center justify-center gap-5 text-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-dark)]/10 bg-[var(--color-white)]/60 text-[var(--color-dark)]/35 transition-all duration-500 group-hover:-translate-y-2 group-hover:border-[var(--color-sand)] group-hover:bg-[var(--color-dark)] group-hover:text-[var(--color-sand)]">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="3" />
+
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+
+                      <path d="m21 15-5-5L5 21" />
+
+                      <path d="M14 7h.01" />
+                    </svg>
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-semibold text-[var(--color-dark)]/50 transition-colors duration-300 group-hover:text-[var(--color-dark)]">
+                      {currentLocale === "fa" ? "تصویر پروژه" : "PROJECT IMAGE"}
+                    </p>
+
+                    <span className="mt-2 block text-xs text-[var(--color-dark)]/30">
+                      {number(index + 1)}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bottom Accent */}
+
+                <div className="absolute bottom-0 start-0 h-1 w-0 bg-[var(--color-sand)] transition-all duration-500 group-hover:w-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

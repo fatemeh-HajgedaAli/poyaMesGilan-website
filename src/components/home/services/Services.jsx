@@ -24,105 +24,43 @@ export default function Services() {
   useLayoutEffect(() => {
     const section = sectionRef.current;
 
-    if (!section || shouldReduceMotion || !services.length) return;
+    if (!section || !services.length) return;
+
+    if (shouldReduceMotion) return;
 
     gsap.registerPlugin(ScrollTrigger);
-
-    const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray("[data-service-card]", section);
 
       if (!cards.length) return;
 
-      const createCardsAnimation = ({ pin, start, fromY, duration }) => {
-        // تمام کارت‌ها در ابتدا پایین‌تر از موقعیت اصلی قرار می‌گیرند.
-        gsap.set(cards, {
-          autoAlpha: 0,
-          y: fromY,
-          scale: 0.94,
-          transformOrigin: "50% 50%",
-        });
-
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start,
-            end: () => `+=${window.innerHeight * duration}`,
-            scrub: 1.2,
-            pin,
-            pinSpacing: pin,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            refreshPriority: 1,
-          },
-        });
-
-        // ورود ترتیبی کارت‌ها از پایین به بالا
-        cards.forEach((card, index) => {
-          timeline.to(
-            card,
-            {
-              autoAlpha: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.7,
-              ease: "none",
-            },
-            index * 0.35,
-          );
-        });
-
-        // مکث بعد از نمایش آخرین کارت
-        timeline.to(
-          {},
-          {
-            duration: 0.8,
-          },
-        );
-
-        return timeline;
-      };
-
-      // Desktop
-      mm.add("(min-width: 1024px)", () => {
-        createCardsAnimation({
-          pin: true,
-          start: "top 80px",
-          fromY: 110,
-          duration: Math.max(1.8, cards.length * 0.35 + 0.8),
-        });
+      // Initial state
+      gsap.set(cards, {
+        autoAlpha: 0,
+        y: 65,
+        scale: 0.96,
+        transformOrigin: "50% 50%",
       });
 
-      // Tablet
-      mm.add("(min-width: 640px) and (max-width: 1023px)", () => {
-        createCardsAnimation({
-          pin: true,
-          start: "top 80px",
-          fromY: 90,
-          duration: Math.max(2, cards.length * 0.35 + 0.8),
-        });
-      });
+      // Animate cards immediately when section enters viewport
+      gsap.to(cards, {
+        autoAlpha: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.75,
+        stagger: 0.14,
+        ease: "power3.out",
 
-      // Mobile
-      mm.add("(max-width: 639px)", () => {
-        createCardsAnimation({
-          pin: false,
+        scrollTrigger: {
+          trigger: section,
           start: "top 85%",
-          fromY: 65,
-          duration: Math.max(1.2, cards.length * 0.35 + 0.8),
-        });
+          once: true,
+        },
       });
     }, section);
 
-    const refreshId = requestAnimationFrame(() => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    });
-
     return () => {
-      cancelAnimationFrame(refreshId);
-      mm.revert();
       ctx.revert();
     };
   }, [shouldReduceMotion, services.length]);
@@ -143,7 +81,7 @@ export default function Services() {
         lg:px-12 lg:py-12
       "
     >
-      <div className="mx-auto w-full max-w-5xl">
+      <div className="mx-auto w-full max-w-5xl mt-16">
         <ServicesHeading
           title={dict.services.title}
           subtitle={dict.services.subtitle}

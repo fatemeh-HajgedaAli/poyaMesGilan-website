@@ -35,22 +35,11 @@ export default async function AboutPage({ params }) {
     <main
       dir={isFa ? "rtl" : "ltr"}
       lang={currentLocale}
-      className="min-h-screen overflow-hidden bg-[#f8f8f6] text-[#111c20]"
+      className="min-h-screen
+       overflow-hidden bg-[#f8f8f6] text-[#111c20] mt-[-5%]"
     >
       {/* ───────────── About hero ───────────── */}
       <section className="relative mx-auto max-w-[1600px] px-6 pb-20 pt-32 sm:px-10 md:pb-28 md:pt-40 lg:px-16">
-        {/* Outlined watermark */}
-        <span
-          aria-hidden="true"
-          dir="ltr"
-          className="pointer-events-none absolute inset-x-0 top-24 select-none text-right
-           text-[12vw] font-black leading-none
-           text-transparent opacity-[0.20] md:top-27 top-36"
-          style={{ WebkitTextStroke: "1.5px #b49b70" }}
-        >
-          POYA MES GILAN
-        </span>
-
         {/* Soft copper glow */}
         <div
           aria-hidden="true"
@@ -83,7 +72,17 @@ export default async function AboutPage({ params }) {
               </nav>
             </div>
 
-            <h1 className="mt-7 max-w-2xl text-4xl font-black leading-[1.5] tracking-tight text-[#111c20] sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1
+              className="
+    mt-7 max-w-2xl
+    text-4xl font-black
+    leading-[1.4] tracking-tight
+    bg-linear-to-r from-sand via-[#e8cba5] to-[#c49a6c]
+    bg-clip-text text-transparent
+    sm:text-5xl md:text-6xl lg:text-7xl
+    drop-shadow-[0_4px_20px_rgba(196,154,108,0.2)]
+  "
+            >
               {text.title}
             </h1>
 
@@ -102,7 +101,11 @@ export default async function AboutPage({ params }) {
             </p>
 
             {/* Signature */}
-            <div className="mt-12 inline-flex items-center gap-4 rounded-full border border-[#b49b70]/40 bg-white/70 py-2 pe-7 ps-2 shadow-[0_10px_30px_rgba(7,21,26,0.06)] backdrop-blur">
+            <div className="mt-12
+             inline-flex items-center
+              gap-4 rounded-full border
+               border-[#b49b70]/40 bg-white/70
+                py-2 pe-8 ps-4 shadow-[0_10px_30px_rgba(7,21,26,0.06)] backdrop-blur">
               <div>
                 <p className="text-sm font-bold text-[#111c20]">
                   {companyName}
@@ -116,11 +119,13 @@ export default async function AboutPage({ params }) {
           </div>
 
           {/* ── Image: copper-pipe cross-section ── */}
-          <div className="relative mx-auto w-full max-w-[520px] px-6 py-6 lg:ms-auto lg:me-0">
+          <div className="relative mx-auto w-full top-8
+           max-w-[520px] px-6 py-6 lg:ms-auto lg:me-0">
             {/* Concentric rings */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 rounded-t-[999px] rounded-b-[36px] border border-[#b87333]/70"
+              className="absolute  inset-0 rounded-t-[999px]
+               rounded-b-[36px] border border-[#b87333]/70"
             />
 
             <div
@@ -133,7 +138,8 @@ export default async function AboutPage({ params }) {
               className="absolute -inset-8 rounded-t-[999px] rounded-b-[60px] border border-[#b87333]/15"
             />
 
-            <div className="group relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-[#07151a] shadow-[0_40px_90px_rgba(7,21,26,0.28)]">
+            <div className="group relative 
+             aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-[#07151a] shadow-[0_40px_90px_rgba(7,21,26,0.28)]">
               <Image
                 src={text.image}
                 alt={text.imageAlt || (isFa ? "تصویر شرکت" : "Company")}
@@ -149,7 +155,10 @@ export default async function AboutPage({ params }) {
               />
 
               <div className="absolute inset-x-0 bottom-0 p-7 text-center">
-                <span className="text-[10px] font-medium tracking-[0.35em] text-[#f3d9a8]/80">
+                <span
+                  className="text-[10px] font-medium tracking-[0.35em]
+                 text-[#f3d9a8]/80"
+                >
                   POYA MES GILAN
                 </span>
 

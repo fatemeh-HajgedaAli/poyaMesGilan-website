@@ -10,8 +10,6 @@ const fa = {
     language: "English",
     menu: "منو",
     closeMenu: "بستن منو",
-
-    // Footer
     footerNavigation: "ناوبری فوتر",
     backToHome: "بازگشت به صفحه اصلی",
   },
@@ -191,6 +189,10 @@ const fa = {
     projectGallery: "گالری تصاویر پروژه",
     projectOverview: "معرفی پروژه",
 
+    galleryPlaceholder: "تصویر پروژه",
+    galleryPlaceholderDescription: "تصاویر این پروژه به‌زودی اضافه خواهند شد.",
+    galleryImageAlt: "تصویر گالری پروژه",
+
     locationLabel: "موقعیت",
     yearLabel: "سال اجرا",
     categoryLabel: "دسته‌بندی",
@@ -243,7 +245,14 @@ const fa = {
           ],
         },
 
-        gallery: ["/images/projects/project.webp"],
+        gallery: [
+          "/images/projects/sarcheshmeh/gallery-1.jpg",
+          "/images/projects/sarcheshmeh/gallery-2.jpg",
+          "/images/projects/sarcheshmeh/gallery-3.jpg",
+          "/images/projects/sarcheshmeh/gallery-4.jpg",
+          "/images/projects/sarcheshmeh/gallery-5.jpg",
+          "/images/projects/sarcheshmeh/gallery-6.jpg",
+        ],
       },
 
       {
@@ -282,7 +291,14 @@ const fa = {
           ],
         },
 
-        gallery: ["/images/projects/02.jpg"],
+        gallery: [
+          "/images/projects/project-two/gallery-1.jpg",
+          "/images/projects/project-two/gallery-2.jpg",
+          "/images/projects/project-two/gallery-3.jpg",
+          "/images/projects/project-two/gallery-4.jpg",
+          "/images/projects/project-two/gallery-5.jpg",
+          "/images/projects/project-two/gallery-6.jpg",
+        ],
       },
 
       {
@@ -321,7 +337,14 @@ const fa = {
           ],
         },
 
-        gallery: ["/images/projects/03.jpg"],
+        gallery: [
+          "/images/projects/project-three/gallery-1.jpg",
+          "/images/projects/project-three/gallery-2.jpg",
+          "/images/projects/project-three/gallery-3.jpg",
+          "/images/projects/project-three/gallery-4.jpg",
+          "/images/projects/project-three/gallery-5.jpg",
+          "/images/projects/project-three/gallery-6.jpg",
+        ],
       },
 
       {
@@ -360,7 +383,12 @@ const fa = {
           ],
         },
 
-        gallery: ["/images/projects/06.jpg"],
+        gallery: [
+          "/images/projects/project-four/gallery-1.jpg",
+          "/images/projects/project-four/gallery-2.jpg",
+          "/images/projects/project-four/gallery-3.jpg",
+          "/images/projects/project-four/gallery-4.jpg",
+        ],
       },
     ],
   },
@@ -498,6 +526,7 @@ const fa = {
       },
     ],
   },
+
   cooperationCTA: {
     ariaLabel: "شروع همکاری با پویا مس گیلان",
     title: "آماده شروع یک همکاری تخصصی هستید؟",
@@ -506,6 +535,7 @@ const fa = {
     call: "تماس مستقیم",
     contact: "ارتباط با ما",
   },
+
   contactPage: {
     eyebrow: "ارتباط با پویا مس گیلان",
     title: "بیایید با هم در ارتباط باشیم",

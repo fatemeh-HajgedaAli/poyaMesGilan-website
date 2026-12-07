@@ -13,6 +13,7 @@ export default function Hero() {
   const isFa = currentLocale === "fa";
 
   const t = getDictionary(currentLocale);
+  const content = t.hero;
 
   return (
     <section
@@ -20,17 +21,19 @@ export default function Hero() {
       dir={isFa ? "rtl" : "ltr"}
       lang={currentLocale}
       aria-label={t.company.name}
-      className="relative flex min-h-[100vh] w-full 
-       items-center justify-center overflow-hidden"
+      className="
+        relative flex min-h-screen w-full
+        items-center justify-center overflow-hidden
+      "
     >
       <HeroBackground />
 
       <HeroContent
-        isFa={isFa}
+        currentLocale={currentLocale}
         title={t.company.name}
-        subtitle={t.hero.description}
-        consultation={t.hero.consultation}
-        cooperation={t.hero.cooperation}
+        subtitle={content.description}
+        consultation={content.consultation}
+        cooperation={content.cooperation}
       />
     </section>
   );

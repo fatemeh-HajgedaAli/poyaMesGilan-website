@@ -10,11 +10,10 @@ const en = {
     language: "فارسی",
     menu: "Menu",
     closeMenu: "Close menu",
-
-    // Footer
     footerNavigation: "Footer navigation",
     backToHome: "Back to Home",
   },
+
   company: {
     name: "Poya Mes Gilan",
   },
@@ -193,6 +192,10 @@ const en = {
     projectGallery: "Project Gallery",
     projectOverview: "Project Overview",
 
+    galleryPlaceholder: "Project Image",
+    galleryPlaceholderDescription: "Project photos will be added soon.",
+    galleryImageAlt: "Project gallery image",
+
     locationLabel: "Location",
     yearLabel: "Year",
     categoryLabel: "Category",
@@ -246,7 +249,14 @@ const en = {
           ],
         },
 
-        gallery: ["/images/projects/project.webp"],
+        gallery: [
+          "/images/projects/sarcheshmeh/gallery-1.jpg",
+          "/images/projects/sarcheshmeh/gallery-2.jpg",
+          "/images/projects/sarcheshmeh/gallery-3.jpg",
+          "/images/projects/sarcheshmeh/gallery-4.jpg",
+          "/images/projects/sarcheshmeh/gallery-5.jpg",
+          "/images/projects/sarcheshmeh/gallery-6.jpg",
+        ],
       },
 
       {
@@ -285,7 +295,14 @@ const en = {
           ],
         },
 
-        gallery: ["/images/projects/02.jpg"],
+        gallery: [
+          "/images/projects/project-two/gallery-1.jpg",
+          "/images/projects/project-two/gallery-2.jpg",
+          "/images/projects/project-two/gallery-3.jpg",
+          "/images/projects/project-two/gallery-4.jpg",
+          "/images/projects/project-two/gallery-5.jpg",
+          "/images/projects/project-two/gallery-6.jpg",
+        ],
       },
 
       {
@@ -324,7 +341,14 @@ const en = {
           ],
         },
 
-        gallery: ["/images/projects/03.jpg"],
+        gallery: [
+          "/images/projects/project-three/gallery-1.jpg",
+          "/images/projects/project-three/gallery-2.jpg",
+          "/images/projects/project-three/gallery-3.jpg",
+          "/images/projects/project-three/gallery-4.jpg",
+          "/images/projects/project-three/gallery-5.jpg",
+          "/images/projects/project-three/gallery-6.jpg",
+        ],
       },
 
       {
@@ -363,10 +387,18 @@ const en = {
           ],
         },
 
-        gallery: ["/images/projects/06.jpg"],
+        gallery: [
+          "/images/projects/project-four/gallery-1.jpg",
+          "/images/projects/project-four/gallery-2.jpg",
+          "/images/projects/project-four/gallery-3.jpg",
+          "/images/projects/project-four/gallery-4.jpg",
+          "/images/projects/project-four/gallery-5.jpg",
+          "/images/projects/project-four/gallery-6.jpg",
+        ],
       },
     ],
   },
+
   executionSteps: {
     title: "Execution Process",
     eyebrow: "PROJECT WORKFLOW",
@@ -378,7 +410,7 @@ const en = {
         id: 1,
         title: "Consultation & Requirements",
         description:
-          "Understanding client requirements, conducting preliminary technical analysis, and defining the project scope.",
+          "Understanding client requirements,conducting preliminary technical analysis,and defining the project scope.",
       },
       {
         id: 2,
@@ -502,6 +534,7 @@ const en = {
       },
     ],
   },
+
   cooperationCTA: {
     ariaLabel: "Start cooperation with Pouya Mes Gilan",
     title: "Ready to Start a Professional Partnership?",
@@ -510,6 +543,7 @@ const en = {
     call: "Call Us",
     contact: "Contact Us",
   },
+
   contactPage: {
     eyebrow: "CONTACT POUYA MES GILAN",
     title: "Let's Get in Touch",

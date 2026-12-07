@@ -1,11 +1,11 @@
 import { formatNumber } from "@/lib/utils/formatNumber";
 
-const CARD_HEIGHTS = [
-  "h-[140px] sm:h-[180px] md:h-[200px] lg:h-[220px]",
-  "h-[160px] sm:h-[220px] md:h-[250px] lg:h-[270px]",
-  "h-[180px] sm:h-[260px] md:h-[300px] lg:h-[320px]",
-  "h-[200px] sm:h-[300px] md:h-[350px] lg:h-[370px]",
-  "h-[220px] sm:h-[340px] md:h-[400px] lg:h-[420px]",
+const CARD_MIN_HEIGHTS = [
+  "min-h-[180px] sm:min-h-[220px] md:min-h-[250px] lg:min-h-[280px]",
+  "min-h-[190px] sm:min-h-[240px] md:min-h-[280px] lg:min-h-[310px]",
+  "min-h-[200px] sm:min-h-[260px] md:min-h-[310px] lg:min-h-[340px]",
+  "min-h-[210px] sm:min-h-[280px] md:min-h-[340px] lg:min-h-[370px]",
+  "min-h-[220px] sm:min-h-[300px] md:min-h-[370px] lg:min-h-[400px]",
 ];
 
 export default function ExecutionStepsList({
@@ -51,12 +51,12 @@ export default function ExecutionStepsList({
             dir={isRTL ? "rtl" : "ltr"}
             className={`
               group relative flex-none snap-center
-              w-[115px]
+              w-[115px] min-w-0
               overflow-hidden rounded-t-2xl
-              border-0
-              shadow-md transition-all duration-500
+              border-0 shadow-md
+              transition-all duration-500
               sm:w-auto sm:flex-1
-              ${CARD_HEIGHTS[i] || ""}
+              ${CARD_MIN_HEIGHTS[i] || "min-h-[220px]"}
               ${
                 isLast
                   ? "bg-[#d9cbb0] text-[#111c20]"
@@ -69,35 +69,36 @@ export default function ExecutionStepsList({
               onClick={() => onStepClick?.(step.id)}
               aria-expanded={isActive}
               aria-controls="execution-step-description"
-              className="
-                relative flex h-full w-full
-                flex-col items-center justify-center
+              className={`
+                relative flex h-full min-h-inherit w-full min-w-0
+                flex-col
+                items-center justify-center
                 gap-3 p-2 text-center
                 sm:items-stretch sm:justify-start
-                sm:gap-3 sm:p-2 sm:text-start
-                md:gap-5 md:p-3
-                lg:p-4
-              "
+                sm:gap-3 sm:p-3 sm:text-start
+                md:gap-4 md:p-3
+                lg:gap-5 lg:p-4
+                ${isRTL ? "text-right" : "text-left"}
+              `}
             >
-              {/* Number */}
+              {/* Step Number */}
               <span
                 dir="ltr"
                 className="
-                  relative z-10
+                  relative z-10 shrink-0
                   text-xl font-black tracking-tight
-                  sm:self-start sm:text-xl
-                  md:text-3xl lg:text-4xl
+                  sm:text-xl
+                  md:text-2xl lg:text-3xl
                 "
               >
                 {stepNumber}
               </span>
 
               {/* Title and Description */}
-              <div className="relative z-10 min-w-0">
+              <div className="relative z-10 w-full min-w-0 flex-1">
                 <span
                   className={`
-                    mx-auto mb-2 block h-[2px] w-6
-                    sm:mx-0 sm:mb-2 sm:w-6
+                    mb-2 block h-[2px] w-6
                     lg:mb-3 lg:w-8
                     ${isLast ? "bg-[#a66a3f]" : "bg-[#c49a6c]"}
                   `}
@@ -105,11 +106,12 @@ export default function ExecutionStepsList({
 
                 <h3
                   className="
-                    line-clamp-3
+                    w-full min-w-0
+                    break-words [overflow-wrap:anywhere]
                     text-xs font-bold leading-5
                     sm:text-xs sm:leading-5
                     md:text-sm md:leading-6
-                    lg:text-base lg:leading-7
+                    lg:text-base lg:leading-6
                   "
                 >
                   {step.title}
@@ -118,11 +120,12 @@ export default function ExecutionStepsList({
                 {/* Tablet and Desktop Description */}
                 <p
                   className={`
-                    hidden
-                    md:mt-2 md:line-clamp-3 md:block
+                    hidden w-full min-w-0
+                    md:mt-2 md:block
+                    md:whitespace-normal
+                    md:break-words md:[overflow-wrap:anywhere]
                     md:text-xs md:leading-5
-                    lg:mt-3 lg:line-clamp-4
-                    lg:text-sm lg:leading-6
+                    lg:mt-3 lg:text-sm lg:leading-6
                     ${isLast ? "text-[#111c20]/65" : "text-white/55"}
                   `}
                 >

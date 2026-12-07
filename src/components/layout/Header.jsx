@@ -26,7 +26,7 @@ export default function Header() {
     { href: "#projects", label: t.common.projects, number: "03" },
     { href: "#process", label: t.common.process, number: "04" },
     { href: "#news", label: t.common.news, number: "05" },
-    { href: "#contact", label: t.common.contact, number: "06" },
+    { href: "/contact", label: t.common.contact, number: "06" },
   ];
 
   return (

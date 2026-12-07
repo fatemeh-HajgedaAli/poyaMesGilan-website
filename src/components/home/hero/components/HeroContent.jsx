@@ -3,18 +3,22 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function HeroContent({
-  isFa,
   currentLocale,
   title,
   subtitle,
   consultation,
   cooperation,
 }) {
+  // Determine the current language from the route locale
   const locale = currentLocale === "en" ? "en" : "fa";
+  const isFa = locale === "fa";
+
+  // Contact page in the same language as the current website
   const contactHref = `/${locale}/contact`;
 
   return (
     <div
+      dir={isFa ? "rtl" : "ltr"}
       className="
         relative z-10 flex w-full flex-col
         items-center justify-center
