@@ -4,7 +4,7 @@ const nextConfig = {
     agentUpgrade: "security",
   },
 
-  allowedDevOrigins: ["172.20.10.4"],
+  allowedDevOrigins: ["*"],
 
   turbopack: {
     rules: {
