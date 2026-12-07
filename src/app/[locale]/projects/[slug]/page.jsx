@@ -31,13 +31,26 @@ export default async function ProjectDetailsPage({ params }) {
   const category = content.categories?.[project.category];
   const sections = project.detail?.sections || [];
 
-  const BackIcon = isRTL ? ArrowRight : ArrowLeft;
-
   // Localized number formatter
   const number = (value) =>
     formatNumber(value, currentLocale, {
       minimumIntegerDigits: 2,
     });
+
+  // Project Gallery
+  const gallery = Array.isArray(project.gallery)
+    ? project.gallery.filter(
+        (image) => typeof image === "string" && image.trim() !== "",
+      )
+    : [];
+
+  // Debug
+  console.log("========== PROJECT DEBUG ==========");
+  console.log("PROJECT SLUG:", project.slug);
+  console.log("PROJECT IMAGE:", project.image);
+  console.log("GALLERY COUNT:", gallery.length);
+  console.log("GALLERY IMAGES:", gallery);
+  console.log("===================================");
 
   // Project metadata
   const metadata = [
@@ -58,8 +71,7 @@ export default async function ProjectDetailsPage({ params }) {
     },
   ].filter((item) => item.value);
 
-  // Empty gallery placeholders
-  const galleryPlaceholders = Array.from({ length: 6 });
+  const placeholderCount = 6;
 
   return (
     <main
@@ -69,8 +81,6 @@ export default async function ProjectDetailsPage({ params }) {
       {/* ================= HERO ================= */}
 
       <section className="relative flex min-h-[680px] items-end overflow-hidden bg-[var(--color-dark)] md:min-h-[850px]">
-        {/* Background Image */}
-
         <div className="absolute inset-0">
           <Image
             src={project.image}
@@ -152,8 +162,6 @@ export default async function ProjectDetailsPage({ params }) {
           </div>
         </div>
 
-        {/* Bottom Line */}
-
         <div className="absolute bottom-0 h-px w-full bg-gradient-to-r from-transparent via-[var(--color-sand)]/60 to-transparent" />
       </section>
 
@@ -205,8 +213,6 @@ export default async function ProjectDetailsPage({ params }) {
         className="relative px-5 py-16 md:px-10 md:py-24"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-          {/* Heading */}
-
           <div>
             <div className="mb-6 flex items-center gap-4">
               <span className="h-px w-12 bg-[var(--color-sand)]" />
@@ -226,8 +232,6 @@ export default async function ProjectDetailsPage({ params }) {
             </div>
           </div>
 
-          {/* Introduction */}
-
           <div className="relative">
             <span className="pointer-events-none absolute -top-14 start-0 select-none text-9xl font-bold leading-none text-[var(--color-dark)]/[0.045]">
               "
@@ -246,8 +250,6 @@ export default async function ProjectDetailsPage({ params }) {
 
       {sections.length > 0 && (
         <section className="relative overflow-hidden bg-[var(--color-dark)] px-5 py-16 text-[var(--color-white)] md:px-10 md:py-24">
-          {/* Background Decoration */}
-
           <div className="pointer-events-none absolute -start-48 top-20 h-[500px] w-[500px] rounded-full bg-[var(--color-sand)]/[0.06] blur-3xl" />
 
           <div className="pointer-events-none absolute -end-48 bottom-0 h-[450px] w-[450px] rounded-full bg-[var(--color-sand)]/[0.04] blur-3xl" />
@@ -255,8 +257,6 @@ export default async function ProjectDetailsPage({ params }) {
           <div className="pointer-events-none absolute end-[10%] top-20 hidden h-64 w-64 rounded-full border border-[var(--color-sand)]/[0.08] lg:block" />
 
           <div className="relative mx-auto max-w-7xl">
-            {/* Process Heading */}
-
             <div className="mb-12 flex flex-col justify-between gap-7 lg:mb-16 lg:flex-row lg:items-end">
               <div className="max-w-2xl">
                 <div className="mb-6 flex items-center gap-4">
@@ -280,8 +280,6 @@ export default async function ProjectDetailsPage({ params }) {
             {/* Timeline */}
 
             <div className="relative">
-              {/* Timeline Line */}
-
               <div className="absolute bottom-8 start-5 top-8 w-px bg-gradient-to-b from-[var(--color-sand)] via-[var(--color-sand)]/40 to-transparent md:start-7" />
 
               <div className="space-y-6 md:space-y-7">
@@ -290,19 +288,13 @@ export default async function ProjectDetailsPage({ params }) {
                     key={`${project.slug}-process-${index}`}
                     className="group relative grid grid-cols-[40px_1fr] gap-4 md:grid-cols-[56px_1fr] md:gap-8"
                   >
-                    {/* Timeline Node */}
-
                     <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-sand)]/50 bg-[var(--color-dark)] transition-all duration-500 group-hover:border-[var(--color-sand)] group-hover:bg-[var(--color-sand)] md:h-14 md:w-14">
                       <span className="text-xs font-bold text-[var(--color-sand)] transition-colors group-hover:text-[var(--color-dark)] md:text-sm">
                         {number(index + 1)}
                       </span>
                     </div>
 
-                    {/* Process Card */}
-
                     <div className="relative overflow-hidden rounded-2xl border border-[var(--color-white)]/10 bg-[var(--color-white)]/[0.035] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--color-sand)]/40 hover:bg-[var(--color-white)]/[0.07] md:p-8">
-                      {/* Card Decoration */}
-
                       <div className="pointer-events-none absolute -end-12 -top-16 h-40 w-40 rounded-full border border-[var(--color-sand)]/[0.07] transition-transform duration-700 group-hover:scale-125" />
 
                       <div className="relative">
@@ -372,72 +364,93 @@ export default async function ProjectDetailsPage({ params }) {
             </div>
 
             <span className="text-sm text-[var(--color-dark)]/45">
-              {number(galleryPlaceholders.length)}
+              {number(gallery.length)}
               {" / "}
               {content.projectGallery}
             </span>
           </div>
 
-          {/* Gallery Placeholders */}
+          {/* Gallery Images */}
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryPlaceholders.map((_, index) => (
-              <div
-                key={`${project.slug}-gallery-placeholder-${index}`}
-                className={`group relative flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--color-dark)]/10 bg-[var(--color-sand-light)] ${
-                  index === 0
-                    ? "aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[480px]"
-                    : "aspect-[4/3]"
-                }`}
-              >
-                {/* Decorative Circles */}
+          {gallery.length > 0 ? (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {gallery.map((image, index) => (
+                <div
+                  key={`${project.slug}-gallery-${index}`}
+                  className={`group relative overflow-hidden rounded-2xl border border-[var(--color-dark)]/10 bg-[var(--color-sand-light)] ${
+                    index === 0
+                      ? "aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[480px]"
+                      : "aspect-[4/3]"
+                  }`}
+                >
+                  <Image
+                    src={image}
+                    alt={`${project.title} - ${content.galleryImageAlt || "Gallery image"} ${index + 1}`}
+                    fill
+                    sizes={
+                      index === 0
+                        ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 66vw"
+                        : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    }
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
 
-                <div className="pointer-events-none absolute -end-16 -top-16 h-48 w-48 rounded-full border border-[var(--color-dark)]/[0.06] transition-transform duration-700 group-hover:scale-125" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-dark)]/40 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
 
-                <div className="pointer-events-none absolute -start-12 -bottom-20 h-44 w-44 rounded-full border border-[var(--color-dark)]/[0.06] transition-transform duration-700 group-hover:scale-125" />
+                  <span className="absolute bottom-5 start-5 z-10 text-sm font-semibold text-white">
+                    {number(index + 1)}
+                  </span>
 
-                {/* Center Placeholder */}
+                  <div className="absolute bottom-0 start-0 z-20 h-1 w-0 bg-[var(--color-sand)] transition-all duration-500 group-hover:w-full" />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: placeholderCount }).map((_, index) => (
+                <div
+                  key={`${project.slug}-gallery-placeholder-${index}`}
+                  className={`group relative flex items-center justify-center overflow-hidden rounded-2xl border border-[var(--color-dark)]/10 bg-[var(--color-sand-light)] ${
+                    index === 0
+                      ? "aspect-[4/3] sm:col-span-2 sm:row-span-2 sm:aspect-auto sm:min-h-[480px]"
+                      : "aspect-[4/3]"
+                  }`}
+                >
+                  <div className="relative flex flex-col items-center justify-center gap-5 text-center">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-dark)]/10 bg-[var(--color-white)]/60 text-[var(--color-dark)]/35">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="28"
+                        height="28"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <path d="m21 15-5-5L5 21" />
+                      </svg>
+                    </div>
 
-                <div className="relative flex flex-col items-center justify-center gap-5 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--color-dark)]/10 bg-[var(--color-white)]/60 text-[var(--color-dark)]/35 transition-all duration-500 group-hover:-translate-y-2 group-hover:border-[var(--color-sand)] group-hover:bg-[var(--color-dark)] group-hover:text-[var(--color-sand)]">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="28"
-                      height="28"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--color-dark)]/50">
+                        {currentLocale === "fa"
+                          ? "تصویر پروژه"
+                          : "PROJECT IMAGE"}
+                      </p>
 
-                      <circle cx="8.5" cy="8.5" r="1.5" />
-
-                      <path d="m21 15-5-5L5 21" />
-
-                      <path d="M14 7h.01" />
-                    </svg>
-                  </div>
-
-                  <div>
-                    <p className="text-sm font-semibold text-[var(--color-dark)]/50 transition-colors duration-300 group-hover:text-[var(--color-dark)]">
-                      {currentLocale === "fa" ? "تصویر پروژه" : "PROJECT IMAGE"}
-                    </p>
-
-                    <span className="mt-2 block text-xs text-[var(--color-dark)]/30">
-                      {number(index + 1)}
-                    </span>
+                      <span className="mt-2 block text-xs text-[var(--color-dark)]/30">
+                        {number(index + 1)}
+                      </span>
+                    </div>
                   </div>
                 </div>
-
-                {/* Bottom Accent */}
-
-                <div className="absolute bottom-0 start-0 h-1 w-0 bg-[var(--color-sand)] transition-all duration-500 group-hover:w-full" />
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </main>

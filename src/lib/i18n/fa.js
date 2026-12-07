@@ -214,7 +214,7 @@ const fa = {
         description: "راه‌اندازی موفق خط تولید مفتول مسی در مجتمع مس سرچشمه.",
         image: "/images/projects/project.webp",
         location: "سرچشمه، ایران",
-        year: "",
+        year: "1405",
 
         detail: {
           introduction:
@@ -250,8 +250,6 @@ const fa = {
           "/images/projects/sarcheshmeh/gallery-2.jpg",
           "/images/projects/sarcheshmeh/gallery-3.jpg",
           "/images/projects/sarcheshmeh/gallery-4.jpg",
-          "/images/projects/sarcheshmeh/gallery-5.jpg",
-          "/images/projects/sarcheshmeh/gallery-6.jpg",
         ],
       },
 
@@ -262,8 +260,8 @@ const fa = {
         title: "پروژه دوم",
         description: "شرح مختصری از پروژه دوم.",
         image: "/images/projects/02.jpg",
-        location: "",
-        year: "",
+        location: "پروژه دوم",
+        year: "1404",
 
         detail: {
           introduction:
@@ -296,8 +294,7 @@ const fa = {
           "/images/projects/project-two/gallery-2.jpg",
           "/images/projects/project-two/gallery-3.jpg",
           "/images/projects/project-two/gallery-4.jpg",
-          "/images/projects/project-two/gallery-5.jpg",
-          "/images/projects/project-two/gallery-6.jpg",
+        
         ],
       },
 
@@ -308,8 +305,8 @@ const fa = {
         title: "پروژه سوم",
         description: "شرح مختصری از پروژه سوم.",
         image: "/images/projects/03.jpg",
-        location: "",
-        year: "",
+        location: "پروژه سوم",
+        year: "1402",
 
         detail: {
           introduction:
@@ -342,8 +339,7 @@ const fa = {
           "/images/projects/project-three/gallery-2.jpg",
           "/images/projects/project-three/gallery-3.jpg",
           "/images/projects/project-three/gallery-4.jpg",
-          "/images/projects/project-three/gallery-5.jpg",
-          "/images/projects/project-three/gallery-6.jpg",
+      
         ],
       },
 
@@ -354,8 +350,8 @@ const fa = {
         title: "پروژه چهارم",
         description: "شرح مختصری از پروژه چهارم.",
         image: "/images/projects/06.jpg",
-        location: "",
-        year: "",
+        location: "پروژه چهارم",
+        year: "1399",
 
         detail: {
           introduction:

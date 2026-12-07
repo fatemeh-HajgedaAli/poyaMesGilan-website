@@ -254,8 +254,6 @@ const en = {
           "/images/projects/sarcheshmeh/gallery-2.jpg",
           "/images/projects/sarcheshmeh/gallery-3.jpg",
           "/images/projects/sarcheshmeh/gallery-4.jpg",
-          "/images/projects/sarcheshmeh/gallery-5.jpg",
-          "/images/projects/sarcheshmeh/gallery-6.jpg",
         ],
       },
 
@@ -300,8 +298,6 @@ const en = {
           "/images/projects/project-two/gallery-2.jpg",
           "/images/projects/project-two/gallery-3.jpg",
           "/images/projects/project-two/gallery-4.jpg",
-          "/images/projects/project-two/gallery-5.jpg",
-          "/images/projects/project-two/gallery-6.jpg",
         ],
       },
 
@@ -346,8 +342,6 @@ const en = {
           "/images/projects/project-three/gallery-2.jpg",
           "/images/projects/project-three/gallery-3.jpg",
           "/images/projects/project-three/gallery-4.jpg",
-          "/images/projects/project-three/gallery-5.jpg",
-          "/images/projects/project-three/gallery-6.jpg",
         ],
       },
 
@@ -392,8 +386,6 @@ const en = {
           "/images/projects/project-four/gallery-2.jpg",
           "/images/projects/project-four/gallery-3.jpg",
           "/images/projects/project-four/gallery-4.jpg",
-          "/images/projects/project-four/gallery-5.jpg",
-          "/images/projects/project-four/gallery-6.jpg",
         ],
       },
     ],
