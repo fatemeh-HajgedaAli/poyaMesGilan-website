@@ -9,11 +9,9 @@ export default function HeroContent({
   consultation,
   cooperation,
 }) {
-  // Determine the current language from the route locale
   const locale = currentLocale === "en" ? "en" : "fa";
   const isFa = locale === "fa";
 
-  // Contact page in the same language as the current website
   const contactHref = `/${locale}/contact`;
 
   return (
@@ -27,7 +25,18 @@ export default function HeroContent({
       "
     >
       {/* Hero Title */}
-      <h1 className="flex w-full items-center justify-center">
+      <h1
+        className="
+          relative flex w-full
+          items-center justify-center
+          overflow-visible
+          h-[19.91vw] max-h-[101.8px]
+          sm:h-[88.5px]
+          md:h-[84px]
+          lg:h-[119.5px]
+          xl:h-[128.3px]
+        "
+      >
         <Image
           src={
             isFa
@@ -39,7 +48,9 @@ export default function HeroContent({
           height={151}
           priority
           className={`
-            h-auto object-contain 
+            absolute 
+            h-auto object-contain mb-4
+
             ${
               isFa
                 ? `
@@ -47,14 +58,20 @@ export default function HeroContent({
                   sm:w-[min(78vw,400px)]
                   md:w-[min(62vw,380px)]
                   lg:w-[min(65vw,540px)]
-                  xl:w-[580px] lg:mt-[-5%]
+                  xl:w-[580px]
                 `
                 : `
                   w-[min(90vw,460px)]
                   sm:w-[min(85vw,460px)]
                   md:w-[min(80vw,540px)]
                   lg:w-[min(75vw,600px)]
-                  xl:w-[640px]  lg:mt-[4%]
+                  xl:w-[640px]
+lg:mt-12
+                  scale-y-[2.194]
+                  sm:scale-y-[1.908]
+                  md:scale-y-[1.544]
+                  lg:scale-y-[1.974]
+                  xl:scale-y-[1.988]
                 `
             }
           `}
@@ -64,9 +81,12 @@ export default function HeroContent({
       {/* Hero Description */}
       <p
         className={`
-          mx-auto mt-5 w-full
+          mx-auto mt-12 w-full
           text-center text-white leading-relaxed
-          sm:mt-6 md:mt-[-4%]
+          sm:mt-12
+          md:mt-10
+          lg:mt-12
+
           ${
             isFa
               ? `
@@ -81,7 +101,7 @@ export default function HeroContent({
                 sm:max-w-[85%] sm:text-sm
                 md:max-w-[700px] md:text-base
                 lg:max-w-[850px] lg:text-xl
-                xl:text-xl lg:-mt-2
+                xl:text-xl
               `
           }
         `}
@@ -96,8 +116,10 @@ export default function HeroContent({
           flex w-full flex-col
           items-center justify-center
           gap-3
+
           sm:mt-8 sm:w-auto sm:flex-row sm:gap-4
-          md:mt-9 lg:mt-10
+          md:mt-9
+          lg:mt-10
         "
       >
         {/* Consultation */}
@@ -111,6 +133,7 @@ export default function HeroContent({
             !text-white
             transition-all duration-300
             hover:bg-white hover:!text-dark
+
             sm:w-[190px]
             md:h-[50px] md:w-[210px]
             lg:w-[225px]
@@ -131,6 +154,7 @@ export default function HeroContent({
             !text-dark
             transition-all duration-300
             hover:bg-sand-light
+
             sm:w-[190px]
             md:h-[50px] md:w-[210px]
             lg:w-[225px]

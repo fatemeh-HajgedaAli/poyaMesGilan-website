@@ -91,7 +91,7 @@ export default function ServiceDetails({ service, locale }) {
           }}
         />
 
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto max-w-7xl">
           {/* Breadcrumb */}
           <motion.div {...animationProps(revealUp)}>
             <nav
@@ -278,7 +278,7 @@ export default function ServiceDetails({ service, locale }) {
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="relative isolate overflow-hidden px-5 pb-28 pt-8 sm:px-10 md:pb-36 lg:px-16">
+      <section className="relative isolate overflow-hidden px-5 pb-28 pt-8 sm:px-10 md:pb-36 lg:px-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -start-40 top-1/2 -z-10 h-[400px] w-[400px] -translate-y-1/2 rounded-full bg-[#b87333]/10 blur-[110px]"

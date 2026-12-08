@@ -9,6 +9,14 @@ export default function ServiceCard({
   detailsLabel,
   shouldReduceMotion,
 }) {
+  const isFa = item.href.startsWith("/fa/");
+
+  const cardNumber = String(item.id).padStart(2, "0");
+
+  const localizedNumber = isFa
+    ? cardNumber.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[digit])
+    : cardNumber;
+
   return (
     <motion.article
       whileHover={
@@ -25,6 +33,7 @@ export default function ServiceCard({
       className="
         group mx-auto flex w-full max-w-[360px]
         flex-col gap-3
+        lg:max-w-none
       "
     >
       {/* Main Card */}
@@ -42,6 +51,7 @@ export default function ServiceCard({
           group-hover:shadow-[0_20px_45px_rgba(16,26,31,0.2)]
           sm:min-h-[360px]
           lg:min-h-[370px]
+          lg:h-full
         "
       >
         {/* Background Glow */}
@@ -160,7 +170,7 @@ export default function ServiceCard({
             group-hover:text-[#d9c9a6]/10
           "
         >
-          {String(item.id).padStart(2, "0")}
+          {localizedNumber}
         </span>
       </div>
 
@@ -201,7 +211,7 @@ export default function ServiceCard({
             absolute z-10 h-5 w-5
             transition-transform duration-300
             group-hover/btn:translate-x-2
-            ${item.href.startsWith("/fa/") ? "left-5" : "right-5 rotate-180"}
+            ${isFa ? "left-5" : "right-5 rotate-180"}
           `}
           viewBox="0 0 24 24"
           fill="none"
