@@ -39,7 +39,7 @@ export default function HeroContent({
           height={151}
           priority
           className={`
-            h-auto object-contain
+            h-auto object-contain 
             ${
               isFa
                 ? `
@@ -47,14 +47,14 @@ export default function HeroContent({
                   sm:w-[min(78vw,400px)]
                   md:w-[min(62vw,380px)]
                   lg:w-[min(65vw,540px)]
-                  xl:w-[580px]
+                  xl:w-[580px] lg:mt-[-5%]
                 `
                 : `
                   w-[min(90vw,460px)]
                   sm:w-[min(85vw,460px)]
                   md:w-[min(80vw,540px)]
                   lg:w-[min(75vw,600px)]
-                  xl:w-[640px]
+                  xl:w-[640px]  lg:mt-[4%]
                 `
             }
           `}
@@ -66,7 +66,7 @@ export default function HeroContent({
         className={`
           mx-auto mt-5 w-full
           text-center text-white leading-relaxed
-          sm:mt-6 md:mt-[-5%]
+          sm:mt-6 md:mt-[-4%]
           ${
             isFa
               ? `
@@ -77,10 +77,10 @@ export default function HeroContent({
                 xl:text-xl
               `
               : `
-                max-w-[95%] text-xs
+                max-w-[90%] text-xs
                 sm:max-w-[85%] sm:text-sm
                 md:max-w-[700px] md:text-base
-                lg:max-w-[850px] lg:text-lg
+                lg:max-w-[850px] lg:text-xl
                 xl:text-xl lg:-mt-2
               `
           }

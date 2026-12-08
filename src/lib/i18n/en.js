@@ -218,7 +218,7 @@ const en = {
           "Successful commissioning of the copper wire rod production line at Sarcheshmeh Copper Complex.",
         image: "/images/projects/project.webp",
         location: "Sarcheshmeh, Iran",
-        year: "",
+        year: "1405",
 
         detail: {
           introduction:
@@ -253,7 +253,6 @@ const en = {
           "/images/projects/sarcheshmeh/gallery-1.jpg",
           "/images/projects/sarcheshmeh/gallery-2.jpg",
           "/images/projects/sarcheshmeh/gallery-3.jpg",
-          "/images/projects/sarcheshmeh/gallery-4.jpg",
         ],
       },
 
@@ -264,8 +263,8 @@ const en = {
         title: "Project Two",
         description: "A brief description of the second project.",
         image: "/images/projects/02.jpg",
-        location: "",
-        year: "",
+        location: "Project Two",
+        year: "1404",
 
         detail: {
           introduction:
@@ -297,7 +296,6 @@ const en = {
           "/images/projects/project-two/gallery-1.jpg",
           "/images/projects/project-two/gallery-2.jpg",
           "/images/projects/project-two/gallery-3.jpg",
-          "/images/projects/project-two/gallery-4.jpg",
         ],
       },
 
@@ -308,8 +306,8 @@ const en = {
         title: "Project Three",
         description: "A brief description of the third project.",
         image: "/images/projects/03.jpg",
-        location: "",
-        year: "",
+        location: "Project Three",
+        year: "1402",
 
         detail: {
           introduction:
@@ -341,7 +339,6 @@ const en = {
           "/images/projects/project-three/gallery-1.jpg",
           "/images/projects/project-three/gallery-2.jpg",
           "/images/projects/project-three/gallery-3.jpg",
-          "/images/projects/project-three/gallery-4.jpg",
         ],
       },
 
@@ -352,8 +349,8 @@ const en = {
         title: "Project Four",
         description: "A brief description of the fourth project.",
         image: "/images/projects/06.jpg",
-        location: "",
-        year: "",
+        location: "Project Four",
+        year: "1399",
 
         detail: {
           introduction:
@@ -385,7 +382,6 @@ const en = {
           "/images/projects/project-four/gallery-1.jpg",
           "/images/projects/project-four/gallery-2.jpg",
           "/images/projects/project-four/gallery-3.jpg",
-          "/images/projects/project-four/gallery-4.jpg",
         ],
       },
     ],

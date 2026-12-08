@@ -64,13 +64,34 @@ export default function ExecutionStepsList({
               }
             `}
           >
+            {/* Decorative Number */}
+            <span
+              dir="ltr"
+              aria-hidden="true"
+              className={`
+                pointer-events-none absolute
+                bottom-0 left-0
+                z-0
+                text-5xl font-black leading-none
+                tracking-tighter opacity-[0.07]
+                sm:text-5xl
+                md:text-7xl
+                lg:left-2 lg:text-[50px]
+                ${isLast ? "text-[#111c20]" : "text-white"}
+              `}
+            >
+              {stepNumber}
+            </span>
+
+            {/* Card Content */}
             <button
               type="button"
               onClick={() => onStepClick?.(step.id)}
               aria-expanded={isActive}
               aria-controls="execution-step-description"
               className={`
-                relative flex h-full min-h-inherit w-full min-w-0
+                relative z-10
+                flex h-full min-h-inherit w-full min-w-0
                 flex-col
                 items-center justify-center
                 gap-3 p-2 text-center
@@ -132,24 +153,6 @@ export default function ExecutionStepsList({
                   {step.description}
                 </p>
               </div>
-
-              {/* Decorative Number */}
-              <span
-                dir="ltr"
-                aria-hidden="true"
-                className={`
-                  pointer-events-none absolute
-                  -bottom-1 -left-1
-                  text-5xl font-black leading-none
-                  tracking-tighter opacity-[0.07]
-                  sm:-bottom-2 sm:text-5xl
-                  md:text-7xl
-                  lg:-bottom-1 lg:left-2 lg:text-[50px]
-                  ${isLast ? "text-[#111c20]" : "text-white"}
-                `}
-              >
-                {stepNumber}
-              </span>
 
               {/* Active Indicator */}
               {isActive && (

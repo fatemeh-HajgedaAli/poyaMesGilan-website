@@ -249,7 +249,6 @@ const fa = {
           "/images/projects/sarcheshmeh/gallery-1.jpg",
           "/images/projects/sarcheshmeh/gallery-2.jpg",
           "/images/projects/sarcheshmeh/gallery-3.jpg",
-          "/images/projects/sarcheshmeh/gallery-4.jpg",
         ],
       },
 
@@ -293,7 +292,6 @@ const fa = {
           "/images/projects/project-two/gallery-1.jpg",
           "/images/projects/project-two/gallery-2.jpg",
           "/images/projects/project-two/gallery-3.jpg",
-          "/images/projects/project-two/gallery-4.jpg",
         
         ],
       },
@@ -338,7 +336,6 @@ const fa = {
           "/images/projects/project-three/gallery-1.jpg",
           "/images/projects/project-three/gallery-2.jpg",
           "/images/projects/project-three/gallery-3.jpg",
-          "/images/projects/project-three/gallery-4.jpg",
       
         ],
       },
@@ -383,7 +380,6 @@ const fa = {
           "/images/projects/project-four/gallery-1.jpg",
           "/images/projects/project-four/gallery-2.jpg",
           "/images/projects/project-four/gallery-3.jpg",
-          "/images/projects/project-four/gallery-4.jpg",
         ],
       },
     ],
