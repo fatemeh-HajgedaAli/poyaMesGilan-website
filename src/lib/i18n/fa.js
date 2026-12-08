@@ -258,7 +258,7 @@ const fa = {
         category: "other",
         title: "پروژه دوم",
         description: "شرح مختصری از پروژه دوم.",
-        image: "/images/projects/02.jpg",
+        image: "/images/projects/project-two/gallery-3.jpg",
         location: "پروژه دوم",
         year: "1404",
 
@@ -292,7 +292,6 @@ const fa = {
           "/images/projects/project-two/gallery-1.jpg",
           "/images/projects/project-two/gallery-2.jpg",
           "/images/projects/project-two/gallery-3.jpg",
-        
         ],
       },
 
@@ -302,7 +301,7 @@ const fa = {
         category: "other",
         title: "پروژه سوم",
         description: "شرح مختصری از پروژه سوم.",
-        image: "/images/projects/03.jpg",
+        image: "/images/projects/project-three/gallery-3.jpg",
         location: "پروژه سوم",
         year: "1402",
 
@@ -336,7 +335,6 @@ const fa = {
           "/images/projects/project-three/gallery-1.jpg",
           "/images/projects/project-three/gallery-2.jpg",
           "/images/projects/project-three/gallery-3.jpg",
-      
         ],
       },
 
@@ -346,7 +344,7 @@ const fa = {
         category: "other",
         title: "پروژه چهارم",
         description: "شرح مختصری از پروژه چهارم.",
-        image: "/images/projects/06.jpg",
+        image: "/images/projects/project-three/gallery-2.jpg",
         location: "پروژه چهارم",
         year: "1399",
 

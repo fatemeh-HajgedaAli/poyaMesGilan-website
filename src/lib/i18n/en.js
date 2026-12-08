@@ -262,7 +262,7 @@ const en = {
         category: "other",
         title: "Project Two",
         description: "A brief description of the second project.",
-        image: "/images/projects/02.jpg",
+        image: "/images/projects/project-two/gallery-3.jpg",
         location: "Project Two",
         year: "1404",
 
@@ -305,7 +305,7 @@ const en = {
         category: "other",
         title: "Project Three",
         description: "A brief description of the third project.",
-        image: "/images/projects/03.jpg",
+        image: "/images/projects/project-three/gallery-3.jpg",
         location: "Project Three",
         year: "1402",
 
@@ -348,7 +348,7 @@ const en = {
         category: "other",
         title: "Project Four",
         description: "A brief description of the fourth project.",
-        image: "/images/projects/06.jpg",
+        image: "/images/projects/project-three/gallery-2.jpg",
         location: "Project Four",
         year: "1399",
 
@@ -451,7 +451,7 @@ const en = {
 
         date: "July 23, 2026",
         dateTime: "2026-07-23",
-        image: "/images/news/news01.jpg",
+        image: "/images/projects/project-four/gallery-1.jpg",
 
         href: "news/tehran-copper-metals-exhibition",
 
