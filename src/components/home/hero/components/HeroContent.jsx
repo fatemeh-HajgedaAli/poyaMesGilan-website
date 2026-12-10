@@ -80,7 +80,7 @@ export default function HeroContent({
       isFa
         ? `
           max-w-[90%] text-[13px]
-          mt-8
+          mt-12
           sm:max-w-[80%] sm:text-sm sm:mt-8
           md:max-w-[680px] md:text-base md:mt-8
           lg:max-w-[800px] lg:text-lg lg:mt-10
@@ -88,8 +88,7 @@ export default function HeroContent({
         `
         : `
           max-w-[90%] text-xs
-          mt-2
-          sm:max-w-[85%] sm:text-sm sm:mt-2
+          sm:max-w-[85%] sm:text-sm sm:mt-4
           md:max-w-[700px] md:text-base md:mt-6
           lg:max-w-[850px] lg:text-xl lg:mt-8
           xl:text-xl xl:mt-10
