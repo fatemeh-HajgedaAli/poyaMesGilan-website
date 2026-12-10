@@ -65,50 +65,40 @@ export default function HeroContent({
                   sm:w-[min(85vw,460px)]
                   md:w-[min(80vw,540px)]
                   lg:w-[min(75vw,600px)]
-                  xl:w-[640px]
-lg:mt-12
-                  scale-y-[2.194]
-                  sm:scale-y-[1.908]
-                  md:scale-y-[1.544]
-                  lg:scale-y-[1.974]
-                  xl:scale-y-[1.988]
+                  xl:w-[640px] lg:mt-12  
                 `
             }
           `}
         />
       </h1>
-
       {/* Hero Description */}
       <p
         className={`
-          mx-auto mt-12 w-full
-          text-center text-white leading-relaxed
-          sm:mt-12
-          md:mt-10
-          lg:mt-12
-
-          ${
-            isFa
-              ? `
-                max-w-[90%] text-[13px]
-                sm:max-w-[80%] sm:text-sm
-                md:max-w-[680px] md:text-base
-                lg:max-w-[800px] lg:text-lg
-                xl:text-xl
-              `
-              : `
-                max-w-[90%] text-xs
-                sm:max-w-[85%] sm:text-sm
-                md:max-w-[700px] md:text-base
-                lg:max-w-[850px] lg:text-xl
-                xl:text-xl
-              `
-          }
-        `}
+    mx-auto w-full
+    text-center text-white leading-relaxed
+    ${
+      isFa
+        ? `
+          max-w-[90%] text-[13px]
+          mt-8
+          sm:max-w-[80%] sm:text-sm sm:mt-8
+          md:max-w-[680px] md:text-base md:mt-8
+          lg:max-w-[800px] lg:text-lg lg:mt-10
+          xl:text-xl xl:mt-12
+        `
+        : `
+          max-w-[90%] text-xs
+          mt-2
+          sm:max-w-[85%] sm:text-sm sm:mt-2
+          md:max-w-[700px] md:text-base md:mt-6
+          lg:max-w-[850px] lg:text-xl lg:mt-8
+          xl:text-xl xl:mt-10
+        `
+    }
+  `}
       >
         {subtitle}
       </p>
-
       {/* Hero Actions */}
       <div
         className="
@@ -116,7 +106,6 @@ lg:mt-12
           flex w-full flex-col
           items-center justify-center
           gap-3
-
           sm:mt-8 sm:w-auto sm:flex-row sm:gap-4
           md:mt-9
           lg:mt-10
@@ -133,7 +122,6 @@ lg:mt-12
             !text-white
             transition-all duration-300
             hover:bg-white hover:!text-dark
-
             sm:w-[190px]
             md:h-[50px] md:w-[210px]
             lg:w-[225px]
@@ -154,7 +142,6 @@ lg:mt-12
             !text-dark
             transition-all duration-300
             hover:bg-sand-light
-
             sm:w-[190px]
             md:h-[50px] md:w-[210px]
             lg:w-[225px]

@@ -33,9 +33,9 @@ export default function Footer({ contactData }) {
 
   const navigationLinks = [
     { key: "home", href: "#home", label: common.home },
-    { key: "about", href: "#about", label: common.about },
+    { key: "about", href: "/about", label: common.about },
     { key: "services", href: "#services", label: common.services },
-    { key: "contact", href: "#contact", label: common.contact },
+    { key: "contact", href: "/contact", label: common.contact },
     { key: "projects", href: "#projects", label: common.projects },
     { key: "news", href: "#news", label: common.news },
   ];

@@ -49,6 +49,7 @@ function getSocialConfig(value, index) {
     sortOrder: value?.sortOrder ?? index + 1,
   };
 }
+
 /* =====================================================
    BREADCRUMB
 ===================================================== */
@@ -71,6 +72,7 @@ function ContactBreadcrumb({ locale, content }) {
     </nav>
   );
 }
+
 /* =====================================================
    CONTACT ITEM
 ===================================================== */
@@ -192,8 +194,8 @@ function ContactInformationCard({
         {/* Contact details */}
 
         <div className="grid gap-4">
-          {contactItems.map((item) => (
-            <ContactItem key={item.key} {...item} empty={content.empty} />
+          {contactItems.map(({ key, ...item }) => (
+            <ContactItem key={key} {...item} empty={content.empty} />
           ))}
         </div>
 
@@ -352,7 +354,7 @@ export default async function ContactPage({ params }) {
 
   /* Contact information */
 
-  const contact = getContactPage();
+  const contact = await getContactPage();
 
   const phone = contact?.phone?.trim() || "";
   const email = contact?.email?.trim() || "";
@@ -388,10 +390,7 @@ export default async function ContactPage({ params }) {
           HERO
       ================================================= */}
 
-      <section
-        className="relative isolate overflow-hidden bg-[#17221f] px-5
-       pb-18 pt-24 text-white sm:px-8 sm:pb-36 sm:pt-32 lg:px-12"
-      >
+      <section className="relative isolate overflow-hidden bg-[#17221f] px-5 pb-18 pt-24 text-white sm:px-8 sm:pb-36 sm:pt-32 lg:px-12">
         {/* Decorative background */}
 
         <div className="pointer-events-none absolute -end-40 -top-40 h-[500px] w-[500px] rounded-full border border-[#d9c9a6]/10" />
@@ -402,6 +401,7 @@ export default async function ContactPage({ params }) {
 
         <div className="relative mx-auto max-w-6xl">
           <ContactBreadcrumb locale={locale} content={content} />
+
           <div className="mb-8 flex items-center gap-4">
             <span className="h-px w-10 bg-[#c49a6c]" />
 
@@ -450,11 +450,9 @@ export default async function ContactPage({ params }) {
           CONTACT INFORMATION + MAP
       ================================================= */}
 
-      <section className="relative z-10 px-5 pb-24 sm:px-8 lg:px-12 lg:pb-32">
+      <section className="relative z-10 px-5 pb-24 pt-10 sm:px-8 lg:px-12 lg:pb-32 lg:pt-12">
         <div className="mx-auto max-w-6xl">
-          {/* Cards */}
-
-          <div className="grid items-stretch gap-6 lg:grid-cols-2 mt-10">
+          <div className="mt-0 grid items-stretch gap-6 lg:grid-cols-2">
             <ContactInformationCard
               content={content}
               phone={phone}
@@ -487,7 +485,8 @@ export default async function ContactPage({ params }) {
       {/* =================================================
           BOTTOM CTA
       ================================================= */}
-      <section className="px-5 pb-16 sm:px-8 lg:px-12 lg:pb-12 -mt-12">
+
+      <section className="relative -mt-12 px-5 pb-16 sm:px-8 lg:px-12 lg:pb-12">
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#17221f] px-6 py-14 text-center sm:px-12 sm:py-20">
           {/* Decorative elements */}
 
