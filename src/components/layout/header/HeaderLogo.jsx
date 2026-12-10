@@ -10,7 +10,7 @@ export default function HeaderLogo({ locale, companyName, onClick }) {
       className="flex shrink-0 items-center"
     >
       <Image
-        src="/images/logo/icon.png"
+        src="/images/logo/logo.webp"
         alt={companyName}
         width={180}
         height={60}
