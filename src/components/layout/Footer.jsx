@@ -9,7 +9,7 @@ import { getDictionary } from "@/lib/i18n/index";
 import FooterNavigation from "./footer/FooterNavigation";
 import FooterSocials from "./footer/FooterSocials";
 
-const LOGO = "/images/logo/logo.webp";
+const LOGO = "/images/logo/icon.png";
 
 // Developer Website
 const DEVELOPER_WEBSITE = "https://hooman1.ir";

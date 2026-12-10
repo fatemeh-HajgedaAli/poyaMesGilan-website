@@ -22,7 +22,7 @@ export default function CompanyCard({ companyName, description, stats }) {
         "
       >
         <Image
-          src="/images/logo/logo.webp"
+          src="/images/logo/icon.png"
           alt={companyName}
           width={360}
           height={200}
