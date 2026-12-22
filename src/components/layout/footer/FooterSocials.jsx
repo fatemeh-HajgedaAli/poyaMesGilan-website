@@ -71,9 +71,7 @@ function InstagramIcon() {
   );
 }
 
-/* =====================================================
-   TELEGRAM ICON
-===================================================== */
+  //  TELEGRAM ICON
 
 function TelegramIcon() {
   return (
