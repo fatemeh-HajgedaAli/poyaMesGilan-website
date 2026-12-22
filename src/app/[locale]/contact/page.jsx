@@ -16,26 +16,173 @@ import {
   Navigation,
 } from "lucide-react";
 
-import { getContactPage } from "@/features/contact-page/contact-page.service.js";
 import { getDictionary } from "@/lib/i18n/index";
+
+import { getContactPage } from "@/features/contact-page/contact-page.service.js";
+
+/* =====================================================
+   SUPPORTED LANGUAGES
+===================================================== */
 
 const SUPPORTED_LOCALES = ["fa", "en"];
 
 /* =====================================================
-   SOCIAL CONFIGURATION
+   COMPANY CONTACT CONFIGURATION
 ===================================================== */
 
-const SOCIALS = [
-  { key: "instagram", label: "Instagram", Icon: Globe2 },
-  { key: "telegram", label: "Telegram", Icon: Send },
-  { key: "whatsapp", label: "WhatsApp", Icon: MessageCircle },
-  { key: "bale", label: "Bale", Icon: Globe2 },
-];
+const CONTACT_CONFIG = {
+  phone: "01332589460",
+
+  phoneHref: "+981332589460",
+
+  email: "Pouyamesgilan@gmail.com",
+
+  address: {
+    fa: "استان گیلان، رشت، خیابان رودباری، کوچه کاج، ساختمان رامبد، طبقه اول",
+
+    en: "1st Floor, Rambod Building, Kaj Alley, Roudbari Street, Rasht, Gilan, Iran",
+  },
+
+  workingHours: {
+    fa: "",
+    en: "",
+  },
+
+  map: {
+    latitude: 37.26855289180384,
+    longitude: 49.57815393805504,
+    zoom: 17,
+  },
+
+  socials: {
+    instagram: {
+      url: "https://www.instagram.com/Pouyamesgilan/",
+      username: "Pouyamesgilan",
+      icon: "",
+      isActive: true,
+      sortOrder: 1,
+    },
+
+    telegram: {
+      url: "",
+      username: "",
+      icon: "",
+      isActive: false,
+      sortOrder: 2,
+    },
+
+    whatsapp: {
+      url: "",
+      username: "",
+      icon: "",
+      isActive: false,
+      sortOrder: 3,
+    },
+
+    bale: {
+      url: "",
+      username: "",
+      icon: "",
+      isActive: false,
+      sortOrder: 4,
+    },
+  },
+};
+
+/* =====================================================
+   ADDITIONAL TRANSLATIONS
+===================================================== */
+
+const CONTACT_TRANSLATIONS = {
+  fa: {
+    home: "صفحه اصلی",
+
+    contact: "تماس با ما",
+
+    city: "رشت، گیلان",
+
+    mapAction: "مشاهده محدوده در گوگل مپ",
+
+    mapDescription:
+      "نقشه زیر محدوده خیابان رودباری را نمایش می‌دهد. برای دریافت راهنمایی دقیق‌تر با دفتر تماس بگیرید.",
+
+    socialLabels: {
+      instagram: "اینستاگرام",
+      telegram: "تلگرام",
+      whatsapp: "واتساپ",
+      bale: "بله",
+    },
+  },
+
+  en: {
+    home: "Home",
+
+    contact: "Contact Us",
+
+    city: "Rasht, Gilan",
+
+    mapAction: "View Area on Google Maps",
+
+    mapDescription:
+      "The map shows the area around Roudbari Street. Please contact our office for precise directions.",
+
+    socialLabels: {
+      instagram: "Instagram",
+      telegram: "Telegram",
+      whatsapp: "WhatsApp",
+      bale: "Bale",
+    },
+  },
+};
+
+/* =====================================================
+   INSTAGRAM ICON
+===================================================== */
+
+function InstagramIcon({ size = 22, strokeWidth = 1.8, className = "" }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+
+      <circle cx="12" cy="12" r="4" />
+
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/* =====================================================
+   SOCIAL MEDIA ICONS
+===================================================== */
+
+const SOCIAL_ICONS = {
+  instagram: InstagramIcon,
+  telegram: Send,
+  whatsapp: MessageCircle,
+  bale: Globe2,
+};
+
+/* =====================================================
+   SOCIAL MEDIA HELPERS
+===================================================== */
 
 function getSocialConfig(value, index) {
   if (typeof value === "string") {
     return {
       url: value.trim(),
+      username: "",
       icon: "",
       isActive: true,
       sortOrder: index + 1,
@@ -43,30 +190,80 @@ function getSocialConfig(value, index) {
   }
 
   return {
-    url: value?.url?.trim() || "",
-    icon: value?.icon || "",
+    url: typeof value?.url === "string" ? value.url.trim() : "",
+
+    username: typeof value?.username === "string" ? value.username.trim() : "",
+
+    icon: typeof value?.icon === "string" ? value.icon.trim() : "",
+
     isActive: value?.isActive ?? true,
+
     sortOrder: value?.sortOrder ?? index + 1,
   };
+}
+
+function isValidSocialUrl(url) {
+  if (!url) {
+    return false;
+  }
+
+  try {
+    const parsedUrl = new URL(url);
+
+    return parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+/* =====================================================
+   WORKING HOURS HELPER
+===================================================== */
+
+function getWorkingHours(value, locale) {
+  if (!value) {
+    return "";
+  }
+
+  if (typeof value === "string") {
+    return locale === "fa" ? value.trim() : "";
+  }
+
+  if (typeof value === "object" && typeof value[locale] === "string") {
+    return value[locale].trim();
+  }
+
+  return "";
 }
 
 /* =====================================================
    BREADCRUMB
 ===================================================== */
 
-function ContactBreadcrumb({ locale, content }) {
-  const isRTL = locale === "fa";
+function ContactBreadcrumb({ locale }) {
+  const translations = CONTACT_TRANSLATIONS[locale];
 
   return (
-    <nav aria-label={isRTL ? "مسیر صفحه" : "Breadcrumb"} className="mb-8">
-      <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+    <nav
+      aria-label={locale === "fa" ? "مسیر صفحه" : "Breadcrumb"}
+      className="mb-9"
+    >
+      <ol className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
         <li>
           <Link
             href={`/${locale}`}
-            className="font-medium text-white/50 transition-colors hover:text-[#d9c9a6]"
+            className="font-medium text-white/60 transition-colors duration-300 hover:text-[#d9c9a6]"
           >
-            {content.home}
+            {translations.home}
           </Link>
+        </li>
+
+        <li aria-hidden="true" className="text-white/30">
+          /
+        </li>
+
+        <li aria-current="page" className="font-semibold text-[#d9c9a6]">
+          {translations.contact}
         </li>
       </ol>
     </nav>
@@ -77,46 +274,131 @@ function ContactBreadcrumb({ locale, content }) {
    CONTACT ITEM
 ===================================================== */
 
-function ContactItem({ Icon, label, value, href, action, empty }) {
-  const hasValue = Boolean(value?.trim());
+function ContactItem({ Icon, label, value, href, action, direction = "auto" }) {
+  if (!value?.trim()) {
+    return null;
+  }
 
   return (
-    <div className="group flex items-start gap-4 rounded-2xl border border-[#17221f]/[0.07] bg-[#f8f6f1] p-4 transition-all duration-300 hover:border-[#c49a6c]/40 hover:bg-white sm:p-5">
+    <div className="group flex items-start gap-4 rounded-2xl border border-[#17221f]/[0.07] bg-[#f8f6f1] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a6c]/40 hover:bg-white hover:shadow-md sm:p-5">
+      {/* Icon */}
+
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#17221f] text-[#d9c9a6] transition-all duration-300 group-hover:bg-[#c49a6c] group-hover:text-[#17221f]">
         <Icon size={21} strokeWidth={1.7} />
       </div>
 
+      {/* Contact details */}
+
       <div className="min-w-0 flex-1">
-        <h3 className="text-xs font-semibold text-[#a88a5e]">{label}</h3>
+        <h3 className="text-xs font-bold text-[#87683e]">{label}</h3>
 
-        {hasValue ? (
-          <>
-            {href ? (
-              <a
-                href={href}
-                className="mt-2 block break-words text-sm font-bold leading-7 text-[#17221f] transition-colors hover:text-[#a88a5e] sm:text-base"
-              >
-                {value}
-              </a>
-            ) : (
-              <p className="mt-2 break-words text-sm font-bold leading-7 text-[#17221f] sm:text-base">
-                {value}
-              </p>
-            )}
-
-            {action && href && (
-              <a
-                href={href}
-                className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-[#a88a5e] transition-all hover:gap-3"
-              >
-                {action}
-                <ExternalLink size={13} />
-              </a>
-            )}
-          </>
+        {href ? (
+          <a
+            href={href}
+            className="mt-2 block text-sm font-bold leading-7 text-[#17221f] transition-colors hover:text-[#a88a5e] sm:text-base"
+          >
+            <bdi dir={direction} className="[overflow-wrap:anywhere]">
+              {value}
+            </bdi>
+          </a>
         ) : (
-          <p className="mt-2 text-sm leading-7 text-slate-400">{empty}</p>
+          <p className="mt-2 break-words text-sm font-bold leading-7 text-[#17221f] sm:text-base">
+            <bdi dir={direction}>{value}</bdi>
+          </p>
         )}
+
+        {action && href && (
+          <a
+            href={href}
+            className="mt-2 inline-flex items-center gap-2 text-xs font-semibold text-[#87683e] transition-all duration-300 hover:gap-3"
+          >
+            {action}
+
+            <ExternalLink size={13} />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* =====================================================
+   SOCIAL MEDIA SECTION
+===================================================== */
+
+function ContactSocials({ content, socials }) {
+  if (!socials?.length) {
+    return null;
+  }
+
+  return (
+    <div className="mt-8 border-t border-[#17221f]/10 pt-7">
+      {/* Heading */}
+
+      <div className="flex items-center gap-3">
+        <Globe2 size={19} className="text-[#a88a5e]" />
+
+        <h3 className="text-sm font-bold text-[#17221f]">{content.socials}</h3>
+      </div>
+
+      <p className="mt-2 text-xs leading-7 text-[#17221f]/65">
+        {content.socialsDescription}
+      </p>
+
+      {/* Social links */}
+
+      <div className="mt-5 grid gap-3">
+        {socials.map(({ key, label, url, username, icon, Icon }) => (
+          <a
+            key={key}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={username ? `${label} @${username}` : label}
+            className="group flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-[#17221f]/10 bg-[#f8f6f1] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a6c] hover:bg-[#17221f] hover:shadow-lg"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              {/* Social icon */}
+
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#87683e] shadow-sm transition-all duration-300 group-hover:bg-[#d9c9a6] group-hover:text-[#17221f]">
+                {icon ? (
+                  <Image
+                    src={icon}
+                    alt=""
+                    width={25}
+                    height={25}
+                    unoptimized
+                    className="h-[25px] w-[25px] object-contain"
+                  />
+                ) : (
+                  <Icon size={24} strokeWidth={1.7} />
+                )}
+              </div>
+
+              {/* Social details */}
+
+              <div className="min-w-0">
+                <span className="block text-sm font-bold text-[#17221f] transition-colors group-hover:text-white">
+                  {label}
+                </span>
+
+                {username && (
+                  <span
+                    dir="ltr"
+                    className="mt-1 block text-xs font-semibold text-[#87683e] transition-colors [overflow-wrap:anywhere] group-hover:text-[#d9c9a6]"
+                  >
+                    @{username}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <ExternalLink
+              size={18}
+              className="shrink-0 text-[#a88a5e] transition-all duration-300 group-hover:scale-110 group-hover:text-[#d9c9a6]"
+            />
+          </a>
+        ))}
       </div>
     </div>
   );
@@ -138,30 +420,35 @@ function ContactInformationCard({
       key: "phone",
       label: content.phone,
       value: phone,
-      href: phone ? `tel:${phone}` : null,
+      href: `tel:${CONTACT_CONFIG.phoneHref}`,
       action: content.callAction,
+      direction: "ltr",
       Icon: Phone,
     },
+
     {
       key: "email",
       label: content.email,
       value: email,
-      href: email ? `mailto:${email}` : null,
+      href: `mailto:${email}`,
       action: content.emailAction,
+      direction: "ltr",
       Icon: Mail,
     },
+
     {
       key: "workingHours",
       label: content.workingHours,
       value: workingHours,
       href: null,
       action: null,
+      direction: "auto",
       Icon: Clock3,
     },
   ];
 
   return (
-    <div className="relative h-full overflow-hidden rounded-3xl border border-[#17221f]/10 bg-white p-6 shadow-[0_20px_60px_rgba(23,34,31,0.06)] sm:p-8 lg:p-9">
+    <div className="relative h-full min-w-0 overflow-hidden rounded-3xl border border-[#17221f]/10 bg-white p-5 shadow-[0_20px_60px_rgba(23,34,31,0.06)] sm:p-8 lg:p-9">
       {/* Decorative elements */}
 
       <div className="pointer-events-none absolute -end-24 -top-24 h-64 w-64 rounded-full border border-[#c49a6c]/10" />
@@ -172,12 +459,12 @@ function ContactInformationCard({
         {/* Heading */}
 
         <div className="mb-7 flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#17221f] text-[#d9c9a6]">
-            <MessageCircle size={22} />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#17221f] text-[#d9c9a6]">
+            <MessageCircle size={23} />
           </div>
 
           <div>
-            <span className="text-xs font-semibold text-[#a88a5e]">
+            <span className="text-xs font-semibold text-[#87683e]">
               {content.eyebrow}
             </span>
 
@@ -187,90 +474,72 @@ function ContactInformationCard({
           </div>
         </div>
 
-        <p className="mb-7 text-sm leading-8 text-[#17221f]/55">
+        {/* Description */}
+
+        <p className="mb-7 text-sm leading-8 text-[#17221f]/65">
           {content.informationDescription}
         </p>
 
-        {/* Contact details */}
+        {/* Contact items */}
 
         <div className="grid gap-4">
-          {contactItems.map(({ key, ...item }) => (
-            <ContactItem key={key} {...item} empty={content.empty} />
-          ))}
+          {contactItems
+            .filter((item) => item.value?.trim())
+            .map(({ key, ...item }) => (
+              <ContactItem key={key} {...item} />
+            ))}
         </div>
 
-        {/* Social media */}
+        {/* Social networks */}
 
-        {socials.length > 0 && (
-          <div className="mt-8 border-t border-[#17221f]/10 pt-7">
-            <div className="flex items-center gap-3">
-              <Globe2 size={18} className="text-[#a88a5e]" />
-
-              <h3 className="text-sm font-bold text-[#17221f]">
-                {content.socials}
-              </h3>
-            </div>
-
-            <p className="mt-2 text-xs leading-7 text-[#17221f]/50">
-              {content.socialsDescription}
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-3">
-              {socials.map(({ key, label, url, icon, Icon }) => (
-                <a
-                  key={key}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  title={label}
-                  className="group flex h-12 w-12 items-center justify-center rounded-xl border border-[#17221f]/10 bg-[#f8f6f1] transition-all duration-300 hover:-translate-y-1 hover:border-[#c49a6c] hover:bg-[#17221f]"
-                >
-                  {icon ? (
-                    <Image
-                      src={icon}
-                      alt={label}
-                      width={22}
-                      height={22}
-                      unoptimized
-                      className="h-[22px] w-[22px] object-contain"
-                    />
-                  ) : (
-                    <Icon
-                      size={20}
-                      className="text-[#a88a5e] transition-colors group-hover:text-[#d9c9a6]"
-                    />
-                  )}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
+        <ContactSocials content={content} socials={socials} />
       </div>
     </div>
   );
 }
 
 /* =====================================================
-   CONTACT MAP CARD
+   GOOGLE MAP CARD
 ===================================================== */
 
-function ContactMapCard({ content, address, mapUrl }) {
-  const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(
-    address,
-  )}&output=embed`;
+function ContactMapCard({ content, locale, address }) {
+  const translations = CONTACT_TRANSLATIONS[locale];
+
+  const { latitude, longitude, zoom } = CONTACT_CONFIG.map;
+
+  const coordinates = `${latitude},${longitude}`;
+
+  const embedUrl =
+    `https://maps.google.com/maps` +
+    `?ll=${coordinates}` +
+    `&z=${zoom}` +
+    `&hl=${locale}` +
+    `&output=embed`;
+
+  const mapUrl =
+    `https://www.google.com/maps/@?api=1` +
+    `&map_action=map` +
+    `&center=${coordinates}` +
+    `&zoom=${zoom}` +
+    `&hl=${locale}`;
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-[#17221f] shadow-[0_20px_60px_rgba(23,34,31,0.15)]">
-      {/* Map heading */}
+    <div className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl bg-[#17221f] shadow-[0_20px_60px_rgba(23,34,31,0.15)]">
+      {/* Map header */}
 
       <div className="relative overflow-hidden px-6 pb-7 pt-8 text-white sm:px-8 sm:pt-9">
+        {/* Decorative circles */}
+
         <div className="pointer-events-none absolute -end-16 -top-24 h-64 w-64 rounded-full border border-[#d9c9a6]/10" />
 
+        <div className="pointer-events-none absolute -end-8 -top-12 h-40 w-40 rounded-full border border-[#d9c9a6]/10" />
+
         <div className="relative">
+          {/* Heading */}
+
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#d9c9a6]/10 text-[#d9c9a6]">
-              <MapPin size={21} />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#d9c9a6]/10 text-[#d9c9a6]">
+              <MapPin size={22} />
             </div>
 
             <div>
@@ -284,49 +553,63 @@ function ContactMapCard({ content, address, mapUrl }) {
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-8 text-white/55">
-            {content.locationDescription}
-          </p>
+          {/* Office address */}
 
-          <div className="mt-5 flex items-start gap-3">
-            <MapPin size={18} className="mt-1 shrink-0 text-[#d9c9a6]" />
+          <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.05] p-4 sm:p-5">
+            <div className="flex items-center gap-2">
+              <MapPin size={17} className="shrink-0 text-[#d9c9a6]" />
 
-            <p className="text-sm leading-8 text-white/85">{address}</p>
+              <h3 className="text-xs font-bold text-[#d9c9a6]">
+                {content.address}
+              </h3>
+            </div>
+
+            <address className="mt-3 text-sm font-semibold not-italic leading-8 text-white/90 sm:text-base">
+              {address}
+            </address>
           </div>
+
+          {/* Map description */}
+
+          <p className="mt-5 text-xs leading-7 text-white/65 sm:text-sm">
+            {translations.mapDescription}
+          </p>
         </div>
       </div>
 
-      {/* Google Maps */}
+      {/* Google map */}
 
       <div className="relative min-h-[300px] flex-1 overflow-hidden bg-[#e9e5dc] sm:min-h-[380px]">
         <iframe
+          key={locale}
           title={content.location}
           src={embedUrl}
           width="100%"
           height="100%"
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
           className="absolute inset-0 h-full w-full border-0"
         />
       </div>
 
-      {/* Map action */}
+      {/* Map footer */}
 
       <div className="relative flex flex-wrap items-center justify-between gap-4 px-6 py-6 sm:px-8">
-        <div className="flex items-center gap-2 text-xs font-medium text-white/55">
-          <Navigation size={15} className="text-[#d9c9a6]" />
+        <div className="flex items-center gap-2 text-xs font-medium text-white/65">
+          <Navigation size={16} className="text-[#d9c9a6]" />
 
-          {content.address}
+          {translations.city}
         </div>
 
         <a
           href={mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-[#d9c9a6] px-5 py-3 text-xs font-bold text-[#17221f] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d9c9a6] px-5 py-3 text-xs font-bold text-[#17221f] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
         >
-          {content.showOnMap}
+          {translations.mapAction}
+
           <ExternalLink size={14} />
         </a>
       </div>
@@ -335,10 +618,12 @@ function ContactMapCard({ content, address, mapUrl }) {
 }
 
 /* =====================================================
-   CONTACT PAGE
+   MAIN CONTACT PAGE
 ===================================================== */
 
 export default async function ContactPage({ params }) {
+  /* Language */
+
   const { locale } = await params;
 
   if (!SUPPORTED_LOCALES.includes(locale)) {
@@ -347,36 +632,59 @@ export default async function ContactPage({ params }) {
 
   const isRTL = locale === "fa";
 
-  /* Translations */
+  /* Dictionary */
 
   const dict = getDictionary(locale);
+
   const content = dict.contactPage;
 
-  /* Contact information */
+  const translations = CONTACT_TRANSLATIONS[locale];
 
-  const contact = await getContactPage();
+  /* Optional database information */
 
-  const phone = contact?.phone?.trim() || "";
-  const email = contact?.email?.trim() || "";
-  const address = contact?.address?.trim() || "";
-  const workingHours = contact?.workingHours?.trim() || "";
+  let contact = null;
 
-  /* Google Maps URL */
+  try {
+    contact = await getContactPage();
+  } catch (error) {
+    console.error("Could not load contact information:", error);
+  }
 
-  const mapUrl = address
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-        address,
-      )}`
-    : "";
+  /* Company information */
 
-  /* Active social links */
+  const phone = isRTL ? CONTACT_CONFIG.phone : CONTACT_CONFIG.phoneHref;
 
-  const activeSocials = SOCIALS.map((item, index) => ({
-    ...item,
-    ...getSocialConfig(contact?.socials?.[item.key], index),
-  }))
-    .filter((item) => item.isActive && item.url)
+  const email = CONTACT_CONFIG.email;
+
+  const address = CONTACT_CONFIG.address[locale];
+
+  const workingHours =
+    CONTACT_CONFIG.workingHours[locale] ||
+    getWorkingHours(contact?.workingHours, locale);
+
+  /* Active social networks */
+
+  const activeSocials = Object.entries(CONTACT_CONFIG.socials)
+    .map(([key, config], index) => {
+      const socialData =
+        key === "instagram" ? config : (contact?.socials?.[key] ?? config);
+
+      const socialConfig = getSocialConfig(socialData, index);
+
+      return {
+        key,
+
+        ...socialConfig,
+
+        label: translations.socialLabels[key],
+
+        Icon: SOCIAL_ICONS[key] || Globe2,
+      };
+    })
+    .filter((item) => item.isActive && isValidSocialUrl(item.url))
     .sort((a, b) => a.sortOrder - b.sortOrder);
+
+  /* Direction icon */
 
   const BackIcon = isRTL ? ArrowRight : ArrowLeft;
 
@@ -387,11 +695,11 @@ export default async function ContactPage({ params }) {
       className="min-h-screen overflow-hidden bg-[#f3eee4] text-[#17221f]"
     >
       {/* =================================================
-          HERO
+          HERO SECTION
       ================================================= */}
 
-      <section className="relative isolate overflow-hidden bg-[#17221f] px-5 pb-18 pt-24 text-white sm:px-8 sm:pb-36 sm:pt-32 lg:px-12">
-        {/* Decorative background */}
+      <section className="relative isolate overflow-hidden bg-[#17221f] px-5 pb-20 pt-24 text-white sm:px-8 sm:pb-36 sm:pt-32 lg:px-12">
+        {/* Background decorations */}
 
         <div className="pointer-events-none absolute -end-40 -top-40 h-[500px] w-[500px] rounded-full border border-[#d9c9a6]/10" />
 
@@ -400,59 +708,51 @@ export default async function ContactPage({ params }) {
         <div className="pointer-events-none absolute -bottom-48 -start-32 h-[420px] w-[420px] rounded-full bg-[#c49a6c]/[0.07] blur-3xl" />
 
         <div className="relative mx-auto max-w-6xl">
-          <ContactBreadcrumb locale={locale} content={content} />
+          {/* Breadcrumb */}
+
+          <ContactBreadcrumb locale={locale} />
+
+          {/* Eyebrow */}
 
           <div className="mb-8 flex items-center gap-4">
             <span className="h-px w-10 bg-[#c49a6c]" />
 
-            <span className="text-xs font-semibold tracking-[0.2em] text-[#d9c9a6]">
+            <span
+              className={`text-xs font-semibold text-[#d9c9a6] ${
+                isRTL ? "" : "tracking-[0.2em]"
+              }`}
+            >
               {content.eyebrow}
             </span>
           </div>
+
+          {/* Hero title */}
 
           <div className="max-w-4xl">
             <h1 className="text-3xl font-black leading-[1.8] text-white sm:text-5xl sm:leading-[1.6] lg:text-6xl">
               {content.title}
             </h1>
 
-            <p className="mt-7 max-w-2xl text-sm leading-9 text-white/60 sm:text-base sm:leading-10">
+            <p className="mt-7 max-w-2xl text-sm leading-9 text-white/70 sm:text-base sm:leading-10">
               {content.description}
             </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              {phone && (
-                <a
-                  href={`tel:${phone}`}
-                  className="inline-flex items-center gap-3 rounded-full bg-[#d9c9a6] px-7 py-4 text-sm font-bold text-[#17221f] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
-                >
-                  <Phone size={17} />
-                  {content.callAction}
-                </a>
-              )}
-
-              {email && (
-                <a
-                  href={`mailto:${email}`}
-                  className="inline-flex items-center gap-3 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#d9c9a6] hover:bg-white/10"
-                >
-                  <Mail size={17} />
-                  {content.emailAction}
-                </a>
-              )}
-            </div>
           </div>
+
+          {/* Decorative line */}
 
           <div className="absolute bottom-[-5rem] start-0 hidden h-px w-full bg-white/10 lg:block" />
         </div>
       </section>
 
       {/* =================================================
-          CONTACT INFORMATION + MAP
+          CONTACT INFORMATION AND MAP
       ================================================= */}
 
       <section className="relative z-10 px-5 pb-24 pt-10 sm:px-8 lg:px-12 lg:pb-32 lg:pt-12">
         <div className="mx-auto max-w-6xl">
-          <div className="mt-0 grid items-stretch gap-6 lg:grid-cols-2">
+          <div className="grid items-stretch gap-6 lg:grid-cols-2">
+            {/* Contact information */}
+
             <ContactInformationCard
               content={content}
               phone={phone}
@@ -461,23 +761,13 @@ export default async function ContactPage({ params }) {
               socials={activeSocials}
             />
 
-            {address ? (
-              <ContactMapCard
-                content={content}
-                address={address}
-                mapUrl={mapUrl}
-              />
-            ) : (
-              <div className="flex min-h-[300px] items-center justify-center rounded-3xl border border-dashed border-[#17221f]/20 bg-white/50 p-8 text-center">
-                <div>
-                  <MapPin size={32} className="mx-auto text-[#a88a5e]" />
+            {/* Map */}
 
-                  <p className="mt-4 text-sm font-semibold text-[#17221f]/60">
-                    {content.empty}
-                  </p>
-                </div>
-              </div>
-            )}
+            <ContactMapCard
+              content={content}
+              locale={locale}
+              address={address}
+            />
           </div>
         </div>
       </section>
@@ -488,14 +778,22 @@ export default async function ContactPage({ params }) {
 
       <section className="relative -mt-12 px-5 pb-16 sm:px-8 lg:px-12 lg:pb-12">
         <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-[#17221f] px-6 py-14 text-center sm:px-12 sm:py-20">
-          {/* Decorative elements */}
+          {/* Decorations */}
 
           <div className="pointer-events-none absolute -end-20 -top-32 h-72 w-72 rounded-full border border-[#d9c9a6]/10" />
 
           <div className="pointer-events-none absolute -start-20 -bottom-32 h-72 w-72 rounded-full border border-[#d9c9a6]/10" />
 
+          <div className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-[#c49a6c]/10 blur-3xl" />
+
+          {/* CTA content */}
+
           <div className="relative">
-            <span className="text-xs font-semibold tracking-[0.2em] text-[#d9c9a6]">
+            <span
+              className={`text-xs font-semibold text-[#d9c9a6] ${
+                isRTL ? "" : "tracking-[0.2em]"
+              }`}
+            >
               {content.eyebrow}
             </span>
 
@@ -503,17 +801,22 @@ export default async function ContactPage({ params }) {
               {content.footerTitle}
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-9 text-white/60 sm:text-base">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-9 text-white/70 sm:text-base">
               {content.footerDescription}
             </p>
 
-            <Link
-              href={`/${locale}#contact`}
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-bold text-[#17221f] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d9c9a6]"
-            >
-              <BackIcon size={17} />
-              {content.home}
-            </Link>
+            {/* CTA buttons */}
+
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                href={`/${locale}#contact`}
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-[#d9c9a6] px-8 py-4 text-sm font-bold text-[#17221f] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+              >
+                <BackIcon size={17} />
+
+                {content.home}
+              </Link>
+            </div>
           </div>
         </div>
       </section>

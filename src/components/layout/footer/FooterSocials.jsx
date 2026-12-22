@@ -1,31 +1,38 @@
 import Image from "next/image";
+
+/* =====================================================
+   SOCIAL MEDIA CONFIGURATION
+===================================================== */
 const SOCIALS = [
   {
     key: "instagram",
-    href: "https://instagram.com/",
+    href: "https://www.instagram.com/Pouyamesgilan/",
     label: "Instagram",
     Icon: InstagramIcon,
   },
   {
     key: "telegram",
-    href: "https://t.me/",
+    href: "https://t.me/+989118200123",
     label: "Telegram",
     Icon: TelegramIcon,
   },
   {
     key: "whatsapp",
-    href: "https://wa.me/",
+    href: "https://wa.me/989118200123",
     label: "WhatsApp",
     Icon: WhatsappIcon,
   },
-
   {
     key: "bale",
-    href: "https://ble.ir/",
+    href: "https://ble.ir/989118200123",
     label: "Bale",
     Icon: BaleIcon,
   },
 ];
+
+/* =====================================================
+   BALE ICON
+===================================================== */
 
 function BaleIcon() {
   return (
@@ -40,9 +47,14 @@ function BaleIcon() {
   );
 }
 
+/* =====================================================
+   INSTAGRAM ICON
+===================================================== */
+
 function InstagramIcon() {
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -51,15 +63,22 @@ function InstagramIcon() {
       aria-hidden="true"
     >
       <rect x="3" y="3" width="18" height="18" rx="5" />
+
       <circle cx="12" cy="12" r="4" />
+
       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }
 
+/* =====================================================
+   TELEGRAM ICON
+===================================================== */
+
 function TelegramIcon() {
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="currentColor"
       className="h-full w-full"
@@ -70,9 +89,14 @@ function TelegramIcon() {
   );
 }
 
+/* =====================================================
+   WHATSAPP ICON
+===================================================== */
+
 function WhatsappIcon() {
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
       fill="currentColor"
       className="h-full w-full"
@@ -82,7 +106,12 @@ function WhatsappIcon() {
     </svg>
   );
 }
-export default function FooterSocials({ labels }) {
+
+/* =====================================================
+   FOOTER SOCIALS
+===================================================== */
+
+export default function FooterSocials({ labels = {} }) {
   return (
     <ul className="flex items-center gap-5 md:gap-6" dir="ltr">
       {SOCIALS.map(({ key, href, label, Icon }) => (
@@ -91,14 +120,15 @@ export default function FooterSocials({ labels }) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={labels[key] || label}
+            aria-label={labels?.[key] || label}
+            title={labels?.[key] || label}
             className="
-  block h-7 w-7
-  text-white/85
-  transition-all duration-300
-  hover:scale-110 hover:text-[#d9cbb0]
-  md:h-8 md:w-8
-"
+              block h-7 w-7
+              text-white/85
+              transition-all duration-300
+              hover:scale-110 hover:text-[#d9cbb0]
+              md:h-8 md:w-8
+            "
           >
             <Icon />
           </a>
