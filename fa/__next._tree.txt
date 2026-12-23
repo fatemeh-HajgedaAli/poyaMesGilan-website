@@ -1,6 +1,6 @@
-:HL["/poyaMesGilan-website/_next/static/chunks/31mw35s9r8uof.css","style"]
+:HL["/poyaMesGilan-website/_next/static/chunks/0g_4idr5lr6li.css","style"]
 :HL["/poyaMesGilan-website/_next/static/media/42b34334b62e1e5a-s.p.3rqg0w444aekk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/poyaMesGilan-website/_next/static/chunks/2llxemebrg5u9.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"fa","s":[]},"h":96,"c":"$Q2"}]]
-0:{"b":"sYIsScVAak0Et4Y4PrlJ3","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"R1vsPsPvTh7hm5B8jwnLQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

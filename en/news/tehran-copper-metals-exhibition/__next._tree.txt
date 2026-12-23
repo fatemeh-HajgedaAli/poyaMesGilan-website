@@ -1,0 +1,6 @@
+:HL["/poyaMesGilan-website/_next/static/chunks/0g_4idr5lr6li.css","style"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"tehran-copper-metals-exhibition","s":[]},"h":65632,"c":"$Q4"}]]
+2:[["children",{"s":"news","h":131168,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":196704,"c":"$Q2"}]]
+0:{"b":"R1vsPsPvTh7hm5B8jwnLQ","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
