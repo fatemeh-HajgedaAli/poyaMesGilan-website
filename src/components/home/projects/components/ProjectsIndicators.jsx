@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { formatNumber } from "@/lib/utils/formatNumber";
 import { ArrowLeft } from "lucide-react";
 

@@ -50,8 +50,8 @@ const en = {
         slug: "installation",
         title: "Copper Wire Production Line Installation",
         desc: "Installation and commissioning of copper wire production lines, including preparation, assembly, testing, and trial production.",
-        icon: "/icons/factory.svg",
-        image: "/images/services/installation.jpg",
+        icon: "/poyaMesGilan-website/icons/factory.svg",
+        image: "/poyaMesGilan-website/images/services/installation.jpg",
         href: "/en/services/installation",
 
         detail: {
@@ -89,8 +89,8 @@ const en = {
         slug: "furnace",
         title: "Furnace and Casting Ladle Manufacturing",
         desc: "Manufacturing of melting furnaces and casting ladles, including molten metal handling equipment and temperature control systems.",
-        icon: "/icons/flame.svg",
-        image: "/images/services/manufacturing.jpg",
+        icon: "/poyaMesGilan-website/icons/flame.svg",
+        image: "/poyaMesGilan-website/images/services/manufacturing.jpg",
         href: "/en/services/furnace",
 
         detail: {
@@ -128,8 +128,8 @@ const en = {
         slug: "engineering",
         title: "Engineering and Consulting Services",
         desc: "Engineering and consulting services include technical design, equipment selection, installation supervision, and production optimization.",
-        icon: "/icons/engineering.svg",
-        image: "/images/services/consultingServices.jpg",
+        icon: "/poyaMesGilan-website/icons/engineering.svg",
+        image: "/poyaMesGilan-website/images/services/consultingServices.jpg",
         href: "/en/services/engineering",
 
         detail: {
@@ -216,7 +216,7 @@ const en = {
         title: "Sarcheshmeh Project",
         description:
           "Successful commissioning of the copper wire rod production line at Sarcheshmeh Copper Complex.",
-        image: "/images/projects/project.webp",
+        image: "/poyaMesGilan-website/images/projects/project.webp",
         location: "Sarcheshmeh, Iran",
         year: "1405",
 
@@ -250,9 +250,9 @@ const en = {
         },
 
         gallery: [
-          "/images/projects/sarcheshmeh/gallery-1.jpg",
-          "/images/projects/sarcheshmeh/gallery-2.jpg",
-          "/images/projects/sarcheshmeh/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/sarcheshmeh/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/sarcheshmeh/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/sarcheshmeh/gallery-3.jpg",
         ],
       },
 
@@ -262,7 +262,7 @@ const en = {
         category: "other",
         title: "Project Two",
         description: "A brief description of the second project.",
-        image: "/images/projects/project-two/gallery-3.jpg",
+        image: "/poyaMesGilan-website/images/projects/project-two/gallery-3.jpg",
         location: "Project Two",
         year: "1404",
 
@@ -293,9 +293,9 @@ const en = {
         },
 
         gallery: [
-          "/images/projects/project-two/gallery-1.jpg",
-          "/images/projects/project-two/gallery-2.jpg",
-          "/images/projects/project-two/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/project-two/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/project-two/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/project-two/gallery-3.jpg",
         ],
       },
 
@@ -305,7 +305,7 @@ const en = {
         category: "other",
         title: "Project Three",
         description: "A brief description of the third project.",
-        image: "/images/projects/project-three/gallery-3.jpg",
+        image: "/poyaMesGilan-website/images/projects/project-three/gallery-3.jpg",
         location: "Project Three",
         year: "1402",
 
@@ -336,9 +336,9 @@ const en = {
         },
 
         gallery: [
-          "/images/projects/project-three/gallery-1.jpg",
-          "/images/projects/project-three/gallery-2.jpg",
-          "/images/projects/project-three/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/project-three/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/project-three/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/project-three/gallery-3.jpg",
         ],
       },
 
@@ -348,7 +348,7 @@ const en = {
         category: "other",
         title: "Project Four",
         description: "A brief description of the fourth project.",
-        image: "/images/projects/project-three/gallery-2.jpg",
+        image: "/poyaMesGilan-website/images/projects/project-three/gallery-2.jpg",
         location: "Project Four",
         year: "1399",
 
@@ -379,9 +379,9 @@ const en = {
         },
 
         gallery: [
-          "/images/projects/project-four/gallery-1.jpg",
-          "/images/projects/project-four/gallery-2.jpg",
-          "/images/projects/project-four/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/project-four/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/project-four/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/project-four/gallery-3.jpg",
         ],
       },
     ],
@@ -451,7 +451,7 @@ const en = {
 
         date: "July 23, 2026",
         dateTime: "2026-07-23",
-        image: "/images/projects/project-four/gallery-1.jpg",
+        image: "/poyaMesGilan-website/images/projects/project-four/gallery-1.jpg",
 
         href: "news/tehran-copper-metals-exhibition",
 
@@ -492,7 +492,7 @@ const en = {
 
         date: "September 3, 2026",
         dateTime: "2026-09-03",
-        image: "/images/news/news02.jpg",
+        image: "/poyaMesGilan-website/images/news/news02.jpg",
 
         href: "news/copper-wire-production-line-gilan",
 

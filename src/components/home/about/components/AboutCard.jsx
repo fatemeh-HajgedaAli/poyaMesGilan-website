@@ -46,7 +46,7 @@ export default function AboutCard({ title, description, imageAlt }) {
       {/* About Image */}
       <div className="mt-3 flex min-h-0 flex-1 items-center justify-center">
         <Image
-          src="/images/about/aboutImage.webp"
+          src="/poyaMesGilan-website/images/about/aboutImage.webp"
           alt={imageAlt}
           width={700}
           height={500}

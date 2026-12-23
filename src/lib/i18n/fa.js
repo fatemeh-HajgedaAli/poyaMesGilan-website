@@ -50,8 +50,8 @@ const fa = {
         slug: "installation",
         title: "نصب و راه‌اندازی خطوط مفتول",
         desc: "نصب و راه‌اندازی خط مفتول مس شامل آماده‌سازی، مونتاژ، تست و تولید آزمایشی است.",
-        icon: "/icons/factory.svg",
-        image: "/images/services/installation.jpg",
+        icon: "/poyaMesGilan-website/icons/factory.svg",
+        image: "/poyaMesGilan-website/images/services/installation.jpg",
         href: "/fa/services/installation",
 
         detail: {
@@ -89,8 +89,8 @@ const fa = {
         slug: "furnace",
         title: "ساخت کوره و پاتیل ریخته‌گری",
         desc: "ساخت کوره و پاتیل ریخته‌گری شامل طراحی و ساخت کوره ذوب، پاتیل حمل مذاب و سیستم کنترل دما است.",
-        icon: "/icons/flame.svg",
-        image: "/images/services/manufacturing.jpg",
+        icon: "/poyaMesGilan-website/icons/flame.svg",
+        image: "/poyaMesGilan-website/images/services/manufacturing.jpg",
         href: "/fa/services/furnace",
 
         detail: {
@@ -126,8 +126,8 @@ const fa = {
         slug: "engineering",
         title: "خدمات مهندسی و مشاوره",
         desc: "خدمات مهندسی و مشاوره شامل طراحی فنی، انتخاب تجهیزات، نظارت بر نصب و بهینه‌سازی تولید است.",
-        icon: "/icons/engineering.svg",
-        image: "/images/services/consultingServices.jpg",
+        icon: "/poyaMesGilan-website/icons/engineering.svg",
+        image: "/poyaMesGilan-website/images/services/consultingServices.jpg",
         href: "/fa/services/engineering",
 
         detail: {
@@ -212,7 +212,7 @@ const fa = {
         category: "industrial",
         title: "پروژه سرچشمه",
         description: "راه‌اندازی موفق خط تولید مفتول مسی در مجتمع مس سرچشمه.",
-        image: "/images/projects/project.webp",
+        image: "/poyaMesGilan-website/images/projects/project.webp",
         location: "سرچشمه، ایران",
         year: "1405",
 
@@ -246,9 +246,9 @@ const fa = {
         },
 
         gallery: [
-          "/images/projects/sarcheshmeh/gallery-1.jpg",
-          "/images/projects/sarcheshmeh/gallery-2.jpg",
-          "/images/projects/sarcheshmeh/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/sarcheshmeh/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/sarcheshmeh/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/sarcheshmeh/gallery-3.jpg",
         ],
       },
 
@@ -258,7 +258,7 @@ const fa = {
         category: "other",
         title: "پروژه دوم",
         description: "شرح مختصری از پروژه دوم.",
-        image: "/images/projects/project-two/gallery-3.jpg",
+        image: "/poyaMesGilan-website/images/projects/project-two/gallery-3.jpg",
         location: "پروژه دوم",
         year: "1404",
 
@@ -289,9 +289,9 @@ const fa = {
         },
 
         gallery: [
-          "/images/projects/project-two/gallery-1.jpg",
-          "/images/projects/project-two/gallery-2.jpg",
-          "/images/projects/project-two/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/project-two/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/project-two/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/project-two/gallery-3.jpg",
         ],
       },
 
@@ -301,7 +301,7 @@ const fa = {
         category: "other",
         title: "پروژه سوم",
         description: "شرح مختصری از پروژه سوم.",
-        image: "/images/projects/project-three/gallery-3.jpg",
+        image: "/poyaMesGilan-website/images/projects/project-three/gallery-3.jpg",
         location: "پروژه سوم",
         year: "1402",
 
@@ -332,9 +332,9 @@ const fa = {
         },
 
         gallery: [
-          "/images/projects/project-three/gallery-1.jpg",
-          "/images/projects/project-three/gallery-2.jpg",
-          "/images/projects/project-three/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/project-three/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/project-three/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/project-three/gallery-3.jpg",
         ],
       },
 
@@ -344,7 +344,7 @@ const fa = {
         category: "other",
         title: "پروژه چهارم",
         description: "شرح مختصری از پروژه چهارم.",
-        image: "/images/projects/project-three/gallery-2.jpg",
+        image: "/poyaMesGilan-website/images/projects/project-three/gallery-2.jpg",
         location: "پروژه چهارم",
         year: "1399",
 
@@ -375,9 +375,9 @@ const fa = {
         },
 
         gallery: [
-          "/images/projects/project-four/gallery-1.jpg",
-          "/images/projects/project-four/gallery-2.jpg",
-          "/images/projects/project-four/gallery-3.jpg",
+          "/poyaMesGilan-website/images/projects/project-four/gallery-1.jpg",
+          "/poyaMesGilan-website/images/projects/project-four/gallery-2.jpg",
+          "/poyaMesGilan-website/images/projects/project-four/gallery-3.jpg",
         ],
       },
     ],
@@ -445,7 +445,7 @@ const fa = {
 
         date: "۱ مرداد ۱۴۰۵",
         dateTime: "2026-07-23",
-        image: "/images/news/news01.jpg",
+        image: "/poyaMesGilan-website/images/news/news01.jpg",
 
         href: "news/tehran-copper-metals-exhibition",
 
@@ -486,7 +486,7 @@ const fa = {
 
         date: "۱۲ شهریور ۱۴۰۵",
         dateTime: "2026-09-03",
-        image: "/images/news/news02.jpg",
+        image: "/poyaMesGilan-website/images/news/news02.jpg",
 
         href: "news/copper-wire-production-line-gilan",
 

@@ -56,7 +56,7 @@ export default async function AboutPage({ params }) {
                 className="relative z-10 mb-12 flex flex-wrap items-center gap-3 text-xs font-medium sm:text-sm"
               >
                 <a
-                  href={`/${currentLocale}#about`}
+                  href={`/poyaMesGilan-website/${currentLocale}/#about`}
                   className="text-[#899496] transition-colors duration-300 hover:text-[#b87333]"
                 >
                   {isFa ? "صفحه اصلی" : "Home"}

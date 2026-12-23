@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { useParams } from "next/navigation";
 
 import {
@@ -605,7 +605,7 @@ export default function ProjectsPage() {
           {/* Back to Home */}
           <div className="mt-12 flex justify-center">
             <Link
-              href={`/${locale}#projects`}
+              href={`/poyaMesGilan-website/${locale}/#projects`}
               className="
                 group inline-flex
                 items-center justify-center gap-3

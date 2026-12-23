@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 
 export default function FooterNavigation({ locale, ariaLabel, links }) {
   const basePath = `/${locale}`;

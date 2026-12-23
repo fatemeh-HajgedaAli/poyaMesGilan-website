@@ -1,7 +1,7 @@
 export const mockProjects = [
   {
     id: "project-001",
-    image: "/images/projects/project.webp",
+    image: "/poyaMesGilan-website/images/projects/project.webp",
     sortOrder: 1,
     isActive: true,
     createdAt: "2026-11-17T10:00:00",

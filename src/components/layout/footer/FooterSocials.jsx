@@ -37,7 +37,7 @@ const SOCIALS = [
 function BaleIcon() {
   return (
     <Image
-      src="/icons/balePng.jpg"
+      src="/poyaMesGilan-website/icons/balePng.jpg"
       alt=""
       width={32}
       height={32}
@@ -71,7 +71,7 @@ function InstagramIcon() {
   );
 }
 
-  //  TELEGRAM ICON
+//  TELEGRAM ICON
 
 function TelegramIcon() {
   return (

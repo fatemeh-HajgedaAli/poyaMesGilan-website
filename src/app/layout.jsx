@@ -1,6 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
+  metadataBase: new URL(
+    "https://fatemeh-hajgedaali.github.io"
+  ),
   title: {
     default: "پویا مس گیلان | Poya Mes Gilan",
     template: "%s | پویا مس گیلان",

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { notFound } from "next/navigation";
 
 import {
@@ -251,7 +251,7 @@ function ContactBreadcrumb({ locale }) {
       <ol className="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
         <li>
           <Link
-            href={`/${locale}`}
+            href={`/poyaMesGilan-website/${locale}/`}
             className="font-medium text-white/60 transition-colors duration-300 hover:text-[#d9c9a6]"
           >
             {translations.home}
@@ -809,7 +809,7 @@ export default async function ContactPage({ params }) {
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href={`/${locale}#contact`}
+                href={`/poyaMesGilan-website/${locale}/#contact`}
                 className="inline-flex items-center justify-center gap-3 rounded-full bg-[#d9c9a6] px-8 py-4 text-sm font-bold text-[#17221f] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
               >
                 <BackIcon size={17} />

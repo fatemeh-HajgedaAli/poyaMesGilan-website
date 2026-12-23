@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function HeroContent({
@@ -40,8 +40,8 @@ export default function HeroContent({
         <Image
           src={
             isFa
-              ? "/images/hero/heroTitle-fa.webp"
-              : "/images/hero/heroTitle-en.svg"
+              ? "/poyaMesGilan-website/images/hero/heroTitle-fa.webp"
+              : "/poyaMesGilan-website/images/hero/heroTitle-en.svg"
           }
           alt={title}
           width={632}

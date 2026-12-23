@@ -1,16 +1,16 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 
 export default function HeaderLogo({ locale, companyName, onClick }) {
   return (
     <Link
-      href={`/${locale}`}
+      href={`/poyaMesGilan-website/${locale}/`}
       aria-label={companyName}
       onClick={onClick}
       className="flex shrink-0 items-center"
     >
       <Image
-        src="/images/logo/logo.webp"
+        src="/poyaMesGilan-website/images/logo/logo.webp"
         alt={companyName}
         width={180}
         height={60}

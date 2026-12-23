@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import Image from "next/image";
 
 import { ArrowUpLeft, MapPin, CalendarDays, Building2 } from "lucide-react";

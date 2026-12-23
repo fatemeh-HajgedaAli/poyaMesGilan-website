@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { useParams } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/index";
 
@@ -34,7 +34,7 @@ export default function CooperationCTA({ phoneNumber = "" }) {
         xl:mx-16 xl:min-h-[500px]
       "
       style={{
-        backgroundImage: "url('/images/cooperation/cooperation.webp')",
+        backgroundImage: "url('/poyaMesGilan-website/images/cooperation/cooperation.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}

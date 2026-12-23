@@ -29,7 +29,7 @@ export const mockAboutPage = {
       en: "Specialized installation and commissioning services for copper wire production lines.",
     },
 
-    image: "/images/project.webp",
+    image: "/poyaMesGilan-website/images/project.webp",
 
     imageAlt: {
       fa: "خط تولید مفتول مسی",

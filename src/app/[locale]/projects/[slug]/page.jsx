@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { notFound } from "next/navigation";
 
 import {
@@ -14,6 +14,21 @@ import {
 
 import { getDictionary } from "@/lib/i18n/index";
 import { formatNumber } from "@/lib/utils/formatNumber";
+
+export const dynamicParams = false;
+
+export function generateStaticParams({ params } = {}) {
+  const locales = params?.locale
+    ? [params.locale]
+    : ["fa", "en"];
+
+  return locales.flatMap((locale) =>
+    getDictionary(locale).projects.items.map((item) => ({
+      locale,
+      slug: item.slug,
+    }))
+  );
+}
 
 export default async function ProjectDetailsPage({ params }) {
   const { locale, slug } = await params;
@@ -109,7 +124,7 @@ export default async function ProjectDetailsPage({ params }) {
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--color-white)]/50 md:text-sm">
             <Link
-              href={`/${currentLocale}`}
+              href={`/poyaMesGilan-website/${currentLocale}/`}
               className="transition-colors hover:text-[var(--color-sand)]"
             >
               {dict.common.home}

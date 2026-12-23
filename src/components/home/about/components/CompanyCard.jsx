@@ -22,7 +22,7 @@ export default function CompanyCard({ companyName, description, stats }) {
         "
       >
         <Image
-          src="/images/logo/logo.webp"
+          src="/poyaMesGilan-website/images/logo/logo.webp"
           alt={companyName}
           width={360}
           height={200}

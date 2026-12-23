@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { useParams } from "next/navigation";
 
 import { getDictionary } from "@/lib/i18n/index";
@@ -9,7 +9,7 @@ import { getDictionary } from "@/lib/i18n/index";
 import FooterNavigation from "./footer/FooterNavigation";
 import FooterSocials from "./footer/FooterSocials";
 
-const LOGO = "/images/logo/icon.png";
+const LOGO = "/poyaMesGilan-website/images/logo/icon.png";
 
 // Developer Website
 const DEVELOPER_WEBSITE = "https://hooman1.ir";
@@ -55,7 +55,7 @@ export default function Footer({ contactData }) {
       <div className="mx-auto max-w-[1200px]">
         {/* Logo */}
         <div className="flex justify-center">
-          <Link href={`/${locale}`} aria-label={footerText.home}>
+          <Link href={`/poyaMesGilan-website/${locale}/`} aria-label={footerText.home}>
             <Image
               src={LOGO}
               alt={dict.company.name}

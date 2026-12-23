@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -15,6 +15,21 @@ import {
 import { getDictionary } from "@/lib/i18n/index";
 
 const SUPPORTED_LOCALES = ["fa", "en"];
+
+export const dynamicParams = false;
+
+export function generateStaticParams({ params } = {}) {
+  const locales = params?.locale
+    ? [params.locale]
+    : ["fa", "en"];
+
+  return locales.flatMap((locale) =>
+    getDictionary(locale).news.items.map((item) => ({
+      locale,
+      slug: item.slug,
+    }))
+  );
+}
 
 function getArticle(locale, slug) {
   if (!SUPPORTED_LOCALES.includes(locale)) {
@@ -49,9 +64,9 @@ export async function generateMetadata({ params }) {
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: {
-      canonical: `/${locale}/${article.href}`,
-    },
+   alternates: {
+  canonical: `https://fatemeh-hajgedaali.github.io/poyaMesGilan-website/${locale}/${article.href}/`,
+},
     openGraph: {
       title: article.title,
       description: article.excerpt,
@@ -278,7 +293,7 @@ export default async function NewsDetailPage({ params }) {
 
           <div className="mt-14 flex justify-center">
             <Link
-              href={`/${locale}#news`}
+              href={`/poyaMesGilan-website/${locale}/#news`}
               className="
                 group inline-flex items-center gap-3
                 rounded-full border border-[#17221f]/15

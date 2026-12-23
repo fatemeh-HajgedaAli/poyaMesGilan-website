@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/common/DemoLink";
 import { motion, useReducedMotion } from "framer-motion";
 
 import FeatureCarousel from "@/components/home/services/components/FeatureCarousel";
@@ -100,7 +100,7 @@ export default function ServiceDetails({ service, locale }) {
             >
               {/* Home */}
               <Link
-                href={`/${locale}`}
+                href={`/poyaMesGilan-website/${locale}/`}
                 className="transition-colors duration-300 hover:text-[#f3d9a8]"
               >
                 {isFa ? "صفحه اصلی" : "Home"}
@@ -112,7 +112,7 @@ export default function ServiceDetails({ service, locale }) {
 
               {/* Services */}
               <a
-                href={`/${locale}#services`}
+                href={`/poyaMesGilan-website/${locale}/#services`}
                 className="transition-colors duration-300 hover:text-[#f3d9a8]"
               >
                 {isFa ? "خدمات" : "Services"}

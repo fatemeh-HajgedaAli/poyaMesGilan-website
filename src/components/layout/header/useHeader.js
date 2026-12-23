@@ -1,16 +1,15 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { useParams, usePathname, useRouter } from "next/navigation";
-
+import { useParams } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/index";
+
+const BASE_PATH = "/poyaMesGilan-website";
 
 export function useHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
   const params = useParams();
-  const pathname = usePathname();
-  const router = useRouter();
 
   const locale = params?.locale === "en" ? "en" : "fa";
   const nextLocale = locale === "fa" ? "en" : "fa";
@@ -27,18 +26,29 @@ export function useHeader() {
   }, []);
 
   const changeLanguage = useCallback(() => {
-    const segments = (pathname || `/${locale}`).split("/").filter(Boolean);
+    setIsOpen(false);
 
-    if (segments[0] === "fa" || segments[0] === "en") {
+    const { pathname, search, hash } = window.location;
+
+    const relativePath = pathname.startsWith(BASE_PATH)
+      ? pathname.slice(BASE_PATH.length)
+      : pathname;
+
+    const segments = relativePath
+      .split("/")
+      .filter(Boolean);
+
+    if (["fa", "en"].includes(segments[0])) {
       segments[0] = nextLocale;
     } else {
       segments.unshift(nextLocale);
     }
 
-    setIsOpen(false);
+    const nextPath =
+      `${BASE_PATH}/${segments.join("/")}/${search}${hash}`;
 
-    router.push(`/${segments.join("/")}`);
-  }, [pathname, locale, nextLocale, router]);
+    window.location.assign(nextPath);
+  }, [nextLocale]);
 
   return {
     isOpen,

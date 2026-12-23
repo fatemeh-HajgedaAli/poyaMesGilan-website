@@ -518,7 +518,7 @@ export default function AboutPageForm({ initialData = null }) {
             dir="ltr"
             value={formData.content.image}
             onChange={(event) => updateImageUrl(event.target.value)}
-            placeholder="/images/about.webp"
+            placeholder="/poyaMesGilan-website/images/about.webp"
             className="form-input text-left"
           />
           <p className="text-xs text-gray-400">

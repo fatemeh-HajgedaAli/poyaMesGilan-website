@@ -2,8 +2,8 @@
 export const mockServices = [
   {
     id: "service-001",
-    icon: "/icons/factory.svg",
-    image: "/images/services/installation.jpg",
+    icon: "/poyaMesGilan-website/icons/factory.svg",
+    image: "/poyaMesGilan-website/images/services/installation.jpg",
     sortOrder: 1,
     isActive: true,
     createdAt: "2026-11-17T10:00:00",
@@ -113,8 +113,8 @@ export const mockServices = [
 
   {
     id: "service-002",
-    icon: "/icons/flame.svg",
-    image: "/images/services/manufacturing.jpg",
+    icon: "/poyaMesGilan-website/icons/flame.svg",
+    image: "/poyaMesGilan-website/images/services/manufacturing.jpg",
     sortOrder: 2,
     isActive: true,
     createdAt: "2026-11-17T10:00:00",
@@ -220,8 +220,8 @@ export const mockServices = [
 
   {
     id: "service-003",
-    icon: "/icons/engineering.svg",
-    image: "/images/services/consultingServices.jpg",
+    icon: "/poyaMesGilan-website/icons/engineering.svg",
+    image: "/poyaMesGilan-website/images/services/consultingServices.jpg",
     sortOrder: 3,
     isActive: true,
     createdAt: "2026-11-17T10:00:00",
